@@ -12,7 +12,7 @@ fig=plt.figure(figsize=(16,10.67),dpi=100,facecolor='white'); ax=fig.add_axes([0
 for i,c in enumerate(('#009C3B','#FFDF00','#002776')): ax.add_patch(Rectangle((0,i*6),1600,6,color=c))
 ax.text(80,72,'REGIÓN · BRASIL',fontfamily=B,fontweight='semibold',fontsize=20,color=GR,va='center')
 ax.text(76,148,'DIÉSEL EN BRASIL: EL S10 PROMEDIA R$ 7,26',fontfamily=BB,fontsize=62,color=NV,va='center')
-ax.text(80,214,'Hacienda anunció 30 días más de subsidio de R$ 2,12 por litro de diésel A',fontfamily=B,fontsize=23,color=MU,va='center')
+ax.text(80,214,'Portaria MF 3.522: la subvención de R$ 2,12 por litro sigue hasta el 27 de diciembre',fontfamily=B,fontsize=23,color=MU,va='center')
 ax.add_patch(Rectangle((80,240),80,5,color=RD))
 
 # dos columnas: con y sin subsidio
@@ -40,7 +40,7 @@ for i,(pais,val,det) in enumerate([('BRASIL','USD 1,27','con subvención; sin el
 ax.text(80,872,'R$ 85.000 M',fontfamily=BB,fontsize=54,color=NV,va='center')
 ax.text(420,872,'costarían en 2026 las políticas de contención de precios, con esta prórroga incluida.',fontfamily=B,fontweight='semibold',fontsize=21,color=NV,va='center')
 ax.add_patch(Rectangle((80,904),1440,1,color='#DCE3EA'))
-ax.text(80,936,'Datos: Ministerio de Hacienda y Ministerio de Planificación de Brasil, ANP y precios de referencia de Paraguay y Bolivia.',fontfamily=B,fontsize=18,color=MU,va='center')
+ax.text(80,936,'Datos: Portaria MF 3.522 (DOU 27/11/2026), Ministerio de Hacienda y de Planificación de Brasil, ANP y precios de referencia de Paraguay y Bolivia.',fontfamily=B,fontsize=18,color=MU,va='center')
 ax.add_patch(Rectangle((0,967),1600,100,color=NV))
 ax.text(80,1017,'LA ESTACIÓN',fontfamily=BB,fontsize=40,color='white',va='center'); ax.text(294,1017,'DEL FUTURO',fontfamily=BB,fontsize=40,color='#6DBB78',va='center')
 ax.text(1520,1017,'energiaslatam.com',fontfamily=B,fontweight='semibold',fontsize=24,color='white',va='center',ha='right')

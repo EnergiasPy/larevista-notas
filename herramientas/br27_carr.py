@@ -40,7 +40,7 @@ fig,ax=base(1,'LA ESTACIÓN DEL FUTURO · BRASIL')
 for i,(l,c) in enumerate([('DIÉSEL EN BRASIL:',W),('EL S10 PROMEDIA',W),('R$ 7,26',G),('POR LITRO',G)]):
     ax.text(66,280+i*142,l,fontfamily=BB,fontsize=100,color=c,va='center')
 ax.add_patch(Rectangle((70,830),140,7,color=G))
-for i,l in enumerate(['Hacienda anunció 30 días más','del subsidio de R$ 2,12 por litro']):
+for i,l in enumerate(['La subvención de R$ 2,12 por litro','sigue hasta el 27 de diciembre']):
     ax.text(70,905+i*62,l,fontfamily=B,fontweight='bold',fontsize=40,color=W,va='center')
 ax.text(70,1095,'Qué cambia en la frontera',fontfamily=B,fontweight='semibold',fontsize=27,color=M,va='center')
 save2(fig,1)
@@ -54,7 +54,7 @@ save2(fig,2)
 # 3 que se prorrogo
 fig,ax=base(3,'LA MEDIDA')
 y=title(ax,['QUÉ','SE PRORROGÓ'])
-cards(ax,[('R$ 2,12 por litro','Subvención sobre el diésel A, el combustible puro'),('R$ 1,80 en el surtidor','Con el corte obligatorio de 15 % de biodiésel'),('30 días más','Anunciado por Hacienda; la portaria, sin verificar')],y+60)
+cards(ax,[('R$ 2,12 por litro','Subvención sobre el diésel A, el combustible puro'),('R$ 1,80 en el surtidor','Con el corte obligatorio de 15 % de biodiésel'),('Hasta el 27/12','Portaria MF 3.522, publicada el viernes en el Diario Oficial')],y+60)
 save2(fig,3)
 
 # 4 lo que cuesta
