@@ -35,17 +35,17 @@ def big3(ax,y,items,fs=62,col=None):
 def save(fig,k): fig.savefig(O+f'c{k}.png',facecolor=BG); Image.open(O+f'c{k}.png').convert('RGB').save(R+f'{ID}-c{k}.jpg',quality=92); plt.close(fig)
 
 fig,ax=base(1,'LA ESTACIÓN DEL FUTURO · BOLIVIA')
-for i,(l,c) in enumerate([('PARO DE',W),('TRANSPORTE',W),('EN BOLIVIA',G),('DESDE EL LUNES',G)]):
+for i,(l,c) in enumerate([('NO HUBO',W),('DIÁLOGO:',W),('BOLIVIA PARA',G),('DESDE EL LUNES',G)]):
     ax.text(66,280+i*142,l,fontfamily=BB,fontsize=96,color=c,va='center')
 ax.add_patch(Rectangle((70,830),140,7,color=G))
-for i,l in enumerate(['Arranca a las 00:00 del lunes 30','por la suba del diésel']):
+for i,l in enumerate(['La reunión de las 10:00 en La Paz','no se instaló']):
     ax.text(70,905+i*62,l,fontfamily=B,fontweight='bold',fontsize=40,color=W,va='center')
-ax.text(70,1095,'Qué mirar en la frontera del Chaco',fontfamily=B,fontweight='semibold',fontsize=27,color=M,va='center')
+ax.text(70,1095,'El paro arranca a las 00:00 del lunes 30',fontfamily=B,fontweight='semibold',fontsize=27,color=M,va='center')
 save(fig,1)
 
-fig,ax=base(2,'HOY, ÚLTIMA INSTANCIA')
-y=title(ax,['UNA REUNIÓN','ANTES DEL PARO'],size=76,step=88)
-cards(ax,[('Hoy 11:00 de Paraguay','El Gobierno convocó a los choferes en La Paz'),('"Sin condiciones previas"','Dijo el vocero presidencial José Luis Gálvez'),('Los choferes piden','Que se anule el ajuste del precio del diésel')],y+60)
+fig,ax=base(2,'QUÉ PASÓ ESTE DOMINGO')
+y=title(ax,['LA MESA NO','SE INSTALÓ'],size=80,step=90)
+cards(ax,[('El Gobierno convocó a las 10:00','En el Ministerio de Obras Públicas, en La Paz'),('Los choferes pusieron dos condiciones','Abrogar el decreto 5716 y retirar el precio de la ANH'),('Ninguna fue aceptada','La reunión iba a explicar el precio, no a revertirlo')],y+60)
 save(fig,2)
 
 fig,ax=base(3,'EL NÚMERO')
@@ -53,19 +53,19 @@ y=title(ax,['CUÁNTO','SUBIÓ'])
 big3(ax,y,[('20,57','bolivianos por litro desde el 24 de noviembre'),('+14,6 %','en una sola noche, desde Bs 17,95'),('USD 1,75','el litro, al tipo de cambio oficial')],fs=64,col=[RD,RD,RD])
 save(fig,3)
 
-fig,ax=base(4,'POR QUÉ PASÓ')
-y=title(ax,['SE ACABÓ','EL PRECIO FIJO'],size=78,step=88)
-cards(ax,[('Decreto Supremo 5716','Reemplaza el precio fijo por paridad de importación'),('El litro sigue al mercado','Deja de tener un valor político'),('Cortó el contrabando','El subsidio alimentaba la fuga a los países vecinos')],y+60)
+fig,ax=base(4,'LO QUE CASI NADIE ESTÁ MIRANDO')
+y=title(ax,['EL PRECIO SE','RECALCULA','CADA SEMANA'],size=72,step=84)
+cards(ax,[('Ya no es un número, es una fórmula','El decreto 5716 la fijó; el cálculo lo hace la ANH'),('Mira cinco cosas','Precio internacional, logística, inspección, cambio e impuestos'),('El lunes puede dar otro precio','YPFB dice que la tendencia internacional va a la baja')],y+40)
 save(fig,4)
 
-fig,ax=base(5,'LA FRONTERA')
-y=title(ax,['AL REVÉS','QUE SIEMPRE'])
-big3(ax,y,[('USD 1,75','el diésel en Bolivia'),('USD 1,40','el diésel común en Paraguay'),('Por primera vez','la diferencia juega a favor de acá')],fs=62,col=[RD,G,W])
+fig,ax=base(5,'IMPORTANTE')
+y=title(ax,['EL PARO','NO ES TOTAL'],size=80,step=90)
+cards(ax,[('No es un cierre de fronteras','Es un paro de transporte: sin bloqueos anunciados'),('Los micros de Santa Cruz no paran','Funcionan con normalidad el lunes'),('Sí para el transporte pesado','Federado cruceño, El Alto e interprovincial de La Paz')],y+60)
 save(fig,5)
 
 fig,ax=base(6,'QUÉ SIGNIFICA PARA LA ESTACIÓN')
-y=title(ax,['TRES COSAS','PARA MIRAR'])
-cards(ax,[('No es cierre de fronteras','Es un paro de transporte: sin bloqueos anunciados'),('Infante Rivarola','El paso del Chaco, con menos carga si el paro dura'),('Si operás en el Chaco','El tránsito pesado que cruza es parte de tu venta')],y+60)
+y=title(ax,['LA FRONTERA,','AL REVÉS'])
+big3(ax,y,[('USD 1,75','el diésel en Bolivia, contra USD 1,40 acá'),('Infante Rivarola','el paso del Chaco, con menos carga si el paro dura'),('Ojo: no es estructural','si la fórmula baja, la brecha se cierra sola')],fs=56,col=[RD,W,G])
 save(fig,6)
 
 fig,ax=base(7,'')
@@ -75,6 +75,6 @@ ax.text(540,660,'energiaslatam.com',fontfamily=B,fontweight='bold',fontsize=58,c
 ax.add_patch(Rectangle((430,730),220,6,color=G))
 ax.text(540,820,'Seguinos para la noticia del sector',fontfamily=B,fontweight='semibold',fontsize=34,color=M,va='center',ha='center')
 ax.text(540,870,'todos los días',fontfamily=B,fontweight='semibold',fontsize=34,color=M,va='center',ha='center')
-ax.text(540,990,'Link en la bio',fontfamily=B,fontweight='bold',fontsize=32,color=W,va='center',ha='center')
+ax.text(540,990,'Enlace en este posteo',fontfamily=B,fontweight='bold',fontsize=32,color=W,va='center',ha='center')
 save(fig,7)
 print('ok')
