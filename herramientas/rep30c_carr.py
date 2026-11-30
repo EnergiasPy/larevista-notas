@@ -70,8 +70,8 @@ def mapa(n,pag,src,clat,clon,kicker,t1,t2,marca,etiqueta,pie1,pie2):
     save(fig,n)
 
 fig,ax=base(1,'LA ESTACIÓN DEL FUTURO · PARAGUAY Y ARGENTINA')
-for i,(l,c) in enumerate([('DOS REPRESAS',W),('CON ARGENTINA:',W),('QUÉ SE ACORDÓ',G),('Y QUÉ FALTA',G)]):
-    ax.text(66,290+i*140,l,fontfamily=BB,fontsize=88,color=c,va='center')
+for i,(l,c) in enumerate([('DOS REPRESAS',W),('ENTRE PARAGUAY',W),('Y ARGENTINA:',W),('QUÉ SE ACORDÓ',G),('Y QUÉ FALTA',G)]):
+    ax.text(66,270+i*128,l,fontfamily=BB,fontsize=80,color=c,va='center')
 ax.add_patch(Rectangle((70,840),140,7,color=G))
 for i,l in enumerate(['Corpus Christi e Itatí–Itá Corá','sobre el río Paraná']):
     ax.text(70,915+i*60,l,fontfamily=B,fontweight='bold',fontsize=38,color=W,va='center')

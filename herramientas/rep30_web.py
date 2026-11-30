@@ -13,7 +13,7 @@ fig=plt.figure(figsize=(16,10.67),dpi=100,facecolor='white'); ax=fig.add_axes([0
 for i,c in enumerate(('#D52B1E','#FFFFFF','#0038A8')): ax.add_patch(Rectangle((0,i*6),1600,6,color=c))
 ax.add_patch(Rectangle((0,0),1600,18,fill=False,ec='#DCE3EA',lw=1))
 ax.text(80,72,'ENERGÍA · PARAGUAY Y ARGENTINA',fontfamily=B,fontweight='semibold',fontsize=20,color=GR,va='center')
-ax.text(76,148,'DOS REPRESAS CON ARGENTINA: QUÉ FALTA',fontfamily=BB,fontsize=60,color=NV,va='center')
+ax.text(76,148,'DOS REPRESAS ENTRE PARAGUAY Y ARGENTINA',fontfamily=BB,fontsize=58,color=NV,va='center')
 ax.text(80,214,'Hablaron los cancilleres, pero no se informó ningún documento firmado sobre las represas',fontfamily=B,fontsize=23,color=MU,va='center')
 ax.add_patch(Rectangle((80,240),80,5,color=RD))
 
