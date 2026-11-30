@@ -25,13 +25,13 @@ def card(x,w,k,big,t1,t2,col,fs=84):
     ax.text(x+40,526,t2,fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
 card(80,450,'LO QUE SE ACORDÓ','2 PROYECTOS','Corpus Christi e Itatí–Itá','Corá, sobre el río Paraná',GR,fs=58)
 card(570,450,'LA CIFRA ATRIBUIBLE','USD 5.000 M','para Corpus Christi, según','la COMIP y el IPPSE',GR,fs=58)
-card(1060,460,'EL PLEBISCITO DE 1996','88,63 %','votó NO en Misiones, y esa','ley provincial sigue vigente',RD,fs=72)
+card(1060,460,'EL PLEBISCITO DE 1996','266.372','votos por el NO en Misiones,','contra 29.204 por el SÍ',RD,fs=64)
 
 rb(ax,80,586,1440,214,NV,10)
 ax.text(120,636,'QUÉ FALTA PARA QUE EXISTAN',fontfamily=BB,fontsize=32,color='#6DBB78',va='center')
 for i,(t,d1,d2) in enumerate([('NADA FIRMADO','Lo que se firmó en la visita','fueron memorandos de gas'),
-                              ('ITATÍ, SIN POTENCIA INFORMADA','El Instituto Nacional del Agua','recién hace los estudios'),
-                              ('CORPUS NECESITA UNA LEY','Misiones exige una nueva','consulta popular antes')]):
+                              ('ITATÍ: 2.000 MW','De anteproyecto, según el INA;','sin potencia definitiva aprobada'),
+                              ('CORPUS NECESITA UN PLEBISCITO','Lo exige el artículo 6 de la','Ley IV N° 56 de Misiones')]):
     x=120+i*470
     ax.text(x,692,t,fontfamily=B,fontweight='bold',fontsize=21,color='white',va='center')
     ax.text(x,738,d1,fontfamily=B,fontweight='semibold',fontsize=17,color='#C9D4DF',va='center')
@@ -40,7 +40,7 @@ for i,(t,d1,d2) in enumerate([('NADA FIRMADO','Lo que se firmó en la visita','f
 ax.text(80,856,'NINGUNA TIENE OBRA INICIADA',fontfamily=BB,fontsize=46,color=GR,va='center')
 ax.text(688,856,'y una represa de esta escala tarda de cinco a seis años en construirse.',fontfamily=B,fontweight='semibold',fontsize=21,color=NV,va='center')
 ax.add_patch(Rectangle((80,888),1440,1,color='#DCE3EA'))
-ax.text(80,922,'Datos: cancillerías de Paraguay y la Argentina, COMIP, IPPSE, Instituto Nacional del Agua y Ley provincial 3.294 de Misiones.',fontfamily=B,fontsize=17,color=MU,va='center')
+ax.text(80,922,'Datos: cancillerías de Paraguay y la Argentina, COMIP, IPPSE, INA, Resolución 420/96 del Tribunal Electoral de Misiones y Ley IV N° 56.',fontfamily=B,fontsize=17,color=MU,va='center')
 ax.add_patch(Rectangle((0,967),1600,100,color=NV))
 ax.text(80,1017,'LA ESTACIÓN',fontfamily=BB,fontsize=40,color='white',va='center'); ax.text(294,1017,'DEL FUTURO',fontfamily=BB,fontsize=40,color='#6DBB78',va='center')
 ax.text(1520,1017,'energiaslatam.com',fontfamily=B,fontweight='semibold',fontsize=24,color='white',va='center',ha='right')

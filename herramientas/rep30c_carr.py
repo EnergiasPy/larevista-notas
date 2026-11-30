@@ -86,16 +86,16 @@ save(fig,2)
 
 mapa(3,'3/7','map-corpus.jpg',-27.13,-55.52,'DÓNDE IRÍA · PROYECTO 1','CORPUS','CHRISTI',(-27.145,-55.50),'Zona del proyecto','Sobre el Paraná, entre Misiones e Itapúa.','Aguas arriba de Yacyretá, cerca de Corpus y San Ignacio.')
 
-mapa(4,'4/7','map-itati.jpg',-27.25,-58.28,'DÓNDE IRÍA · PROYECTO 2','ITATÍ','ITÁ CORÁ',(-27.27,-58.24),'Zona del proyecto','Aguas abajo de Yacyretá.','Entre Ñeembucú y Corrientes; el INA hace los estudios.')
+mapa(4,'4/7','map-itati.jpg',-27.25,-58.28,'DÓNDE IRÍA · PROYECTO 2','ITATÍ','ITÁ CORÁ',(-27.27,-58.24),'Zona del proyecto','Aguas abajo de Yacyretá.','2.000 MW de anteproyecto, según la ficha del INA.')
 
 fig,ax=base(5,'EL OBSTÁCULO NO ES LA PLATA')
 ax.text(66,215,'ES UNA LEY',fontfamily=BB,fontsize=92,color=W,va='center')
 ax.text(66,310,'DE 1996',fontfamily=BB,fontsize=92,color=G,va='center')
-ax.text(540,560,'88,63 %',fontfamily=BB,fontsize=210,color=RD,va='center',ha='center')
-ax.text(540,690,'votó NO a la represa de Corpus',fontfamily=B,fontweight='bold',fontsize=40,color=W,va='center',ha='center')
+ax.text(540,560,'266.372',fontfamily=BB,fontsize=190,color=RD,va='center',ha='center')
+ax.text(540,690,'votos por el NO a Corpus, en 1996',fontfamily=B,fontweight='bold',fontsize=38,color=W,va='center',ha='center')
 ax.add_patch(Rectangle((430,742),220,6,color=G))
-cards(ax,[('14 de abril de 1996','Votaron 299.420 misioneros en un plebiscito provincial'),('Ley provincial 3.294','Hizo vinculante el resultado y sigue vigente'),('Exige una nueva consulta popular','Antes de cualquier proyecto hidroeléctrico parecido')],800,h=124,gap=22)
-ax.text(70,1232,'Primer plebiscito vinculante en materia ambiental de la Argentina.',fontfamily=B,fontsize=21,color='#7B8FA6',va='center')
+cards(ax,[('14 de abril de 1996','266.372 por el NO contra 29.204 por el SÍ: el 89 %'),('Ley XI N° 5, antes 3.294','Le dio fuerza de ley a ese resultado'),('Artículo 6 de la Ley IV N° 56','Exige plebiscito previo, obligatorio y vinculante')],800,h=124,gap=22)
+ax.text(70,1232,'Datos: Resolución 420/96 del Tribunal Electoral de Misiones y Ley IV N° 56.',fontfamily=B,fontsize=21,color='#7B8FA6',va='center')
 save(fig,5)
 
 fig,ax=base(6,'QUÉ SIGNIFICA PARA LA ESTACIÓN')
