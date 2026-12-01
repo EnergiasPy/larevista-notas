@@ -14,7 +14,7 @@ for i,c in enumerate(('#D52B1E','#FFFFFF','#0038A8')): ax.add_patch(Rectangle((0
 ax.add_patch(Rectangle((0,0),1600,18,fill=False,ec='#DCE3EA',lw=1))
 ax.text(80,72,'COMBUSTIBLES Y EESS · PARAGUAY',fontfamily=B,fontweight='semibold',fontsize=20,color=GR,va='center')
 ax.text(76,148,'DEL PEDIDO AL SURTIDOR',fontfamily=BB,fontsize=70,color=NV,va='center')
-ax.text(80,214,'El gasoil cayó 12,9 % en un mes: qué hace una estación cuando el precio ya no alcanza',fontfamily=B,fontsize=23,color=MU,va='center')
+ax.text(80,214,'Devuelve en billetera y no en el surtidor: qué puede copiar cualquier estación',fontfamily=B,fontsize=23,color=MU,va='center')
 ax.add_patch(Rectangle((80,240),80,5,color=RD))
 
 def card(x,w,k,big,t1,t2,col,fs=84):
@@ -23,9 +23,9 @@ def card(x,w,k,big,t1,t2,col,fs=84):
     ax.text(x+40,422,big,fontfamily=BB,fontsize=fs,color=col,va='center')
     ax.text(x+40,496,t1,fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
     ax.text(x+40,526,t2,fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
-card(80,450,'GASOIL TIPO III EN OCTUBRE','-15,1 %','contra setiembre: es el producto','que más despacha tu estación',RD,fs=72)
-card(570,450,'NO ES QUE PERDISTE CONTRA UNO','8 DE 8','las primeras marcas vendieron','menos gasoil que en setiembre',RD,fs=72)
-card(1060,460,'LA RESPUESTA DE ENEX','5 A 10 %','de reintegro en billetera,','no de descuento en el surtidor',GR,fs=72)
+card(80,450,'QUIÉNES ENTRAN','REPARTIDORES','de PedidosYa habilitados, con el','usuario de Mi Enex vinculado',GR,fs=56)
+card(570,450,'CUÁNTO LES VUELVE','5 A 10 %','en la billetera, según lo que','cargaron el mes anterior',GR,fs=72)
+card(1060,460,'CUÁNDO SE ACREDITA','AL DESPACHAR','no al pagar, y en crédito: solo','se gasta en la misma red',GR,fs=56)
 
 rb(ax,80,586,1440,214,NV,10)
 ax.text(120,636,'LO QUE PUEDE COPIAR CUALQUIER ESTACIÓN',fontfamily=BB,fontsize=32,color='#6DBB78',va='center')
@@ -40,7 +40,7 @@ for i,(t,d1,d2) in enumerate([('1 · SEGMENTO DE ALTA FRECUENCIA','Repartidores,
 ax.text(80,856,'EL PRECIO NO LO MANEJÁS VOS',fontfamily=BB,fontsize=46,color=GR,va='center')
 ax.text(706,856,'sí a quién le vendés, cuántas veces vuelve y qué más se lleva.',fontfamily=B,fontweight='semibold',fontsize=21,color=NV,va='center')
 ax.add_patch(Rectangle((80,888),1440,1,color='#DCE3EA'))
-ax.text(80,922,'Datos: ventas del MIC procesadas por Energías LATAM (octubre de 2026) y bases de la promoción publicadas por Enex.',fontfamily=B,fontsize=18,color=MU,va='center')
+ax.text(80,922,'Datos: bases de la promoción publicadas por Enex y ventas del MIC de octubre procesadas por Energías LATAM.',fontfamily=B,fontsize=18,color=MU,va='center')
 ax.add_patch(Rectangle((0,967),1600,100,color=NV))
 ax.text(80,1017,'LA ESTACIÓN',fontfamily=BB,fontsize=40,color='white',va='center'); ax.text(294,1017,'DEL FUTURO',fontfamily=BB,fontsize=40,color='#6DBB78',va='center')
 ax.text(1520,1017,'energiaslatam.com',fontfamily=B,fontweight='semibold',fontsize=24,color='white',va='center',ha='right')
