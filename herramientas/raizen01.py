@@ -40,7 +40,7 @@ for i,(t,d1,d2) in enumerate([('NOV 2021: ENTRA CON EL 50 %','USD 121,9 millones
 ax.text(80,856,'NO SE VA POR PARAGUAY',fontfamily=BB,fontsize=46,color=GR,va='center')
 ax.text(600,856,'se va por deuda: vendió la Argentina por USD 1.420 M tres meses antes.',fontfamily=B,fontweight='semibold',fontsize=21,color=NV,va='center')
 ax.add_patch(Rectangle((80,888),1440,1,color='#DCE3EA'))
-ax.text(80,922,'Datos: comunicado de la empresa y comunicación de Raízen al mercado del 30 de noviembre de 2026.',fontfamily=B,fontsize=18,color=MU,va='center')
+ax.text(80,922,'Datos: comunicado enviado a Energías LATAM por la compañía y comunicación de Raízen al mercado del 30/11/2026.',fontfamily=B,fontsize=18,color=MU,va='center')
 ax.add_patch(Rectangle((0,967),1600,100,color=NV))
 ax.text(80,1017,'LA ESTACIÓN',fontfamily=BB,fontsize=40,color='white',va='center'); ax.text(294,1017,'DEL FUTURO',fontfamily=BB,fontsize=40,color='#6DBB78',va='center')
 ax.text(1520,1017,'energiaslatam.com',fontfamily=B,fontweight='semibold',fontsize=24,color='white',va='center',ha='right')
