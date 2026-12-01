@@ -24,7 +24,7 @@ def card(x,w,k,big,t1,t2,col,fs=84):
     ax.text(x+40,496,t1,fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
     ax.text(x+40,526,t2,fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
 card(80,450,'AGENDA OFICIAL DE PRESIDENCIA','HOY 11:00','William Wilka, de Petropar,','en Mburuvicha Róga',RD,fs=72)
-card(570,450,'LO ÚNICO CONFIRMADO','SOLO EL GAS','G. 600 por kilo: no hay anuncio','de naftas ni de diésel',RD,fs=66)
+card(570,450,'LO QUE SE SIENTE EN EL SURTIDOR','-12,9 %','cayó la venta de gasoil en','octubre contra setiembre',RD,fs=72)
 card(1060,460,'LA LLAVE DEL GASOIL','EL ISC','reducido al 50 %, vence el 31:','sin eso, el diésel no se mueve',RD,fs=72)
 
 rb(ax,80,586,1440,214,NV,10)
@@ -41,7 +41,7 @@ for i,(t,d1,d2) in enumerate([('KAPE 88','G. 6.690','por litro'),
 ax.text(80,856,'HOY NO COMPRES GRANDE',fontfamily=BB,fontsize=46,color=GR,va='center')
 ax.text(580,856,'hasta saber si hay anuncio: cargar caro hoy te come el margen de esa carga.',fontfamily=B,fontweight='semibold',fontsize=21,color=NV,va='center')
 ax.add_patch(Rectangle((80,888),1440,1,color='#DCE3EA'))
-ax.text(80,922,'Datos: agenda oficial de la Presidencia de la República y precios de Petropar vigentes desde el 13 de noviembre.',fontfamily=B,fontsize=18,color=MU,va='center')
+ax.text(80,922,'Datos: agenda oficial de la Presidencia, precios de Petropar vigentes y ventas del MIC de octubre procesadas por Energías LATAM.',fontfamily=B,fontsize=18,color=MU,va='center')
 ax.add_patch(Rectangle((0,967),1600,100,color=NV))
 ax.text(80,1017,'LA ESTACIÓN',fontfamily=BB,fontsize=40,color='white',va='center'); ax.text(294,1017,'DEL FUTURO',fontfamily=BB,fontsize=40,color='#6DBB78',va='center')
 ax.text(1520,1017,'energiaslatam.com',fontfamily=B,fontweight='semibold',fontsize=24,color='white',va='center',ha='right')
