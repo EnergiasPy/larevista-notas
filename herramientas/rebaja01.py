@@ -13,8 +13,8 @@ fig=plt.figure(figsize=(16,10.67),dpi=100,facecolor='white'); ax=fig.add_axes([0
 for i,c in enumerate(('#D52B1E','#FFFFFF','#0038A8')): ax.add_patch(Rectangle((0,i*6),1600,6,color=c))
 ax.add_patch(Rectangle((0,0),1600,18,fill=False,ec='#DCE3EA',lw=1))
 ax.text(80,72,'MERCADO Y PRECIOS · PARAGUAY',fontfamily=B,fontweight='semibold',fontsize=20,color=GR,va='center')
-ax.text(76,148,'¿AL FINAL HABRÁ REBAJA?',fontfamily=BB,fontsize=70,color=NV,va='center')
-ax.text(80,214,'La agenda oficial pone hoy, a las 11:00, al titular de Petropar en Mburuvicha Róga',fontfamily=B,fontsize=23,color=MU,va='center')
+ax.text(76,148,'AL FINAL SÍ HUBO REBAJA',fontfamily=BB,fontsize=70,color=NV,va='center')
+ax.text(80,214,'Petropar baja G. 300 por litro los dos tipos de diésel desde hoy. Naftas, sin cambios.',fontfamily=B,fontsize=23,color=MU,va='center')
 ax.add_patch(Rectangle((80,240),80,5,color=RD))
 
 def card(x,w,k,big,t1,t2,col,fs=84):
@@ -23,25 +23,25 @@ def card(x,w,k,big,t1,t2,col,fs=84):
     ax.text(x+40,422,big,fontfamily=BB,fontsize=fs,color=col,va='center')
     ax.text(x+40,496,t1,fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
     ax.text(x+40,526,t2,fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
-card(80,450,'AGENDA OFICIAL DE PRESIDENCIA','HOY 11:00','William Wilka, de Petropar,','en Mburuvicha Róga',RD,fs=72)
-card(570,450,'LO QUE SE SIENTE EN EL SURTIDOR','-12,9 %','cayó la venta de gasoil en','octubre contra setiembre',RD,fs=72)
-card(1060,460,'LA LLAVE DEL GASOIL','EL ISC','reducido al 50 %, vence el 31:','sin eso, el diésel no se mueve',RD,fs=72)
+card(80,450,'DIÉSEL PORÃ, DESDE HOY','G. 8.685','por litro: venía de G. 8.985','tras bajar G. 300',GR,fs=72)
+card(570,450,'TAMBIÉN BAJA EL MBARETE','G. 11.095','por litro: venía de G. 11.395,','también con G. 300 menos',GR,fs=66)
+card(1060,460,'ACUMULADO DESDE EL 13/11','G. 600','menos por litro en el diésel','de Petropar en tres semanas',GR,fs=72)
 
 rb(ax,80,586,1440,214,NV,10)
-ax.text(120,636,'LOS PRECIOS VIGENTES DESDE EL 13 DE NOVIEMBRE',fontfamily=BB,fontsize=32,color='#6DBB78',va='center')
+ax.text(120,636,'CÓMO QUEDA LA PIZARRA DE PETROPAR',fontfamily=BB,fontsize=32,color='#6DBB78',va='center')
 for i,(t,d1,d2) in enumerate([('KAPE 88','G. 6.690','por litro'),
                               ('OIKOITE 93','G. 7.190','por litro'),
                               ('ARATIRI 97','G. 8.690','por litro'),
-                              ('DIÉSEL PORÃ','G. 8.985','por litro')]):
+                              ('DIÉSEL PORÃ','G. 8.685','por litro, nuevo')]):
     x=120+i*352
     ax.text(x,692,t,fontfamily=B,fontweight='bold',fontsize=21,color='white',va='center')
     ax.text(x,742,d1,fontfamily=BB,fontsize=40,color='#6DBB78',va='center')
     ax.text(x,776,d2,fontfamily=B,fontweight='semibold',fontsize=17,color='#C9D4DF',va='center')
 
-ax.text(80,856,'HOY NO COMPRES GRANDE',fontfamily=BB,fontsize=46,color=GR,va='center')
-ax.text(580,856,'hasta saber si hay anuncio: cargar caro hoy te come el margen de esa carga.',fontfamily=B,fontweight='semibold',fontsize=21,color=NV,va='center')
+ax.text(80,856,'EL 31 PESA MÁS AHORA',fontfamily=BB,fontsize=46,color=GR,va='center')
+ax.text(672,856,'esta baja se apoya en el ISC reducido a la mitad, que vence ese día.',fontfamily=B,fontweight='semibold',fontsize=21,color=NV,va='center')
 ax.add_patch(Rectangle((80,888),1440,1,color='#DCE3EA'))
-ax.text(80,922,'Datos: agenda oficial de la Presidencia, precios de Petropar vigentes y ventas del MIC de octubre procesadas por Energías LATAM.',fontfamily=B,fontsize=18,color=MU,va='center')
+ax.text(80,922,'Datos: anuncio oficial del 1 de diciembre de 2026 y precios de Petropar. Las naftas mantienen los valores del 13 de noviembre.',fontfamily=B,fontsize=18,color=MU,va='center')
 ax.add_patch(Rectangle((0,967),1600,100,color=NV))
 ax.text(80,1017,'LA ESTACIÓN',fontfamily=BB,fontsize=40,color='white',va='center'); ax.text(294,1017,'DEL FUTURO',fontfamily=BB,fontsize=40,color='#6DBB78',va='center')
 ax.text(1520,1017,'energiaslatam.com',fontfamily=B,fontweight='semibold',fontsize=24,color='white',va='center',ha='right')
