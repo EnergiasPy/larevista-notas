@@ -35,8 +35,8 @@ def big3(ax,y,items,fs=62,col=None):
 def save(fig,k): fig.savefig(O+f'c{k}.png',facecolor=BG); Image.open(O+f'c{k}.png').convert('RGB').save(R+f'{ID}-c{k}.jpg',quality=92); plt.close(fig)
 
 fig,ax=base(1,'LA ESTACIÓN DEL FUTURO · PARAGUAY')
-for i,(l,c) in enumerate([('LOS PRIVADOS',W),('YA ACOMPAÑARON',G)]):
-    ax.text(66,300+i*150,l,fontfamily=BB,fontsize=96,color=c,va='center')
+for i,(l,c) in enumerate([('SHELL ACOMPAÑA',W),('LA BAJA',G),('DEL DIÉSEL',G)]):
+    ax.text(66,250+i*132,l,fontfamily=BB,fontsize=96,color=c,va='center')
 ax.add_patch(Rectangle((70,660),140,7,color=G))
 for i,l in enumerate(['Shell quedó a G. 50','del Diésel Porã de Petropar','y lo hizo el mismo día']):
     ax.text(70,760+i*62,l,fontfamily=B,fontweight='bold',fontsize=40,color=W,va='center')

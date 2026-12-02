@@ -13,7 +13,7 @@ fig=plt.figure(figsize=(16,10.67),dpi=100,facecolor='white'); ax=fig.add_axes([0
 for i,c in enumerate(('#D52B1E','#FFFFFF','#0038A8')): ax.add_patch(Rectangle((0,i*6),1600,6,color=c))
 ax.add_patch(Rectangle((0,0),1600,18,fill=False,ec='#DCE3EA',lw=1))
 ax.text(80,72,'MERCADO Y PRECIOS · PARAGUAY',fontfamily=B,fontweight='semibold',fontsize=20,color=GR,va='center')
-ax.text(76,148,'LOS PRIVADOS YA ACOMPAÑARON',fontfamily=BB,fontsize=70,color=NV,va='center')
+ax.text(76,148,'SHELL ACOMPAÑA LA BAJA DEL DIÉSEL',fontfamily=BB,fontsize=70,color=NV,va='center')
 ax.text(80,214,'Shell quedó a G. 50 del Diésel Porã. En noviembre la brecha tardó días en cerrarse.',fontfamily=B,fontsize=23,color=MU,va='center')
 ax.add_patch(Rectangle((80,240),80,5,color=RD))
 
