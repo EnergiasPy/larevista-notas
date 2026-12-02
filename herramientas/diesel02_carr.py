@@ -35,10 +35,10 @@ def big3(ax,y,items,fs=62,col=None):
 def save(fig,k): fig.savefig(O+f'c{k}.png',facecolor=BG); Image.open(O+f'c{k}.png').convert('RGB').save(R+f'{ID}-c{k}.jpg',quality=92); plt.close(fig)
 
 fig,ax=base(1,'LA ESTACIÓN DEL FUTURO · PARAGUAY')
-for i,(l,c) in enumerate([('SHELL ACOMPAÑA',W),('LA BAJA',G),('DEL DIÉSEL',G)]):
+for i,(l,c) in enumerate([('SHELL IGUALÓ',W),('A PETROPAR',G),('EL MISMO DÍA',G)]):
     ax.text(66,250+i*132,l,fontfamily=BB,fontsize=96,color=c,va='center')
 ax.add_patch(Rectangle((70,660),140,7,color=G))
-for i,l in enumerate(['Shell quedó a G. 50','del Diésel Porã de Petropar','y lo hizo el mismo día']):
+for i,l in enumerate(['Los dos quedaron','en G. 8.685 por litro:','no hay brecha']):
     ax.text(70,760+i*62,l,fontfamily=B,fontweight='bold',fontsize=40,color=W,va='center')
 ax.text(70,1060,'En noviembre la brecha tardó días en cerrarse.',fontfamily=B,fontweight='semibold',fontsize=27,color=M,va='center')
 ax.text(70,1100,'Esta vez casi no hubo ventana',fontfamily=B,fontweight='semibold',fontsize=27,color=M,va='center')
@@ -46,7 +46,7 @@ save(fig,1)
 
 fig,ax=base(2,'CÓMO QUEDÓ LA PIZARRA DEL DIÉSEL')
 y=title(ax,['LOS PRECIOS','DE HOY'],size=104,step=118)
-cards(ax,[('Petropar Diésel Porã: G. 8.685','Bajó G. 300 por litro el martes 1 de diciembre'),('Shell Evolux Diésel: G. 8.735','Confirmado por la propia empresa en sus redes'),('Petropar Mbarete: G. 11.095','También con G. 300 menos por litro')],y+60)
+cards(ax,[('Petropar Diésel Porã: G. 8.685','Bajó G. 300 por litro el martes 1 de diciembre'),('Shell Evolux Diésel: G. 8.685','El mismo precio que la estatal, confirmado por la empresa'),('Petropar Mbarete: G. 11.095','También con G. 300 menos por litro')],y+60)
 save(fig,2)
 
 fig,ax=base(3,'LO QUE CAMBIÓ RESPECTO DE NOVIEMBRE')
@@ -66,7 +66,7 @@ save(fig,5)
 
 fig,ax=base(6,'QUÉ HACER EN TU ESTACIÓN')
 y=title(ax,['TRES COSAS,','ESTA SEMANA'],size=88,step=104)
-cards(ax,[('Revisá tu pizarra hoy, no el viernes','Con el primero a G. 50, el que no bajó se ve caro'),('Mirá cuánto bajó TU costo de reposición','Cadipac habla de G. 250 y Petropar movió G. 300'),('Si igualás sin que te bajen, pagás vos','Esos G. 50 por litro salen de tu margen, no del precio')],y+60)
+cards(ax,[('Revisá tu pizarra hoy, no el viernes','Con el primer privado igualando, el que no bajó se ve caro'),('Mirá cuánto bajó TU costo de reposición','Cadipac habla de G. 250 y Petropar movió G. 300'),('Si igualás sin que te bajen, pagás vos','La diferencia sale de tu margen, no del precio de compra')],y+60)
 save(fig,6)
 
 fig,ax=base(7,'')
