@@ -1208,9 +1208,9 @@
   "cat": "Mercado y precios",
   "titulo": "Qué vence en diciembre: las cinco fechas que le mueven los números a tu estación",
   "bajada": "Caacupé, el feriado del lunes 7, la subvención brasileña y, el mismo 31, el ISC del diésel y el cambio de B7 a B8. Con la rebaja del diésel ya anunciada, lo que queda por dimensionar es el corte de la Ruta 2 y el cierre del mes.",
-  "autor": "Ana Paula Scacciaferro",
+  "autor": "Fernando Berdichevsky",
   "img": "img/2026-12-01-que-vence-en-diciembre-isc-biodiesel-caacupe-estaciones-paraguay-1.jpg",
-  "hora": "12:17"
+  "hora": "17:17"
  },
  {
   "id": "2026-12-01-habra-rebaja-combustible-alliana-recibe-wilka-petropar",
@@ -1227,14 +1227,14 @@
  {
   "id": "2026-12-01-enex-repartidores-pedidosya-autocarga-mi-enex-fidelizacion",
   "estado": "borrador",
-  "fecha": "2026-12-02",
+  "fecha": "2026-12-03",
   "pais": "py",
   "cat": "Combustibles y EESS",
   "titulo": "Del pedido al surtidor: cómo Enex busca que los repartidores vuelvan a su estación",
   "bajada": "El gasoil cayó 12,9 % en octubre y el tipo III, 15,1 %: las ocho primeras marcas vendieron menos que en setiembre. Enex salió a buscar a los repartidores de PedidosYa con reintegro en billetera, no con descuento en el surtidor.",
-  "autor": "Fernando Berdichevsky",
+  "autor": "NdR",
   "img": "img/2026-12-01-enex-repartidores-pedidosya-autocarga-mi-enex-fidelizacion-1.jpg",
-  "hora": "17:17"
+  "hora": "12:17"
  },
  {
   "id": "2026-12-01-raizen-se-va-paraguay-shell-invira-accionistas-locales",
@@ -1259,5 +1259,17 @@
   "autor": "NdR",
   "img": "img/2026-12-02-precio-diesel-paraguay-shell-brecha-petropar-camioneros-1.jpg",
   "hora": "07:05"
+ },
+ {
+  "id": "2026-12-02-petropar-ueno-convenio-55-millones-reintegros",
+  "estado": "borrador",
+  "fecha": "2026-12-02",
+  "pais": "py",
+  "cat": "Combustibles y EESS",
+  "titulo": "El reintegro del 40 % no era gratis: Petropar debía mantener USD 55 millones en ueno",
+  "bajada": "El convenio del 31 de marzo exigía un CDA de USD 30 millones a 541 días y USD 25 millones de saldo promedio a la vista como condición obligatoria para que el banco financiara los reintegros. Al caer, quedaron adentro USD 46 millones.",
+  "autor": "Ana Paula Scacciaferro",
+  "img": "img/2026-12-02-petropar-ueno-convenio-55-millones-reintegros-1.jpg",
+  "hora": "12:17"
  }
 ]
