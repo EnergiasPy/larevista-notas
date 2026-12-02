@@ -46,7 +46,7 @@ save(fig,1)
 
 fig,ax=base(2,'CÓMO QUEDÓ LA PIZARRA DEL DIÉSEL')
 y=title(ax,['LOS PRECIOS','DE HOY'],size=104,step=118)
-cards(ax,[('Petropar Diésel Porã: G. 8.685','Bajó G. 300 por litro el lunes 1 de diciembre'),('Shell Evolux Diésel: G. 8.735','Confirmado por la propia empresa en sus redes'),('Petropar Mbarete: G. 11.095','También con G. 300 menos por litro')],y+60)
+cards(ax,[('Petropar Diésel Porã: G. 8.685','Bajó G. 300 por litro el martes 1 de diciembre'),('Shell Evolux Diésel: G. 8.735','Confirmado por la propia empresa en sus redes'),('Petropar Mbarete: G. 11.095','También con G. 300 menos por litro')],y+60)
 save(fig,2)
 
 fig,ax=base(3,'LO QUE CAMBIÓ RESPECTO DE NOVIEMBRE')
@@ -56,7 +56,7 @@ save(fig,3)
 
 fig,ax=base(4,'NO TODAS LAS BAJAS SON IGUALES')
 y=title(ax,['UNA LA PAGÓ','EL IMPUESTO'],size=88,step=104)
-cards(ax,[('La del 13/11: la financió el ISC','La base imponible pasó de G. 3.777 a G. 1.888'),('Son unos G. 340 por litro de alivio','Según los cálculos del gremio de camioneros'),('La del lunes no: fue costo y cambio','Alliana lo ató a los precios internacionales')],y+60)
+cards(ax,[('La del 13/11: la financió el ISC','La base imponible pasó de G. 3.777 a G. 1.888'),('Son unos G. 340 por litro de alivio','Según los cálculos del gremio de camioneros'),('La del martes 1 no: fue costo y cambio','Alliana lo ató a los precios internacionales')],y+60)
 save(fig,4)
 
 fig,ax=base(5,'LA FECHA QUE HAY QUE ANOTAR')
