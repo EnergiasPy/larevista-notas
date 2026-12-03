@@ -25,7 +25,7 @@ def card(x,w,k,big,t1,t2,col,fs=84):
     ax.text(x+40,526,t2,fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
 card(80,450,'LA BRECHA CON LA ESTATAL','CERO','el Evolux de Shell quedó al','mismo precio que el Porã',GR,fs=72)
 card(570,450,'LO QUE ESTIMA LA DISTRIBUCIÓN','G. 250','por litro bajaría el sector','privado, según Cadipac',GR,fs=72)
-card(1060,460,'LO QUE VUELVE EL 1 DE ENERO','G. 340','por litro si no se prorroga','el ISC reducido del gasoil',RD,fs=72)
+card(1060,460,'LO QUE VUELVE EL 1 DE ENERO','G. 680','por litro: el ISC del gasoil','tipo III hoy está en cero',RD,fs=72)
 
 rb(ax,80,586,1440,214,NV,10)
 ax.text(120,636,'CÓMO QUEDÓ LA PIZARRA DEL DIÉSEL',fontfamily=BB,fontsize=32,color='#6DBB78',va='center')

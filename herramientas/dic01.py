@@ -25,7 +25,7 @@ def card(x,w,k,big,t1,t2,col,fs=84):
     ax.text(x+40,526,t2,fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
 card(80,450,'CAACUPÉ · RUTA 2','70 HORAS','sin cisternas del sábado 5','al martes 8, km 15 al 86,5',RD,fs=72)
 card(570,450,'VENCE LA SUBVENCIÓN DE BRASIL','27 DIC','al diésel: si no se prorroga,','Brasil sube y se abre la brecha',RD,fs=72)
-card(1060,460,'VENCEN EL ISC Y EL B7','31 DIC','el impuesto reducido y la','mezcla: el 1 de enero, B8',RD,fs=72)
+card(1060,460,'VENCEN EL ISC Y EL B7','31 DIC','el ISC del gasoil III está en','cero: el 1 de enero vuelve',RD,fs=72)
 
 rb(ax,80,586,1440,214,NV,10)
 ax.text(120,636,'LO QUE COMPLETA EL CALENDARIO',fontfamily=BB,fontsize=32,color='#6DBB78',va='center')
