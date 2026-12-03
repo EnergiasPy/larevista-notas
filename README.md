@@ -43,6 +43,17 @@ Con backup en la misma carpeta (`med.php.bak-20261126`):
   `/nota.html?id=<id>` -> `/n/<id>`. Backup en `.htaccess.bak-20261126`.
 - Queda en la carpeta un `med copy 1.php` del 01/11 (10 KB, copia vieja del panel) que conviene borrar.
 
+## Cambios en el servidor del 03/12/2026
+- robots.txt: se saco `Disallow: /ir.php`. Backup en `robots.bak-20261203.txt` (misma carpeta).
+  Motivo: Search Console avisaba "Se ha indexado aunque un archivo robots.txt la tenia bloqueada"
+  por `energiaslatam.com/ir.php?d=anuncia&o=portada`, enlazada desde la nota de cocinas electricas.
+  Bloquear por robots.txt impide que Google ENTRE, no que indexe: como no podia leer el archivo,
+  nunca veia el `X-Robots-Tag: noindex` que `ir.php` ya manda, y lo indexaba a ciegas. Ahora entra,
+  lee el noindex y lo saca. Google cachea robots.txt hasta 24 h, asi que el efecto no es inmediato.
+- No se toco `ir.php`: ya manda el noindex en el camino valido, que es el unico que Google pide.
+- Verificado el mismo dia: robots.txt nuevo en vivo, `/sitemap.xml` y `/sitemap-noticias.xml` 200,
+  `/ir.php` sigue redirigiendo, `/n/` y `/autor/redaccion-la-estacion-del-futuro` ya redirigian.
+
 ## Cambios en el servidor del 27/11/2026
 Banner propio "Tu publicidad acá" debajo de la nota del día, en la portada:
 - portada-v2.js: igual al de `site/`. Trae el CSS y el marcado del banner (clase `pv-anuncia`).
