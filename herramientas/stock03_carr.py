@@ -40,12 +40,12 @@ for i,(l,c) in enumerate([('DOS COMPRAS',W),('DE STOCK,',G),('UNA SOLA LÍNEA',G
 ax.add_patch(Rectangle((70,700),140,7,color=G))
 for i,l in enumerate(['Caacupé y el 31 de diciembre','empujan a cargar más.','Las dos salen del mismo bolsillo']):
     ax.text(70,790+i*62,l,fontfamily=B,fontweight='bold',fontsize=38,color=W,va='center')
-ax.text(70,1060,'La última entrega cómoda es mañana viernes',fontfamily=B,fontweight='semibold',fontsize=27,color=M,va='center')
+ax.text(70,1060,'Hoy es la última entrega cómoda',fontfamily=B,fontweight='semibold',fontsize=27,color=M,va='center')
 save(fig,1)
 
 fig,ax=base(2,'LA PRIMERA FECHA')
-y=title(ax,['VIERNES 4','ES EL LÍMITE'],size=86,step=104)
-cards(ax,[('Del sábado 5 al martes 8 no entran cisternas','En la PY02, del km 15 al km 86,5'),('El camión tiene que salir antes del mediodía','Por eso la última entrega cómoda es mañana'),('Dimensioná contra cuatro días, no tres','El martes todas las bocas piden reposición juntas')],y+50)
+y=title(ax,['HOY ES','EL LÍMITE'],size=96,step=112)
+cards(ax,[('Del sábado 5 al martes 8 no entran cisternas','En la PY02, del km 15 al km 86,5'),('El camión tiene que salir antes del mediodía','Por eso la última entrega cómoda es hoy'),('Dimensioná contra cuatro días, no tres','El martes todas las bocas piden reposición juntas')],y+50)
 save(fig,2)
 
 fig,ax=base(3,'LA SEGUNDA FECHA')

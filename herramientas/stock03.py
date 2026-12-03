@@ -23,9 +23,9 @@ def card(x,w,k,big,t1,t2,col,fs=84):
     ax.text(x+40,422,big,fontfamily=BB,fontsize=fs,color=col,va='center')
     ax.text(x+40,496,t1,fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
     ax.text(x+40,526,t2,fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
-card(80,450,'ÚLTIMA ENTREGA CÓMODA','VIERNES 4','después, 70 horas sin','cisternas en la PY02',RD,fs=66)
+card(80,450,'ÚLTIMA ENTREGA CÓMODA','HOY','después, 70 horas sin','cisternas en la PY02',RD,fs=72)
 card(570,450,'SEGUNDA COMPRA DEL MES','31 DIC','último día del ISC en cero:','el 1 de enero vuelven G. 680',RD,fs=72)
-card(1060,460,'LO QUE LAS SEPARA','23 DÍAS','y la misma línea de crédito','paga las dos',NV,fs=72)
+card(1060,460,'DEL MARTES 8 AL 31','23 DÍAS','y la misma línea de crédito','paga las dos',NV,fs=72)
 
 rb(ax,80,586,1440,214,NV,10)
 ax.text(120,636,'LO QUE CAMBIÓ A FAVOR Y LO QUE CAMBIÓ EN CONTRA',fontfamily=BB,fontsize=32,color='#6DBB78',va='center')
