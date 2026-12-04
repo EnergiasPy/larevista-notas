@@ -1307,5 +1307,17 @@
   "autor": "Fernando Berdichevsky",
   "img": "img/2026-12-03-stock-caacupe-31-diciembre-dos-compras-lineas-credito-1.jpg",
   "hora": "06:47"
+ },
+ {
+  "id": "2026-12-04-uruguay-nafta-baja-gasoil-congelado-brecha-ursea",
+  "estado": "borrador",
+  "fecha": "2026-12-04",
+  "pais": "uy",
+  "cat": "Región",
+  "titulo": "Uruguay bajó la nafta y congeló el gasoil: faltan trasladar 22 % al surtidor",
+  "bajada": "Desde el 1 de diciembre la nafta Súper cuesta $ 87,01 por litro, un 3,8 % menos, y el gasoil 50S sigue en $ 62,79. Aplicar el precio de referencia de URSEA significaría subirlo unos $ 13 por litro.",
+  "autor": "NdR",
+  "img": "img/2026-12-04-uruguay-nafta-baja-gasoil-congelado-brecha-ursea-1.jpg",
+  "hora": "12:17"
  }
 ]
