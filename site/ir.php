@@ -8,6 +8,33 @@ $DEST = [
   'gulf-nota' => 'https://energiaslatam.com/n/2026-10-30-gulf-lanzamiento-paraguay',
   // banner propio "Tu publicidad acá" de la portada (27/11/2026)
   'anuncia' => 'https://wa.me/595984040224?text=' . rawurlencode('Hola, quiero anunciar en Energías LATAM.'),
+  // anunciantes del newsletter y APESA (05/12/2026): el newsletter enlaza por acá para medir clics por anunciante
+  'apesa' => 'https://energiaslatam.com/apesa.html',
+  'shell' => 'https://www.shell.com.py',
+  'nextar' => 'https://www.nextar.com.py',
+  'aryes' => 'https://www.aryesparaguay.com.py',
+  'arpec' => 'https://arpec-group.com/paraguay',
+  'aesa' => 'https://aesa.com.py',
+  'bancard' => 'https://www.bancard.com.py',
+  'diesa' => 'https://www.diesa.com.py/marcas/wayne/',
+  'mgpro' => 'https://www.pantallasled.com.py/',
+  'petroaco' => 'https://petroacosaojoao.com.br',
+  'steinmaq' => 'https://www.instagram.com/steinmaqsa/',
+  'minibank' => 'https://www.instagram.com/minibankarg/',
+  'deconews' => 'https://www.deconews.com.ar',
+  'topeurbano' => 'https://topeurbano.com',
+  'guerra' => 'https://www.instagram.com/guerra.py/',
+  'automotor' => 'https://www.automotor.com.py',
+  'indega' => 'https://www.indega.com.py',
+  'lumicorp' => 'https://www.lumicorp.com.py',
+  'rma' => 'https://www.instagram.com/rma.py/',
+  'cabipal' => 'https://cabipalmetalmek.com.py/',
+  'nestle' => 'https://www.nestle.com.py',
+  'cocacola' => 'https://www.coca-cola.com/py/es',
+  'petropar' => 'https://www.petropar.gov.py',
+  'cervepar' => 'https://www.cervepar.com.py',
+  'cafepar' => 'https://www.cafepar.com.py',
+  'dioverti' => 'https://www.instagram.com/dioverti_catering/',
 ];
 $dir = __DIR__ . '/datos';
 if (!is_dir($dir)) { @mkdir($dir, 0750); @file_put_contents($dir . '/.htaccess', "Require all denied\nDeny from all\n"); }

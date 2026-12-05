@@ -160,18 +160,18 @@ if ($filtroAn === '') {
       $bg = function ($u) use ($bk) { $c = stream_context_create(['http' => ['timeout' => 8, 'ignore_errors' => true, 'header' => "api-key: $bk\r\nAccept: application/json\r\n"]]); return json_decode((string)@file_get_contents('https://api.brevo.com/v3' . $u, false, $c), true); };
       $li = $bg('/contacts/lists/4');
       if (isset($li['totalSubscribers']) || isset($li['uniqueSubscribers'])) {
-        $altas = []; $off = 0; $tot = 0; $bl = 0;
+        $altas = []; $off = 0; $ntot = 0; $bl = 0;
         do {
           $cs = $bg('/contacts/lists/4/contacts?limit=500&offset=' . $off); $lote = $cs['contacts'] ?? [];
           foreach ($lote as $ct) {
-            $tot++;
+            $ntot++;
             if (!empty($ct['emailBlacklisted'])) { $bl++; continue; }
             $f = substr(date('Y-m-d', strtotime($ct['createdAt'] ?? 'now')), 0, 10); $altas[$f] = ($altas[$f] ?? 0) + 1;
           }
           $off += 500;
         } while (count($lote) === 500 && $off < 20000);
-        if ($tot > 0) {
-          $NLD = ['v' => 2, 'ts' => time(), 'total' => $tot, 'bajas' => $bl, 'activos' => $tot - $bl, 'altas' => $altas];
+        if ($ntot > 0) {
+          $NLD = ['v' => 2, 'ts' => time(), 'total' => $ntot, 'bajas' => $bl, 'activos' => $ntot - $bl, 'altas' => $altas];
           @file_put_contents($NLF, json_encode($NLD), LOCK_EX);
         }
       }
