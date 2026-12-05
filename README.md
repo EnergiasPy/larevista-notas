@@ -43,6 +43,13 @@ Con backup en la misma carpeta (`med.php.bak-20261126`):
   `/nota.html?id=<id>` -> `/n/<id>`. Backup en `.htaccess.bak-20261126`.
 - Queda en la carpeta un `med copy 1.php` del 01/11 (10 KB, copia vieja del panel) que conviene borrar.
 
+## Cambios en el servidor del 05/12/2026
+- ir.php: 25 anunciantes del newsletter + APESA como destinos medidos (slug = d). Respaldo: ir.bak-20261205.php.
+- med.php: el bloque de Brevo pisaba $tot y dejaba la publicidad en 0 arriba. Respaldo: med.bak-20261205.php.
+- Desde el N° 16, correr herramientas/newsletter_medir.py sobre cada newsletter antes de cargarlo en Brevo
+  (o=n16 inscriptos, o=n16s Sumate/Expo). Los clics salen en el medidor, "Enlaces medidos".
+- Probado: apesa, shell, aesa, cafepar, gulf y destino inválido; quedaron 5 clics "· prueba" en el medidor.
+
 ## Cambios en el servidor del 03/12/2026
 - robots.txt: se saco `Disallow: /ir.php`. Backup en `robots.bak-20261203.txt` (misma carpeta).
   Motivo: Search Console avisaba "Se ha indexado aunque un archivo robots.txt la tenia bloqueada"
