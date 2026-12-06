@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qué hay debajo de una estación de servicio · La Estación del Futuro</title>
+<meta name="description" content="Recorré capa por capa lo que hay debajo de una estación de servicio: tanques, cañerías, contención, detección de pérdidas, venteos, losa, separador e instalación eléctrica.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#0C1A29;--gr:#3A7D44;--gl:#6DBB78;--rd:#C0252D;--mu:#4A5B6C;--so:#F0F4F8;--bd:#DCE3EA;--bg:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--nv);font-family:Barlow,system-ui,sans-serif;line-height:1.5}
+.flag{height:12px;background:linear-gradient(#D52B1E 0 33%,#fff 33% 66%,#0038A8 66%)}
+header{max-width:1100px;margin:0 auto;padding:28px 16px 8px}
+.kick{color:var(--gr);font-weight:600;letter-spacing:.04em;font-size:14px}
+h1{font-family:'Bebas Neue';font-weight:400;font-size:clamp(38px,7vw,64px);line-height:1;margin:6px 0 10px}
+.lead{color:var(--mu);font-size:18px;max-width:760px;margin:0}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.stage{background:var(--so);border-radius:12px;padding:8px;position:sticky;top:8px}
+@media(max-width:820px){.stage{position:static}}
+svg{width:100%;height:auto;display:block}
+.hot{cursor:pointer;transition:opacity .2s}
+.hot:hover,.hot:focus{opacity:.85;outline:none}
+.dim .hot:not(.on){opacity:.28}
+.num{font-family:'Bebas Neue';font-size:22px}
+.tip{font-size:13px;color:var(--mu);text-align:center;margin:6px 0 2px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{border:1px solid var(--bd);border-left:6px solid var(--bd);border-radius:10px;padding:12px 14px;background:#fff;cursor:pointer}
+.item h3{margin:0;font-size:18px;display:flex;gap:10px;align-items:center}
+.item h3 b{font-family:'Bebas Neue';font-weight:400;font-size:24px;color:var(--gr);min-width:22px}
+.item .body{display:none;margin-top:8px;color:#26374A;font-size:16px}
+.item.on{border-left-color:var(--gr);background:#F7FBF7}
+.item.on .body{display:block}
+.item .rev{margin-top:8px;font-size:14px;color:var(--gr);font-weight:700}
+.nav{display:flex;gap:8px;margin-top:10px}
+.nav button{flex:1;font:600 15px Barlow;border:0;border-radius:8px;padding:10px;background:var(--nv);color:#fff;cursor:pointer}
+.nav button.sec{background:var(--bd);color:var(--nv)}
+section.close{max-width:1100px;margin:8px auto 0;padding:0 16px 24px}
+.box{background:var(--nv);color:#fff;border-radius:12px;padding:18px 20px}
+.box h2{font-family:'Bebas Neue';font-weight:400;color:var(--gl);font-size:30px;margin:0 0 6px}
+.box ul{margin:0;padding-left:20px}
+.note{color:var(--mu);font-size:13px;margin-top:12px}
+footer{background:var(--nv);color:#fff;padding:18px 16px}
+footer div{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer b{font-family:'Bebas Neue';font-weight:400;font-size:28px}footer b span{color:var(--gl)}
+footer a{color:#fff;font-weight:600;text-decoration:none;align-self:center}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<header>
+<div class="kick">TÉCNICA Y MANTENIMIENTO · INTERACTIVO</div>
+<h1>Qué hay debajo de una estación de servicio</h1>
+<p class="lead">Lo que se ve es la marquesina y los surtidores. Lo que más cuesta, y lo que más hay que cuidar, está bajo tierra. Tocá cada número del corte o cada capa de la lista.</p>
+</header>
+<main>
+<div class="stage" id="stage">
+<svg viewBox="0 0 800 560" role="img" aria-label="Corte esquemático de una estación de servicio">
+ <!-- cielo y suelo -->
+ <rect x="0" y="0" width="800" height="200" fill="#F7FAFC"/>
+ <rect x="0" y="200" width="800" height="360" fill="#D9C7A6"/>
+ <rect x="0" y="470" width="800" height="90" fill="#9FB8C9" opacity=".55"/>
+ <text x="790" y="548" text-anchor="end" font-size="13" fill="#2D4A60" font-family="Barlow">Napa freática (variable)</text>
+ <!-- marquesina y surtidores (referencia) -->
+ <rect x="250" y="70" width="330" height="18" fill="#0C1A29"/>
+ <rect x="300" y="88" width="8" height="104" fill="#8A97A5"/><rect x="522" y="88" width="8" height="104" fill="#8A97A5"/>
+ <rect x="370" y="138" width="34" height="54" rx="4" fill="#3A7D44"/><rect x="430" y="138" width="34" height="54" rx="4" fill="#3A7D44"/>
+ <!-- tienda -->
+ <rect x="620" y="120" width="140" height="72" fill="#E9EEF3" stroke="#B9C6D2"/><text x="660" y="162" text-anchor="middle" font-size="14" fill="#4A5B6C" font-family="Barlow">Tienda</text>
+ <!-- camión descarga -->
+ <rect x="40" y="132" width="120" height="50" rx="8" fill="#C9D4DF"/><rect x="160" y="148" width="40" height="34" rx="4" fill="#AAB8C6"/>
+ <circle cx="70" cy="188" r="10" fill="#4A5B6C"/><circle cx="180" cy="188" r="10" fill="#4A5B6C"/>
+
+ <!-- 6 LOSA -->
+ <g class="hot" data-k="6" tabindex="0"><rect x="0" y="192" width="800" height="16" fill="#9AA5B1"/>
+  <rect x="0" y="192" width="800" height="16" fill="none" stroke="#6E7B88"/></g>
+ <!-- 5 venteo y boca de descarga -->
+ <g class="hot" data-k="5" tabindex="0">
+  <rect x="214" y="40" width="6" height="168" fill="#0C1A29"/><path d="M210 40h14l-7-10z" fill="#0C1A29"/>
+  <rect x="196" y="186" width="22" height="22" fill="#6E7B88"/>
+  <path d="M207 208v40" stroke="#0C1A29" stroke-width="5"/></g>
+ <!-- 1 TANQUES -->
+ <g class="hot" data-k="1" tabindex="0">
+  <rect x="150" y="300" width="300" height="110" rx="55" fill="#C0252D"/>
+  <rect x="160" y="310" width="280" height="90" rx="45" fill="#E2484F"/>
+  <rect x="470" y="300" width="230" height="110" rx="55" fill="#C0252D"/>
+  <rect x="480" y="310" width="210" height="90" rx="45" fill="#E2484F"/>
+  <text x="300" y="362" text-anchor="middle" font-size="15" fill="#fff" font-family="Barlow" font-weight="700">Tanque (doble pared)</text>
+  <text x="585" y="362" text-anchor="middle" font-size="15" fill="#fff" font-family="Barlow" font-weight="700">Tanque</text></g>
+ <!-- 2 FOSA Y ANCLAJE -->
+ <g class="hot" data-k="2" tabindex="0">
+  <path d="M130 270h590v170H130z" fill="none" stroke="#7A6440" stroke-width="3" stroke-dasharray="8 6"/>
+  <rect x="140" y="420" width="570" height="14" fill="#7F8C99"/>
+  <path d="M200 410l-6 12M400 410l6 12M520 410l-6 12M660 410l6 12" stroke="#2D3B48" stroke-width="3"/></g>
+ <!-- 3 CAÑERÍAS Y SUMPS -->
+ <g class="hot" data-k="3" tabindex="0">
+  <rect x="280" y="236" width="40" height="64" fill="#3A7D44" opacity=".85"/>
+  <rect x="380" y="208" width="30" height="32" fill="#3A7D44" opacity=".85"/><rect x="440" y="208" width="30" height="32" fill="#3A7D44" opacity=".85"/>
+  <path d="M300 250H395M300 256H455" stroke="#0C1A29" stroke-width="4" fill="none"/>
+  <path d="M395 250v-10M455 256v-16" stroke="#0C1A29" stroke-width="4"/>
+  <path d="M207 248h0" stroke="#0C1A29"/></g>
+ <!-- 4 DETECCIÓN -->
+ <g class="hot" data-k="4" tabindex="0">
+  <rect x="742" y="208" width="14" height="300" fill="#fff" stroke="#0C1A29" stroke-width="2"/>
+  <circle cx="300" cy="300" r="7" fill="#F2C94C" stroke="#0C1A29" stroke-width="2"/>
+  <circle cx="300" cy="268" r="7" fill="#F2C94C" stroke="#0C1A29" stroke-width="2"/>
+  <circle cx="585" cy="300" r="7" fill="#F2C94C" stroke="#0C1A29" stroke-width="2"/></g>
+ <!-- 7 SEPARADOR -->
+ <g class="hot" data-k="7" tabindex="0">
+  <rect x="20" y="228" width="90" height="60" rx="6" fill="#2D6A8E"/>
+  <path d="M40 228v40M65 238v50M90 228v40" stroke="#fff" stroke-width="3"/>
+  <path d="M110 214h140" stroke="#2D6A8E" stroke-width="4" stroke-dasharray="6 4"/></g>
+ <!-- 8 ELÉCTRICA -->
+ <g class="hot" data-k="8" tabindex="0">
+  <path d="M410 222H690V192" stroke="#F2994A" stroke-width="5" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <rect x="676" y="168" width="28" height="24" fill="#F2994A"/></g>
+
+ <!-- números -->
+ <g font-family="Bebas Neue" font-size="22" text-anchor="middle">
+  <g class="hot" data-k="1"><circle cx="300" cy="388" r="15" fill="#0C1A29"/><text x="300" y="396" fill="#fff">1</text></g>
+  <g class="hot" data-k="2"><circle cx="680" cy="452" r="15" fill="#0C1A29"/><text x="680" y="460" fill="#fff">2</text></g>
+  <g class="hot" data-k="3"><circle cx="350" cy="232" r="15" fill="#0C1A29"/><text x="350" y="240" fill="#fff">3</text></g>
+  <g class="hot" data-k="4"><circle cx="749" cy="232" r="15" fill="#0C1A29"/><text x="749" y="240" fill="#fff">4</text></g>
+  <g class="hot" data-k="5"><circle cx="242" cy="60" r="15" fill="#0C1A29"/><text x="242" y="68" fill="#fff">5</text></g>
+  <g class="hot" data-k="6"><circle cx="560" cy="200" r="15" fill="#0C1A29"/><text x="560" y="208" fill="#fff">6</text></g>
+  <g class="hot" data-k="7"><circle cx="65" cy="306" r="15" fill="#0C1A29"/><text x="65" y="314" fill="#fff">7</text></g>
+  <g class="hot" data-k="8"><circle cx="720" cy="160" r="15" fill="#0C1A29"/><text x="720" y="168" fill="#fff">8</text></g>
+ </g>
+</svg>
+<p class="tip">Esquema ilustrativo, sin escala. Cada estación se diseña según su proyecto y sus normas.</p>
+<div class="nav"><button class="sec" id="prev">‹ Anterior</button><button id="next">Siguiente ›</button></div>
+</div>
+
+<div class="list" id="list">
+ <div class="item" data-k="1"><h3><b>1</b>Los tanques</h3><div class="body">Es donde se guarda el combustible, enterrado bajo la playa. Hoy lo habitual es el tanque de <b>doble pared</b>: un tanque adentro de otro, con un espacio entre los dos (el intersticio). Si la pared interna falla, el combustible queda contenido en la externa y no llega al suelo. Una estación suele tener un tanque o un compartimento por producto.<div class="rev">Revisá: la prueba de estanqueidad y el estado del intersticio.</div></div></div>
+ <div class="item" data-k="2"><h3><b>2</b>La fosa y el anclaje</h3><div class="body">Los tanques no se apoyan sobre la tierra: van en una fosa excavada, sobre una base y rodeados de un relleno especificado por el fabricante. Cuando están vacíos flotan como un barco, así que donde la napa está alta se los <b>ancla</b> a una losa o a muertos de hormigón para que el agua no los empuje hacia arriba.<div class="rev">Revisá: que el proyecto haya considerado el nivel de la napa del terreno.</div></div></div>
+ <div class="item" data-k="3"><h3><b>3</b>Las cañerías y las cámaras de contención</h3><div class="body">Del tanque al surtidor el combustible viaja por cañerías enterradas, también de doble pared en las instalaciones modernas. Donde hay uniones —arriba del tanque y debajo de cada surtidor— se colocan <b>cámaras de contención</b> (sumps): cajas estancas que atrapan cualquier goteo antes de que llegue al suelo.<div class="rev">Revisá: que las cámaras estén secas, sin agua ni combustible acumulado.</div></div></div>
+ <div class="item" data-k="4"><h3><b>4</b>La detección de pérdidas</h3><div class="body">Sensores en el intersticio de los tanques y en las cámaras de contención avisan si aparece líquido donde no debería. A eso se suman los <b>pozos de monitoreo</b>, que permiten tomar muestras del subsuelo y del agua alrededor de la estación. La idea es enterarse de una pérdida en horas, no en años.<div class="rev">Revisá: que los sensores estén conectados y que la consola no tenga alarmas pendientes.</div></div></div>
+ <div class="item" data-k="5"><h3><b>5</b>La descarga y los venteos</h3><div class="body">El camión descarga por <b>bocas de llenado</b> con cierre, ubicadas en cámaras al nivel del piso. Cada tanque tiene además un <b>venteo</b>: un caño que sube por encima de la marquesina para que el tanque respire cuando entra o sale combustible, sin acumular presión ni vapores a la altura de la gente.<div class="rev">Revisá: tapas, juntas y la válvula de sobrellenado.</div></div></div>
+ <div class="item" data-k="6"><h3><b>6</b>La losa y el pavimento</h3><div class="body">Toda la playa de carga lleva un pavimento de hormigón preparado para resistir hidrocarburos y el peso de los camiones. Las pendientes y las <b>canaletas perimetrales</b> llevan cualquier derrame y el agua de lluvia hacia un solo lugar, en lugar de dejarlos escurrir hacia la calle o el suelo.<div class="rev">Revisá: fisuras, juntas abiertas y canaletas tapadas.</div></div></div>
+ <div class="item" data-k="7"><h3><b>7</b>El separador de hidrocarburos</h3><div class="body">El agua que cae sobre la playa arrastra restos de combustible y aceite. Antes de ir al desagüe pasa por un <b>separador</b>: una cámara con tabiques donde el hidrocarburo, más liviano, queda arriba y se retira, y el agua sale limpia.<div class="rev">Revisá: la limpieza periódica y quién retira el residuo.</div></div></div>
+ <div class="item" data-k="8"><h3><b>8</b>La instalación eléctrica</h3><div class="body">Alrededor de los surtidores, las bocas y los venteos hay vapores inflamables, así que esa zona se clasifica y todo lo eléctrico que pasa por ahí —cañerías, cajas, motores, luminarias— tiene que ser <b>a prueba de explosión</b>, con sellos que impiden que el vapor viaje por los caños hasta el tablero.<div class="rev">Revisá: sellos, puesta a tierra y que no haya cables improvisados en la playa.</div></div></div>
+</div>
+</main>
+<section class="close">
+<div class="box">
+<h2>Qué revisar cada año en una estación que ya funciona</h2>
+<ul>
+<li>Prueba de estanqueidad de tanques y cañerías.</li>
+<li>Cámaras de contención secas y sensores funcionando.</li>
+<li>Separador limpio y residuos retirados por un gestor habilitado.</li>
+<li>Puesta a tierra, sellos y tableros de la zona clasificada.</li>
+</ul>
+</div>
+<p class="note">Esquema elaborado por Energías LATAM con fines informativos. No reemplaza el proyecto de un profesional ni la normativa vigente del MIC y del Ministerio del Ambiente.</p>
+</section>
+<footer><div><b>LA ESTACIÓN <span>DEL FUTURO</span></b><a href="https://energiaslatam.com">energiaslatam.com</a></div></footer>
+<script>
+const items=[...document.querySelectorAll('.item')],stage=document.getElementById('stage');let cur=0;
+function sel(k,scroll){cur=k;items.forEach(i=>i.classList.toggle('on',+i.dataset.k===k));
+ document.querySelectorAll('.hot').forEach(h=>h.classList.toggle('on',+h.dataset.k===k));
+ stage.classList.toggle('dim',k>0);
+ if(scroll){const el=items[k-1];if(window.innerWidth<=820)el.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+document.querySelectorAll('.hot').forEach(h=>{h.addEventListener('click',()=>sel(+h.dataset.k,true));h.addEventListener('keydown',e=>{if(e.key==='Enter')sel(+h.dataset.k,true)})});
+items.forEach(i=>i.addEventListener('click',()=>sel(+i.dataset.k===cur?0:+i.dataset.k,false)));
+document.getElementById('next').onclick=()=>sel(cur>=8?1:cur+1,true);
+document.getElementById('prev').onclick=()=>sel(cur<=1?8:cur-1,true);
+sel(1,false);
+</script>
+</body>
+</html>
