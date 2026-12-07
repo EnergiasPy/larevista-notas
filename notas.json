@@ -1355,5 +1355,17 @@
   "autor": "Fernando Berdichevsky",
   "img": "img/2026-12-06-chile-estaciones-servicio-descuentos-bancos-apps-precio-ley-1.jpg",
   "hora": "12:23"
+ },
+ {
+  "id": "2026-12-07-que-hay-debajo-de-una-estacion-de-servicio",
+  "estado": "borrador",
+  "fecha": "2026-12-07",
+  "pais": "py",
+  "cat": "Técnica y mantenimiento",
+  "titulo": "Qué hay debajo de una estación de servicio: el recorrido capa por capa, en un esquema interactivo",
+  "bajada": "Tanques de doble pared, cámaras de contención, detección de pérdidas, separador e instalación a prueba de explosión: lo que el cliente nunca ve y lo que hay que revisar cada año.",
+  "autor": "Fernando Berdichevsky",
+  "img": "img/2026-12-07-que-hay-debajo-de-una-estacion-de-servicio-1.jpg",
+  "hora": "06:47"
  }
 ]
