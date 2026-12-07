@@ -1,0 +1,187 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#cfd8df;font-family:'Barlow',Arial,sans-serif}
+canvas{display:block}
+#top{position:absolute;left:0;right:0;top:0;padding:70px 60px 0;color:#0C1A29}
+#kick{font-weight:700;letter-spacing:.08em;color:#2f7d3a;font-size:30px}
+#ttl{font-family:'Bebas Neue',Impact,sans-serif;font-size:96px;line-height:.95;margin-top:10px;text-shadow:0 2px 0 rgba(255,255,255,.6)}
+#num{display:inline-block;background:#0C1A29;color:#fff;border-radius:50%;width:74px;height:74px;text-align:center;line-height:76px;font-family:'Bebas Neue',Impact;font-size:52px;margin-right:18px;vertical-align:12px}
+#sub{position:absolute;left:60px;right:60px;bottom:170px;background:rgba(12,26,41,.88);color:#fff;font-size:42px;font-weight:600;line-height:1.25;padding:26px 32px;border-radius:14px;border-left:10px solid #6DBB78}
+#wm{position:absolute;right:40px;top:40px;width:130px;opacity:.85}
+#foot{position:absolute;left:0;right:0;bottom:0;height:110px;background:#0C1A29;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 60px;box-sizing:border-box}
+#foot b{font-family:'Bebas Neue',Impact;font-size:52px;font-weight:400}#foot b span{color:#6DBB78}
+#foot i{font-style:normal;font-weight:700;font-size:34px}
+#end{position:absolute;inset:0;background:#0C1A29;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;opacity:0}
+#end img{width:420px}
+#end h2{font-family:'Bebas Neue',Impact;font-weight:400;font-size:110px;margin:40px 0 0;text-align:center;line-height:.95}
+#end p{font-size:48px;color:#6DBB78;font-weight:700;margin:24px 0 0}
+#end small{font-size:30px;color:#b9c6d2;margin-top:60px}
+#ai{position:absolute;left:60px;top:1790px;color:#4A5B6C;font-size:22px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+</head><body>
+<div id="top"><div id="kick">LA ESTACIÓN DEL FUTURO · TÉCNICA</div><div id="ttl"></div></div>
+<img id="wm" src="LOGO">
+<div id="sub"></div>
+<div id="foot"><b>LA ESTACIÓN <span>DEL FUTURO</span></b><i>energiaslatam.com</i></div>
+<div id="end"><img src="LOGO"><h2>¿QUÉ HAY DEBAJO<br>DE TU ESTACIÓN?</h2><p>Recorrelo en energiaslatam.com</p><small>Esquema ilustrativo · Energías LATAM</small></div>
+<script src="node_modules/three/build/three.min.js"></script>
+<script>
+const W=1080,H=1920;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.setSize(W,H);R.setPixelRatio(1);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.insertBefore(R.domElement,document.body.firstChild);
+const S=new THREE.Scene();S.background=new THREE.Color(0xdfe7ee);S.fog=new THREE.Fog(0xdfe7ee,60,120);
+const C=new THREE.PerspectiveCamera(42,W/H,.1,300);
+S.add(new THREE.HemisphereLight(0xffffff,0x8a7a60,.75));
+const sun=new THREE.DirectionalLight(0xffffff,.85);sun.position.set(-18,30,14);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:90});S.add(sun);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:.05},o));
+function box(w,h,d,m,x,y,z){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=b.receiveShadow=true;S.add(b);return b}
+function cyl(r,h,m,x,y,z,axis){const g=new THREE.CylinderGeometry(r,r,h,40);const c=new THREE.Mesh(g,m);if(axis==='x')c.rotation.z=Math.PI/2;if(axis==='z')c.rotation.x=Math.PI/2;c.position.set(x,y,z);c.castShadow=c.receiveShadow=true;S.add(c);return c}
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ss=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)};
+const soil=M(0x8b6b4a),soilD=M(0x6e533a),grass=M(0x9aa58a),conc=M(0xb9bec4),sand=M(0xe2cf9c),tankM=M(0x9aa3ab,{metalness:.35,roughness:.45});
+const navy=M(0x0C1A29),green=M(0x3A7D44),sumpM=M(0x1d2329,{roughness:.6}),yellow=M(0xf2b632,{roughness:.6});
+const PX=6,PZ=4,PD=4.5,G0=-7;
+// suelo profundo con hueco de fosa
+box(40,6,30,soil,0,-4.2,-1).position.y=-4.2;
+S.children.pop();S.remove(S.children[S.children.length]);
+function ring(y0,y1,mat){const h=y1-y0,yc=(y0+y1)/2,arr=[];
+ arr.push(box(40,h,13,mat,0,yc,-PZ-6.5));arr.push(box(40,h,9,mat,0,yc,PZ+4.5+2));
+ arr.push(box(40/2-PX,h,2*PZ,mat,-(PX+(20-PX)/2),yc,0));arr.push(box(20-PX,h,2*PZ,mat,PX+(20-PX)/2,yc,0));return arr}
+ring(G0,-1.2,soil);
+// capa superior (0 a -1.2): alrededor de la fosa + franja de zanja al frente
+const topA=[box(40,1.2,13,grass,0,-.6,-PZ-6.5),box(20-PX,1.2,2*PZ,grass,-(PX+(20-PX)/2),-.6,0),box(20-PX,1.2,2*PZ,grass,PX+(20-PX)/2,-.6,0),
+ box(40,1.2,4.5,grass,0,-.6,PZ+6.75+2.25-1.1)];
+const strip=box(40,1.2,4.5,grass,0,-.6,PZ+2.25); // franja de la zanja (z 4..8.5)
+const trench=box(40,.05,4.5,soilD,0,-1.18,PZ+2.25);trench.visible=false;
+// tapón de la fosa (se excava)
+const plug=box(2*PX,1,2*PZ,soil,0,0,0);
+const pitFloor=box(2*PX,.1,2*PZ,soilD,0,-PD-.05,0);
+// napa
+const napa=box(2*PX-.05,.6,2*PZ-.05,M(0x4b8fd1,{transparent:true,opacity:.0}),0,-PD+.3,0);
+// platea y muertos
+const platea=box(2*PX-.2,.3,2*PZ-.2,conc,0,-PD+.15,0);
+const muertos=[];for(const z of [-1.8,1.8])for(const x of [-4,0,4])muertos.push(box(.9,.35,.9,conc,x,-PD+.47,z));
+const arena=box(2*PX-.2,.3,2*PZ-.2,sand,0,-PD+.45,0);
+const fill=box(2*PX-.2,1,2*PZ-.2,sand,0,0,0);
+// tanques
+const TR=1.25,TL=9,TY=-PD+.6+TR;
+function tank(z){const g=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(TR,TR,TL,48),tankM);c.rotation.z=Math.PI/2;c.castShadow=c.receiveShadow=true;g.add(c);
+ for(const s of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(TR,32,16,0,Math.PI*2,0,Math.PI/2),tankM);e.scale.y=.35;e.rotation.z=s*-Math.PI/2;e.position.x=s*TL/2;e.castShadow=true;g.add(e)}
+ for(const x of[-3.6,-1.2,1.2,3.6]){const r=new THREE.Mesh(new THREE.TorusGeometry(TR+.02,.05,8,48),M(0x3a4148));r.rotation.y=Math.PI/2;r.position.x=x;g.add(r)}
+ g.position.set(0,TY,z);S.add(g);return g}
+const tanks=[tank(-1.8),tank(1.8)];
+// grúa
+const crane=new THREE.Group();S.add(crane);
+const cb=new THREE.Mesh(new THREE.BoxGeometry(3,1.6,6),yellow);cb.position.set(0,.8,-12);crane.add(cb);
+const mast=new THREE.Mesh(new THREE.BoxGeometry(.7,9,.7),yellow);mast.position.set(0,5.5,-11);crane.add(mast);
+const boom=new THREE.Mesh(new THREE.BoxGeometry(.45,.45,1),yellow);crane.add(boom);
+const cable=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1,6),navy);crane.add(cable);
+// excavadora
+const exc=new THREE.Group();S.add(exc);
+const eb=new THREE.Mesh(new THREE.BoxGeometry(3,1.6,2.4),yellow);eb.position.y=1.3;exc.add(eb);
+const et=new THREE.Mesh(new THREE.BoxGeometry(3.6,.7,3),navy);et.position.y=.35;exc.add(et);
+const arm1=new THREE.Group();arm1.position.set(1.3,1.8,0);exc.add(arm1);
+const a1=new THREE.Mesh(new THREE.BoxGeometry(4.5,.45,.45),yellow);a1.position.x=2.2;arm1.add(a1);
+const arm2=new THREE.Group();arm2.position.x=4.4;arm1.add(arm2);
+const a2=new THREE.Mesh(new THREE.BoxGeometry(.4,3.4,.4),yellow);a2.position.y=-1.6;arm2.add(a2);
+exc.position.set(-PX-3.2,0,-1);
+const pile=new THREE.Mesh(new THREE.ConeGeometry(3.5,2.6,24),soil);pile.position.set(-12,0,-8);pile.castShadow=true;S.add(pile);
+// sumps
+const sumps=[];for(const z of[-1.8,1.8])for(const x of[-3,0,3]){const s=cyl(.45,1,sumpM,x,0,z);sumps.push(s)}
+const dsp=[];for(const x of[-4,4])dsp.push(cyl(.5,1,sumpM,x,0,PZ+3.6));
+// cañerías
+const pipeM=M(0x2f7d3a,{roughness:.5}),descM=M(0xd97a1a,{roughness:.5}),ventM=M(0x6c7a88,{roughness:.5});
+const pipes=[];
+function seg(a,b,r,m){const d=new THREE.Vector3().subVectors(b,a),L=d.length();const g=new THREE.CylinderGeometry(r,r,1,12);g.translate(0,.5,0);
+ const p=new THREE.Mesh(g,m);p.position.copy(a);p.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());p.userData={L};p.scale.y=.001;p.castShadow=true;S.add(p);return p}
+function path(pts,r,m,t0,t1){const segs=[];let tot=0;for(let i=0;i<pts.length-1;i++){const s=seg(pts[i],pts[i+1],r,m);segs.push(s);tot+=s.userData.L}
+ pipes.push({segs,tot,t0,t1})}
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),PY=-.75;
+// impulsión: un sump de cada tanque a cada surtidor
+[[-3,-1.8,-4],[0,1.8,-4],[3,-1.8,4],[0,-1.8,4],[-3,1.8,-4],[3,1.8,4]].forEach(([x,z,dx],i)=>path([V(x,PY,z),V(x,PY,PZ+1.3+i*.12),V(dx,PY,PZ+1.3+i*.12),V(dx,PY,PZ+3.6)],.09,pipeM,35.2+i*.35,38.5+i*.35));
+// descargas 4"
+const buckets=[];[-3,0,3].forEach((x,i)=>{buckets.push(cyl(.35,.4,descM,x+.6,-.2,-PZ-1.6));path([V(x+.6,-.4,-PZ-1.6),V(x+.6,PY,-PZ-1.6),V(x+.6,PY,-1.8-.6),V(x,PY,-1.8)],.11,descM,38.5+i*.3,40.5+i*.3)});
+// venteos
+const vent=cyl(.09,8,ventM,PX+2,4,-PZ-3);vent.scale.y=.001;
+path([V(3,PY+.1,1.8),V(PX+2,PY+.1,1.8),V(PX+2,PY+.1,-PZ-3)],.08,ventM,40,42);
+// final: losa, islas, surtidores, techo
+const slab=box(2*PX,.3,2*PZ,conc,0,-.15,0);
+const islands=[],disp=[];for(const x of[-4,4]){islands.push(box(1.6,.25,4.2,conc,x,.12,PZ+3.6));
+ const d=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(1,2.1,.7),navy);b.position.y=1.3;b.castShadow=true;d.add(b);
+ const p=new THREE.Mesh(new THREE.BoxGeometry(.85,.5,.72),green);p.position.y=1.9;d.add(p);d.position.set(x,0,PZ+3.6);S.add(d);disp.push(d)}
+const canopy=new THREE.Group();S.add(canopy);
+for(const x of[-4,4]){const c=new THREE.Mesh(new THREE.BoxGeometry(.4,5.6,.4),M(0xe9eef3));c.position.set(x,2.8,PZ+3.6);c.castShadow=true;canopy.add(c)}
+const roof=new THREE.Mesh(new THREE.BoxGeometry(14,.9,8),M(0xf4f6f8));roof.position.set(0,6,PZ+3.6);roof.castShadow=true;canopy.add(roof);
+const band=new THREE.Mesh(new THREE.BoxGeometry(14.05,.35,8.05),green);band.position.set(0,5.6,PZ+3.6);canopy.add(band);
+const tex=new THREE.TextureLoader().load('LOGO');tex.encoding=THREE.sRGBEncoding;
+const logoP=new THREE.Mesh(new THREE.CircleGeometry(1.3,48),new THREE.MeshBasicMaterial({map:tex,transparent:true}));logoP.position.set(0,6.1,PZ+3.6+4.06);canopy.add(logoP);
+const totem=new THREE.Group();S.add(totem);
+const tp=new THREE.Mesh(new THREE.BoxGeometry(1.8,6,.5),navy);tp.position.y=3;tp.castShadow=true;totem.add(tp);
+const tl=new THREE.Mesh(new THREE.CircleGeometry(.8,48),new THREE.MeshBasicMaterial({map:tex,transparent:true}));tl.position.set(0,5,.26);totem.add(tl);
+totem.position.set(-10.5,0,PZ+6);
+const lids=[];for(const s of sumps){const l=cyl(.55,.04,M(0x2b3238),s.position.x,.02,s.position.z);lids.push(l)}
+
+const STG=[
+ [0,3.5,'','ASÍ SE CONSTRUYE<br>UNA ESTACIÓN POR DENTRO','Todo lo que el cliente nunca ve, paso a paso.'],
+ [3.5,9,1,'EXCAVACIÓN','Primero se excava la fosa donde van a ir los tanques.'],
+ [9,14,2,'ANCLAJES','Si la napa está alta, se hace la platea y se anclan los tanques para que no floten.'],
+ [14,17.5,3,'CAMA DE ARENA','Sobre la base va una cama de arena nivelada.'],
+ [17.5,27,4,'BAJADA DE TANQUES','Con la grúa se bajan los tanques: dos tanques de tres compartimentos, seis productos.'],
+ [27,31,5,'RELLENO CON ARENA','Se tapan los tanques con arena y se rellena la fosa.'],
+ [31,35,6,'SUMPS','Sobre cada boca del tanque y bajo cada surtidor va una cámara estanca: el sump.'],
+ [35,42.5,7,'TENDIDO DE CAÑERÍAS','Se tienden las cañerías: impulsión a los surtidores, descargas y venteos.'],
+ [42.5,49,8,'LOSA, ISLAS Y TECHO','Se cierra con la losa, las islas, los surtidores y el techo.'],
+ [49,54,'','','']];
+const TOTAL=54;
+const ttl=document.getElementById('ttl'),sub=document.getElementById('sub'),end=document.getElementById('end');
+let lastStage=-1;
+window.setT=function(t){
+ // stage text
+ const si=STG.findIndex(s=>t>=s[0]&&t<s[1]);if(si!==lastStage){lastStage=si;const s=STG[si];
+  ttl.innerHTML=(s[2]?'<span id="num">'+s[2]+'</span>':'')+s[3];sub.textContent=s[4];sub.style.display=s[4]?'block':'none'}
+ end.style.opacity=ss(49,49.8,t);
+ // excavation
+ const ex=ss(3.8,8.6,t),top=-ex*PD;const ph=top-G0;plug.scale.y=Math.max(ph,.001);plug.position.y=(top+G0)/2;plug.visible=ex<.999;
+ exc.visible=t<17.5;arm1.rotation.z=-.5+Math.sin(t*2.6)*.35*(t>3.5&&t<9?1:0);arm2.rotation.z=.3+Math.sin(t*2.6+1)*.4*(t>3.5&&t<9?1:0);
+ pile.scale.setScalar(.2+ss(3.8,8.6,t)*.8-ss(27,30.5,t)*.6);pile.position.y=pile.scale.y*1.3;
+ // napa / anclajes
+ napa.material.opacity=.55*ss(9,10,t)*(1-ss(13,14,t));
+ platea.visible=t>=9.6;platea.scale.y=Math.max(ss(9.6,11,t),.001);platea.position.y=-PD+.15*platea.scale.y;
+ muertos.forEach((m,i)=>{m.visible=t>11+i*.15});
+ arena.visible=t>=14.2;arena.scale.y=Math.max(ss(14.2,16.8,t),.001);arena.position.y=-PD+.3+.15*arena.scale.y;
+ muertos.forEach(m=>m.position.y=-PD+.47);
+ // tanques con grúa
+ crane.visible=t>16.5&&t<29;
+ tanks.forEach((tk,i)=>{const a=18+i*4.3,b=a+3.8;const k=ss(a,b,t);tk.visible=t>=a-.8;tk.position.y=TY+(1-k)*9;
+  if(t>=a-.8&&t<b+.6){const tip=V(0,10.5,tk.position.z);const base=V(0,9.8,-11);const d=tip.clone().sub(base);boom.scale.z=d.length();boom.position.copy(base.clone().add(d.clone().multiplyScalar(.5)));boom.lookAt(tip);
+   const top=tk.position.y+TR;cable.scale.y=Math.max(tip.y-top,.01);cable.position.set(0,(tip.y+top)/2,tk.position.z)}});
+ // relleno
+ const f=ss(27.2,30.6,t),ft=-PD+.6+f*(2*TR+.6);fill.visible=f>0;fill.scale.y=Math.max(ft-(-PD+.6),.001);fill.position.y=(ft+(-PD+.6))/2;
+ const f2=ss(42.6,44.2,t);if(f2>0){const ft2=ft+f2*(-.3-ft);fill.scale.y=ft2-(-PD+.6);fill.position.y=(ft2+(-PD+.6))/2}
+ // sumps
+ sumps.forEach((s,i)=>{const k=ss(31.2+i*.25,32.4+i*.25,t);s.visible=k>0;const y0=TY+TR,h=-y0;s.scale.y=Math.max(k*h,.001);s.position.y=y0+s.scale.y/2});
+ const tr=t>=31&&t<44.5;strip.visible=!tr;trench.visible=tr;
+ dsp.forEach((s,i)=>{const k=ss(33+i*.4,34.2+i*.4,t);s.visible=k>0;s.scale.y=Math.max(k*1.1,.001);s.position.y=-1.2+s.scale.y/2});
+ // cañerías
+ pipes.forEach(p=>{let L=ss(p.t0,p.t1,t)*p.tot;p.segs.forEach(sg=>{const l=cl(L,0,sg.userData.L);sg.scale.y=Math.max(l,.001);sg.visible=l>.001;L-=sg.userData.L})});
+ buckets.forEach((b,i)=>b.visible=t>38.3+i*.3);
+ const vv=ss(41.2,42.4,t);vent.visible=vv>0;vent.scale.y=Math.max(vv*8,.001);vent.position.y=-.75+vent.scale.y/2;
+ // final
+ const s1=ss(44,45.2,t);slab.visible=s1>0;slab.scale.y=Math.max(s1,.001);
+ if(t>=44.5)strip.material=conc,topA.forEach(b=>b.material=t>45?conc:grass);
+ lids.forEach(l=>l.visible=t>45);
+ islands.forEach(i=>i.visible=t>45.4);disp.forEach((d,i)=>{const k=ss(45.6+i*.3,46.6+i*.3,t);d.visible=k>0;d.scale.y=Math.max(k,.001)});
+ const cy=ss(46.5,48.2,t);canopy.visible=cy>0;canopy.scale.y=Math.max(cy,.001);
+ const tt=ss(47,48.4,t);totem.visible=tt>0;totem.scale.y=Math.max(tt,.001);
+ // cámara
+ const ang=-.75+t/TOTAL*1.2;let rad=31,hy=21,tgt=V(0,-1.6,1.5);
+ const zin=ss(9,11,t)*(1-ss(16.5,18,t))+ss(31,32.5,t)*(1-ss(35,36,t));rad-=zin*5;hy-=zin*3;tgt.y-=zin*1.2;
+ const zout=ss(44,48,t);rad+=zout*4;hy-=zout*7;tgt.y+=zout*3.4;tgt.z+=zout*2;
+ C.position.set(tgt.x+Math.sin(ang)*rad,tgt.y+hy,tgt.z+Math.cos(ang)*rad);C.lookAt(tgt);
+ R.render(S,C);return true};
+window.TOTAL=TOTAL;
+window.setT(0);
+</script></body></html>
