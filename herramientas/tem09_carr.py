@@ -45,15 +45,15 @@ fig,ax=base(1,'TÉCNICA Y MANTENIMIENTO')
 for i,(l,c_) in enumerate([('TEMPORAL:',W),('QUÉ REVISAR',W),('EN TU ESTACIÓN',G)]):
     ax.text(66,250+i*132,l,fontfamily=BB,fontsize=96,color=c_,va='center')
 ax.add_patch(Rectangle((70,700),140,7,color=G))
-for i,l in enumerate(['Antes de volver a vender:','agua en los tanques,','cámaras y encendido']):
+for i,l in enumerate(['Antes de volver a vender:','agua en los tanques','e instalación eléctrica']):
     ax.text(70,790+i*62,l,fontfamily=B,fontweight='bold',fontsize=38,color=W,va='center')
 ax.text(70,1060,'Guardalo para la próxima tormenta',fontfamily=B,fontweight='semibold',fontsize=27,color=M,va='center')
 save(fig,1)
 for k,(tag,t,items) in enumerate([
  ('EL TEMPORAL',['80 %','SIN LUZ'],[('Asunción y Central, según la ANDE','Interior: entre 20 y 25 %'),('Ráfagas de 100 a 120 km/h','Árboles sobre las redes'),('90 % del suministro en 2 días','Algunas zonas pueden tardar más')]),
- ('PRIMERO, EL AGUA',['MEDÍ','CADA TANQUE'],[('Pasta detectora antes de vender','En todos los productos'),('Si hay agua, no despaches','Retirala y avisá a la distribuidora'),('Más barato que un motor dañado','Del cliente')]),
- ('LAS CÁMARAS',['SECÁ','ANTES'],[('Agua sobre bocas de llenado','Sacala antes de abrir tapas'),('Sumps inundados','Que no termine en el tanque'),('Juntas y tapas','Revisá que cierren bien')]),
- ('CUANDO VUELVA LA LUZ',['ENCENDÉ','POR PARTES'],[('Tablero, luces, sistemas','Y las bombas al final'),('Consola de detección de pérdidas','No borres alarmas sin revisar'),('Generador sin agua cerca','De tableros y surtidores')]),
+ ('PRIMERO, EL AGUA',['MEDÍ','CADA TANQUE'],[('Pasta detectora antes de vender','En todos los productos'),('Si hay agua, no despaches','Avisá a la distribuidora y al técnico'),('Más barato que un motor dañado','Del cliente')]),
+ ('SI EL AGUA LLEGÓ A LA INSTALACIÓN',['AISLÁ','EL SECTOR'],[('Tableros, surtidores, bombas o cámaras','Si el agua llegó o pudo llegar'),('No energices','Ni con la red ni con un generador'),('No retires el agua por tu cuenta','Puede tener combustible')]),
+ ('ANTES DE REABRIR',['REVISIÓN','CALIFICADA'],[('Avisá al servicio técnico','Y a tu distribuidora'),('Eléctrica, combustible y detección','Que las revise personal calificado'),('Recién ahí, despacho','No antes')]),
  ('Y ADEMÁS',['REGISTRÁ','Y AVISÁ'],[('Fotos de techo, cartelería y tótem','Para el seguro y mantenimiento'),('Tienda: cadena de frío','Anotá lo que se perdió'),('Si tu zona tarda más','Avisá a tus flotas dónde cargar')])]):
     fig,ax=base(k+2,tag)
     y=title(ax,t,size=96,step=112)
