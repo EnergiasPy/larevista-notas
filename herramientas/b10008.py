@@ -13,7 +13,7 @@ fig=plt.figure(figsize=(16,10.67),dpi=100,facecolor='white'); ax=fig.add_axes([0
 for i,c in enumerate(('#D52B1E','#FFFFFF','#0038A8')): ax.add_patch(Rectangle((0,i*6),1600,6,color=c))
 ax.add_patch(Rectangle((0,0),1600,18,fill=False,ec='#DCE3EA',lw=1))
 ax.text(80,72,'BIOCOMBUSTIBLES · PARAGUAY',fontfamily=B,fontweight='semibold',fontsize=20,color=GR,va='center')
-ax.text(76,148,'B100 PARA BARCOS: PRIMERA CARGA MAÑANA',fontfamily=BB,fontsize=66,color=NV,va='center')
+ax.text(76,148,'B100 PARA BARCOS: PRIMERA CARGA EN VILLETA',fontfamily=BB,fontsize=66,color=NV,va='center')
 ax.text(80,214,'Biodiésel puro solo para embarcaciones. La mezcla del surtidor terrestre no cambia.',fontfamily=B,fontsize=23,color=MU,va='center')
 ax.add_patch(Rectangle((80,240),80,5,color=RD))
 def card(x,w,k,big,t1,t2,col,fs=64):
@@ -22,7 +22,7 @@ def card(x,w,k,big,t1,t2,col,fs=64):
     ax.text(x+40,422,big,fontfamily=BB,fontsize=fs,color=col,va='center')
     ax.text(x+40,496,t1,fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
     ax.text(x+40,526,t2,fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
-card(80,450,'PRIMERA CARGA','MIÉ 9:30','puerto TLP de Villeta,','a una embarcación fluvial',GR)
+card(80,450,'PRIMERA CARGA','9 DE DIC.','puerto TLP de Villeta,','a una embarcación fluvial',GR)
 card(570,450,'RESOLUCIÓN DEL MIC','N° 0908','de 2026: B100 solo','para embarcaciones',NV)
 card(1060,460,'EN EL SURTIDOR','B8 EN ENERO','Resolución N° 565 del MIC:','la mezcla terrestre sigue aparte',RD)
 rb(ax,80,586,1440,214,NV,10)
