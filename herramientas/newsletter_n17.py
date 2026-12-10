@@ -14,13 +14,13 @@ def sub1(pat,rep,s,flags=re.S):
     assert n==1, 'no encontre: '+pat[:60]
     return out
 
-DEST='2026-12-09-temporal-cortes-de-luz-estaciones-agua-en-tanques-que-revisar'
-TAMBIEN=['2026-12-08-ueno-bank-bcp-primera-adjudicacion-10-entidades-que-cambia-estaciones',
-         '2026-12-08-biodiesel-b100-embarcaciones-villeta-primera-carga-resolucion-mic',
-         '2026-12-07-brasil-subsidio-diesel-vence-diciembre-estaciones-frontera']
-MAS=['2026-12-07-que-hay-debajo-de-una-estacion-de-servicio',
-     '2026-12-06-cuanto-cuesta-abrir-estacion-servicio-paraguay-presupuesto',
-     '2026-12-06-chile-estaciones-servicio-descuentos-bancos-apps-precio-ley']
+DEST='2026-12-10-temporal-hospitales-generadores-combustible-quien-autoriza-carga-sin-sistema'
+TAMBIEN=['2026-12-09-temporal-cortes-de-luz-estaciones-agua-en-tanques-que-revisar',
+         '2026-12-08-ueno-bank-bcp-primera-adjudicacion-10-entidades-que-cambia-estaciones',
+         '2026-12-08-biodiesel-b100-embarcaciones-villeta-primera-carga-resolucion-mic']
+MAS=['2026-12-07-brasil-subsidio-diesel-vence-diciembre-estaciones-frontera',
+     '2026-12-07-que-hay-debajo-de-una-estacion-de-servicio',
+     '2026-12-06-cuanto-cuesta-abrir-estacion-servicio-paraguay-presupuesto']
 PEND=[i for i in [DEST]+TAMBIEN+MAS if N[i]['estado']!='publicada']
 if PEND: print('OJO, todavia en borrador:',PEND)
 
@@ -29,12 +29,13 @@ h=h.replace('<title>La Estación del Futuro · N° 16</title>','<title>La Estaci
 assert 'NEWSLETTER · N° 16 · LUNES 7 DE DICIEMBRE 2026' in h
 h=h.replace('NEWSLETTER · N° 16 · LUNES 7 DE DICIEMBRE 2026','NEWSLETTER · N° 17 · JUEVES 10 DE DICIEMBRE 2026')
 h=sub1(r'(?<=<div style="display:none;max-height:0;overflow:hidden">).*?(?=</div>)',
- 'Después del temporal: qué revisar antes de volver a vender. Y ueno, el B100 para barcos y el subsidio brasileño al diésel que vence a fin de mes.',h)
+ 'Un hospital necesitó 150 litros de combustible por hora y no pudo cargar por su sistema habitual. Qué revisar tras el temporal, ueno y el B100 para barcos.',h)
 h=sub1(r'(?<=<p style="margin:0 0 6px 0;font-size:16px;line-height:1.55">).*?(?=</p></td></tr>)',
- 'Semana movida. El temporal del martes dejó sin luz a cerca del 80 % de Asunción y Central, y para una estación el corte y el agua son dos problemas distintos: armamos la lista de lo que hay que revisar antes de volver a vender. Además, el BCP adjudicó la primera parte de ueno a diez entidades, se habilitó el biodiésel puro para barcos y Brasil tiene un subsidio al diésel que vence la misma semana que nuestro ISC en cero.',h)
+ 'Semana movida. El temporal del martes dejó sin luz a cerca del 80 % de Asunción y Central, y mostró algo que le importa a toda estación: el Hospital Acosta Ñu necesitó 150 litros de combustible por hora para sus generadores y no pudo cargar por su sistema habitual. Combustible había; falló el canal para autorizar la carga. Además: qué revisar antes de volver a vender, la primera adjudicación de ueno y el biodiésel puro para barcos.',h)
 
 # 2) lo mas importante en 30 segundos
-B=[('⛈️','Después del temporal:','medí agua en cada tanque antes de vender. Si el agua llegó a tableros, surtidores, bombas o cámaras, <b>no energices</b> hasta una revisión calificada.'),
+B=[('🏥','150 litros por hora:','es lo que consumieron los seis generadores del Acosta Ñu tras el corte. El hospital compró en efectivo porque su sistema de carga no funcionaba. <b>¿Quién autoriza el despacho en tu estación cuando cae el sistema?</b>'),
+   ('⛈️','Después del temporal:','medí agua en cada tanque antes de vender. Si el agua llegó a tableros, surtidores, bombas o cámaras, <b>no energices</b> hasta una revisión calificada.'),
    ('🏦','Ueno:','el BCP adjudicó a <b>10 entidades</b> activos por G. 1.343.022 millones. Tienen <b>3 días</b> para contactar a cada ahorrista, desde que se completa la transferencia.'),
    ('📅','Hoy jueves:','se abren los sobres de la <b>segunda adjudicación</b> de ueno. Los contratos se firman hasta el martes 15.'),
    ('🛳️','B100 para barcos:','la Resolución N° 0908 del MIC habilita el biodiésel puro solo para embarcaciones. En el surtidor no cambia nada: lo que llega en enero es el <b>B8</b>.'),
