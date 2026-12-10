@@ -1453,13 +1453,14 @@
  },
  {
   "id": "2026-12-10-surtidor-funciona-pos-no-responde-como-cerrar-turno-sin-duplicar-cobros",
-  "estado": "borrador",
+  "estado": "publicada",
   "fecha": "2026-12-10",
   "pais": "py",
   "cat": "Combustibles y EESS",
   "titulo": "El surtidor funciona, pero el POS no responde: cómo cerrar el turno sin duplicar cobros",
   "bajada": "Tras el temporal, una estación puede tener energía propia y quedarse sin la conexión para cobrar y facturar. Qué dejar asentado en el cierre y qué plazo corre para la factura electrónica.",
   "autor": "Ana Paula Scacciaferro",
-  "img": "img/2026-12-10-surtidor-funciona-pos-no-responde-como-cerrar-turno-sin-duplicar-cobros-1.jpg"
+  "img": "img/2026-12-10-surtidor-funciona-pos-no-responde-como-cerrar-turno-sin-duplicar-cobros-1.jpg",
+  "hora": "18:17"
  }
 ]
