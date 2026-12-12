@@ -54,7 +54,7 @@ for k,(tag,t,items) in enumerate([
  ('EL APAGÓN',['550.000','CLIENTES SIN LUZ'],[('El 80 % de Asunción y Central','Según la ANDE'),('Son medidores, no personas','La gente afectada es bastante más'),('El viernes a la noche, 110.000','Seguían sin servicio')]),
  ('LA CUENTA',['USD 73 MILLONES','POR DÍA'],[('Asunción y Central: 45,5 % del PIB','Según el BCP'),('El apagón equivale a 1,3 días','De toda la zona a oscuras'),('25 a 50 % de actividad perdida','No todo se frena sin luz')]),
  ('LO QUE NO ENTRA',['ES UN PISO,','NO UN BALANCE'],[('Mercadería perdida','Por la cadena de frío'),('Daños e instalaciones','Y combustible de generadores'),('Ventas de diciembre','Que no se recuperan')]),
- ('EL RESPALDO',['SIN GENERADORES','PARA ALQUILAR'],[('Consultamos a 5 empresas','El viernes 11 y el sábado 12'),('Ninguna tenía para alquilar','Solo para la venta'),('Los instaladores, saturados','Sobre todo con pedidos de empresas')]),
+ ('EL RESPALDO',['SIN GENERADORES','PARA ALQUILAR'],[('Consultamos a 5 empresas','Equipos de 80 a 150 kVA, el 11 y el 12'),('Ninguna tenía para alquilar','Solo para la venta'),('Los instaladores, saturados','Sobre todo con pedidos de empresas')]),
  ('QUÉ SIGNIFICA PARA LA ESTACIÓN',['EL RESPALDO SE','RESUELVE ANTES'],[('Generador instalado y probado','Es la única potencia segura'),('Gasoil reservado para el equipo','Días de marcha consumen más'),('Anotá lo que perdiste','Para el seguro y la ayuda')])]):
     fig,ax=base(k+2,tag)
     y=title(ax,t,size=92,step=108)
