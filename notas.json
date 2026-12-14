@@ -1,14 +1,15 @@
 [
  {
   "id": "2026-12-14-py08-cortada-jejui-desvio-py22-san-pablo-camiones-pesados-cisternas",
-  "estado": "borrador",
+  "estado": "publicada",
   "fecha": "2026-12-14",
   "pais": "py",
   "cat": "Combustibles y EESS",
   "titulo": "PY08 cortada en el Jejuí: hay desvío por la PY22, pero no está confirmado el paso de cisternas",
   "bajada": "El MOPC desvía por Santaní y San Pablo, donde el puente del Jejuí restringe a los vehículos pesados. Qué confirmar antes de mandar el próximo viaje.",
   "autor": "Fernando Berdichevsky",
-  "img": "img/2026-12-14-py08-cortada-jejui-desvio-py22-san-pablo-camiones-pesados-cisternas-1.jpg"
+  "img": "img/2026-12-14-py08-cortada-jejui-desvio-py22-san-pablo-camiones-pesados-cisternas-1.jpg",
+  "hora": "17:30"
  },
  {
   "id": "2026-12-14-precio-bencina-diesel-chile-topes-ley-21857-hasta-abril-2027",
