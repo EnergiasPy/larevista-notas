@@ -14,11 +14,12 @@ def sub1(pat,rep,s,flags=re.S):
     assert n==1, 'no encontre: '+pat[:60]
     return out
 
-DEST='2026-12-12-cuanto-costo-el-apagon-temporal-paraguay-asuncion-central-estimacion'
+DEST='2026-12-14-costo-del-apagon-paraguay-entre-24-y-307-millones-aper-calculo'
 TAMBIEN=['2026-12-12-brasil-ley-complementaria-241-anp-notas-fiscales-postos-autorizacion',
          '2026-12-13-uruguay-estaciones-de-servicio-autos-electricos-cargadores-ute-unvenu',
          '2026-12-11-ueno-bank-segunda-licitacion-bcp-prorroga-temporal-cuando-llegan-fondos']
-MAS=['2026-12-12-etanol-paraguay-corte-suprema-inpasa-cuota-50-cana-de-azucar-biocap',
+MAS=['2026-12-12-cuanto-costo-el-apagon-temporal-paraguay-asuncion-central-estimacion',
+     '2026-12-12-etanol-paraguay-corte-suprema-inpasa-cuota-50-cana-de-azucar-biocap',
      '2026-12-11-argentina-estaciones-de-servicio-cierran-navidad-ano-nuevo-2026-horarios']
 PEND=[i for i in [DEST]+TAMBIEN+MAS if N[i]['estado']!='publicada']
 if PEND: print('OJO, todavia en borrador:',PEND)
@@ -28,12 +29,13 @@ h=h.replace('<title>La Estación del Futuro · N° 18</title>','<title>La Estaci
 assert 'NEWSLETTER · N° 18 · SÁBADO 12 DE DICIEMBRE 2026' in h
 h=h.replace('NEWSLETTER · N° 18 · SÁBADO 12 DE DICIEMBRE 2026','NEWSLETTER · N° 19 · LUNES 14 DE DICIEMBRE 2026')
 h=sub1(r'(?<=<div style="display:none;max-height:0;overflow:hidden">).*?(?=</div>)',
- 'El apagón de Asunción y Central equivale a entre USD 24 y 47 millones en actividad perdida. Además: Brasil abre las facturas de los puestos a la ANP y Uruguay discute quién cobra la carga eléctrica.',h)
+ 'El apagón: ¿USD 47 o 307 millones? Dos cálculos y por qué no coinciden. Además: Brasil abre las facturas de los puestos a la ANP y Uruguay discute quién cobra la carga eléctrica.',h)
 h=sub1(r'(?<=<p style="margin:0 0 6px 0;font-size:16px;line-height:1.55">).*?(?=</p></td></tr>)',
- 'Arrancamos la semana con la cuenta que nadie había hecho: cuánto le costó a la economía el apagón de Asunción y Central. Hicimos el cálculo con datos de la ANDE y del Banco Central, y además consultamos a cinco empresas de generadores: ninguna tenía equipos para alquilar. En la región, Brasil obliga a los puestos a abrirle sus facturas al regulador para seguir operando, y en Uruguay los autos eléctricos ya le restan ventas a las estaciones.',h)
+ '¿Cuánto costó el apagón? El sábado estimamos entre USD 24 y 47 millones en actividad perdida en Asunción y Central. Después la APER difundió otra cifra: entre USD 156 y 307 millones. No hay número oficial y los dos cálculos miden cosas distintas: te explicamos qué incluye cada uno y qué número sirve para tu estación. En la región, Brasil obliga a los puestos a abrirle sus facturas al regulador para seguir operando, y en Uruguay los autos eléctricos ya le restan ventas a las estaciones.',h)
 
 # 2) lo mas importante en 30 segundos
-B=[('⚡','El apagón:','entre <b>USD 24 y 47 millones</b> en actividad perdida en Asunción y Central, según un cálculo de esta revista. Es un piso: no incluye mercadería perdida ni daños.'),
+B=[('⚡','El apagón, dos cifras:','esta revista estimó <b>USD 24 a 47 millones</b> en actividad perdida; la APER, <b>USD 156 a 307 millones</b>, sin publicar el método. No hay cifra oficial.'),
+   ('💡','Por qué no coinciden:','la nuestra no incluye mercadería, daños ni gasoil de generadores. Aun con toda la zona parada, la producción perdida no pasa de unos USD 96 millones.'),
    ('🔌','Sin generadores para alquilar:','consultamos a cinco empresas de 80 a 150 kVA. Solo había para la venta, y con los instaladores saturados.'),
    ('🇧🇷','Brasil:','la Ley Complementaria 241 obliga a los puestos a darle a la ANP acceso a sus facturas. Sin eso, <b>no hay autorización</b> para seguir vendiendo.'),
    ('🇺🇾','Uruguay:','se vendieron <b>23.581 autos eléctricos</b> en diez meses. El gremio de estaciones estima 1.000 empleos en riesgo y pide un margen para entrar a la carga.'),
