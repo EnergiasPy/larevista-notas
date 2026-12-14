@@ -1,5 +1,16 @@
 [
  {
+  "id": "2026-12-14-py08-cortada-jejui-desvio-py22-san-pablo-camiones-pesados-cisternas",
+  "estado": "borrador",
+  "fecha": "2026-12-14",
+  "pais": "py",
+  "cat": "Combustibles y EESS",
+  "titulo": "PY08 cortada en el Jejuí: hay desvío por la PY22, pero no está confirmado el paso de cisternas",
+  "bajada": "El MOPC desvía por Santaní y San Pablo, donde el puente del Jejuí restringe a los vehículos pesados. Qué confirmar antes de mandar el próximo viaje.",
+  "autor": "Fernando Berdichevsky",
+  "img": "img/2026-12-14-py08-cortada-jejui-desvio-py22-san-pablo-camiones-pesados-cisternas-1.jpg"
+ },
+ {
   "id": "2026-12-14-precio-bencina-diesel-chile-topes-ley-21857-hasta-abril-2027",
   "estado": "publicada",
   "fecha": "2026-12-14",
@@ -1409,7 +1420,7 @@
   "estado": "borrador",
   "fecha": "2026-12-07",
   "pais": "py",
-  "cat": "Operación",
+  "cat": "Combustibles y EESS",
   "titulo": "La Ruta 2 se libera mañana a las 10:00: cómo ordenar la reposición de combustible después de Caacupé",
   "bajada": "Tras 70 horas sin cisternas entre el km 15 y el km 86,5, todas las estaciones del tramo van a pedir al mismo tiempo. Qué conviene hacer hoy a la noche para no quedar al final de la fila.",
   "autor": "Ana Paula Scacciaferro",
@@ -1456,7 +1467,7 @@
   "estado": "publicada",
   "fecha": "2026-12-10",
   "pais": "py",
-  "cat": "Operación",
+  "cat": "Combustibles y EESS",
   "titulo": "Generadores tras el temporal: el Acosta Ñu consumió 150 litros de combustible por hora y tuvo que comprar en efectivo",
   "bajada": "El hospital sostuvo seis generadores y no pudo cargar por su sistema habitual en Petropar. La pregunta para las estaciones: quién autoriza el despacho cuando cae el sistema y cómo se registra después.",
   "autor": "Fernando Berdichevsky",
