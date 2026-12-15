@@ -54,7 +54,7 @@ for k,(tag,t,items) in enumerate([
  ('DÓNDE ESTÁ EL RÍO',['6,82 M EN','ASUNCIÓN'],[('+19 cm en 24 horas','Del domingo al lunes 14'),('Nivel crítico: 7 m','La DMH lo prevé para esta semana'),('6.935 familias desplazadas','Según la Municipalidad')]),
  ('HACIA DÓNDE VA',['8,20 M A','FIN DE MES'],[('Proyección de la Municipalidad','Para fines de diciembre'),('1983: más de 9 metros','La crecida de referencia'),('Concepción y Villeta','También arriba de 6,5 m')]),
  ('POR QUÉ FLOTA UN TANQUE',['EL AGUA','EMPUJA'],[('Sube el río, sube la napa','El agua rodea el tanque'),('Si está casi vacío, pesa poco','El empuje puede ganarle'),('Se levanta y rompe todo','Cañerías y losa')]),
- ('QUÉ REVISAR',['ANTES DE QUE','LLEGUE EL AGUA'],[('No dejes los tanques casi vacíos','El producto es peso'),('Medí agua todos los días','Con pasta detectora'),('Sumps y pozos de monitoreo','Para ver la altura de la napa')]),
+ ('QUÉ REVISAR',['ANTES DE QUE','LLEGUE EL AGUA'],[('No dejes los tanques casi vacíos','El producto es peso'),('Medí agua en cada tanque','Si hay, llamá a limpieza de tanques'),('Sumps y pozos de monitoreo','Para ver la altura de la napa')]),
  ('SI EL AGUA ENTRA',['CORTÁ Y','DOCUMENTÁ'],[('Cortá bombas y surtidores','Desde el tablero'),('No descargues cisternas','Hasta que baje'),('Fotos y mediciones','Antes y después, para el seguro')])]):
     fig,ax=base(k+2,tag)
     y=title(ax,t,size=92,step=108)
