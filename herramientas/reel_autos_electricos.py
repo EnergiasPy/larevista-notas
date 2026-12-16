@@ -105,8 +105,8 @@ def s6(t,dur):
     if t>1.4:
         d.rounded_rectangle([90,1260,990,1470],radius=20,fill=NAVY2)
         ctext(d,1290,'Lo anticiparon en Energías Paraguay 2026',BBo(40),WHITE)
-        ctext(d,1350,'Marcelo Núñez, director de Combustibles del MIC,',BS(36),MUT)
-        ctext(d,1400,'y Automotor, con su híbrida enchufable',BS(36),MUT)
+        ctext(d,1350,'Marcelo Benítez Núñez, director de Combustibles',BS(36),MUT)
+        ctext(d,1400,'del MIC, y Automotor, con su híbrida enchufable',BS(36),MUT)
     return im
 def s7(t,dur):
     im,d=base()

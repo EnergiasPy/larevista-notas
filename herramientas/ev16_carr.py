@@ -54,7 +54,7 @@ for k,(tag,t,items) in enumerate([
  ('2025',['858','ELÉCTRICOS PUROS'],[('Unos 39.000 autos 0 km','En todo el año'),('4.049 electrificados','10,5 % del total'),('3.191 híbridos','Comunes y enchufables')]),
  ('2026, ENERO A OCTUBRE',['≈ 1.600','ELÉCTRICOS PUROS'],[('45.000 autos 0 km','Récord en camino: 56.000 en el año'),('8.635 electrificados','Cerca del 18 % del total'),('Casi el doble de eléctricos','Que en todo 2025')]),
  ('HOY, ¿DÓNDE CARGAN?',['EN CASI TODOS','LADOS MENOS UNO'],[('En casas particulares','La mayoría'),('En shoppings y en las agencias','Centros de carga'),('En la estación de servicio','Casi nadie')]),
- ('LO QUE VIENE',['MÁS PUNTOS','DE CARGA'],[('Lo plantearon en Energías Paraguay 2026','Marcelo Núñez (MIC) y Automotor'),('La Ley 6925 ya lo permite','Privados pueden vender la energía'),('2027: CADAM no proyectó eléctricos','El mercado total bajaría a 40.000')]),
+ ('LO QUE VIENE',['MÁS PUNTOS','DE CARGA'],[('Lo plantearon en Energías Paraguay 2026','Marcelo Benítez Núñez (MIC) y Automotor'),('La Ley 6925 ya lo permite','Privados pueden vender la energía'),('2027: CADAM no proyectó eléctricos','El mercado total bajaría a 40.000')]),
  ('QUÉ SIGNIFICA PARA LA ESTACIÓN',['¿LO DEJÁS A OTROS','O LO TOMÁS VOS?'],[('El cliente eléctrico ya existe','Y carga en otro lado'),('Un auto enchufado es tiempo','Tienda, café o lavadero'),('Mirá tu potencia y tu espacio','Definen qué cargador podés poner')])]):
     fig,ax=base(k+2,tag)
     y=title(ax,t,size=92,step=108)
