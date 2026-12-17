@@ -104,10 +104,8 @@
     var ord = P.cols.map(function (cd, ci) { return { cd: cd, ci: ci, n: EMB[cd] || cd }; }).sort(function (a, b) { return a.n.localeCompare(b.n); });
     ord.forEach(function (o) { h += '<tr><td>' + lg(o.n) + o.n + '</td>' + P.rows.map(function (r, i) { var v = P.data[i][o.ci]; return '<td class="' + (v && v === mins[i] ? 'min' : v && v === maxs[i] ? 'max' : '') + '">' + (v ? n0(v) : '–') + '</td>'; }).join('') + '</tr>'; });
     $('prTabla').innerHTML = h + '</tbody></table>';
-    // Nombra a todos los emblemas empatados en el mínimo y en el máximo (antes elegía uno solo).
-    function lista(ns) { var b = ns.map(function (n) { return '<b>' + n + '</b>'; }); return b.length > 1 ? b.slice(0, -1).join(', ') + ' y ' + b[b.length - 1] : b[0]; }
-    var mnR = rows.filter(function (r) { return r.v === mn; }).map(function (r) { return r.n; }), mxR = rows.filter(function (r) { return r.v === mxv; }).map(function (r) { return r.n; }), prodN = (PROD[PR.prod] || PR.prod).replace(/^Gasoil/, 'gasoil').replace(/^Nafta/, 'nafta');
-    $('prNota').innerHTML = rows.length ? (lista(mnR) + (mnR.length > 1 ? ' tienen' : ' tiene') + ' el ' + prodN + ' más barato (' + gs(mn) + ' por litro)' + (mxR.length > 1 ? '; el precio más alto, ' + gs(mxv) + ', lo comparten ' + mxR.length + ' emblemas: ' + lista(mxR) : ' y ' + lista(mxR) + ' el más caro (' + gs(mxv) + ')') + '. Diferencia: ' + gs(mxv - mn) + ' por litro; en un tanque de 50 litros son ' + gs(50 * (mxv - mn)) + '. Promedio: ' + gs(avg) + '. Fuente: observatorio de precios del MIC, precios informados por las distribuidoras' + (hoy ? ' al ' + hoy.split('-').reverse().join('/') : '') + '.') : '';
+    // Sin ranking de "más caro": solo la fuente y la fecha del dato (pedido de Diego, 17/12/2026).
+    $('prNota').innerHTML = rows.length ? ('Datos informados por el MIC' + (hoy ? ' al ' + hoy.split('-').reverse().join('/') : '') + '. Precios promedio por emblema en guaraníes por litro.') : '';
   }
 
   /* ---------- RED DE ESTACIONES ---------- */
