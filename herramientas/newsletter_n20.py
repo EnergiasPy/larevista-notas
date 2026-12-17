@@ -14,13 +14,14 @@ def sub1(pat,rep,s,flags=re.S):
     assert n==1, 'no encontre: '+pat[:60]
     return out
 
-DEST='2026-12-17-tormentas-viernes-18-sabado-19-paraguay-dmh-que-preparar-estacion-de-servicio'
-TAMBIEN=['2026-12-16-ueno-bank-consulta-bcp-a-que-banco-paso-mi-cuenta-transferencia-ahorristas',
-         '2026-12-16-autos-electricos-paraguay-2026-importacion-cadam-puntos-de-carga-estaciones',
-         '2026-12-15-rio-paraguay-crecida-asuncion-8-metros-estaciones-de-servicio-tanques-flotacion']
-MAS=['2026-12-14-py08-cortada-jejui-desvio-py22-san-pablo-camiones-pesados-cisternas',
-     '2026-12-15-precio-diesel-bolivia-hoy-bs-17-67-quinto-cambio-abastecimiento-surtidores',
-     '2026-12-14-precio-bencina-diesel-chile-topes-ley-21857-hasta-abril-2027']
+DEST='2026-12-17-petrosur-lista-precios-sugeridos-gasoil-8685-observatorio-mic-9490-diferencia'
+TAMBIEN=['2026-12-17-tormentas-viernes-18-sabado-19-paraguay-dmh-que-preparar-estacion-de-servicio',
+         '2026-12-17-argentina-es-ley-biocombustibles-etanol-15-biodiesel-10-que-cambia-estaciones',
+         '2026-12-16-autos-electricos-paraguay-2026-importacion-cadam-puntos-de-carga-estaciones']
+MAS=['2026-12-16-ueno-bank-consulta-bcp-a-que-banco-paso-mi-cuenta-transferencia-ahorristas',
+     '2026-12-15-rio-paraguay-crecida-asuncion-8-metros-estaciones-de-servicio-tanques-flotacion',
+     '2026-12-14-py08-cortada-jejui-desvio-py22-san-pablo-camiones-pesados-cisternas',
+     '2026-12-15-precio-diesel-bolivia-hoy-bs-17-67-quinto-cambio-abastecimiento-surtidores']
 PEND=[i for i in [DEST]+TAMBIEN+MAS if N[i]['estado']!='publicada']
 if PEND: print('OJO, todavia en borrador:',PEND)
 
@@ -29,19 +30,19 @@ h=h.replace('<title>La Estación del Futuro · N° 19</title>','<title>La Estaci
 assert 'NEWSLETTER · N° 19 · LUNES 14 DE DICIEMBRE 2026' in h
 h=h.replace('NEWSLETTER · N° 19 · LUNES 14 DE DICIEMBRE 2026','NEWSLETTER · N° 20 · JUEVES 17 DE DICIEMBRE 2026')
 h=sub1(r'(?<=<div style="display:none;max-height:0;overflow:hidden">).*?(?=</div>)',
- 'Vienen tormentas el viernes y el sábado: qué preparar en la estación. Además: ueno habilitó la consulta de a qué banco pasó tu cuenta, y los autos eléctricos casi se duplicaron en 2026.',h)
+ 'Petrosur mandó su lista de precios: gasoil a G. 8.685, pero el observatorio del MIC lo muestra a G. 9.490. Además: tormentas el viernes y el sábado, y Argentina ya tiene nueva ley de biocombustibles.',h)
 h=sub1(r'(?<=<p style="margin:0 0 6px 0;font-size:16px;line-height:1.55">).*?(?=</p></td></tr>)',
- 'La DMH anuncia tormentas desde la tarde del viernes 18, con 50 a 100 mm de lluvia y ráfagas de 90 km/h, cuando el río Paraguay todavía sube y las rutas del norte siguen cortadas. Hay un día y medio para preparar la estación: generador, stock, techo, carteles y tapas herméticas. Además, el BCP ya te dice a qué banco pasó tu cuenta de ueno, y en diez meses de 2026 entraron casi el doble de autos eléctricos que en todo 2025: la pregunta es dónde van a cargar.',h)
+ 'Petrosur reclamó por nuestro panel de precios y mandó su lista de precios sugeridos: gasoil tipo III a G.&nbsp;8.685, cuando el observatorio del MIC lo muestra a G.&nbsp;9.490. Son G.&nbsp;805 por litro de diferencia, y una pregunta de fondo: cuándo se actualiza el dato oficial. Además, la DMH anuncia tormentas desde la tarde del viernes 18, con 50 a 100 mm de lluvia y ráfagas de 90 km/h, y Argentina sancionó su nueva ley de biocombustibles: 15&nbsp;% de etanol y 10&nbsp;% de biodiésel en un año.',h)
 
 # 2) lo mas importante en 30 segundos
-B=[('⛈️','Tormentas el viernes y el sábado:','la DMH prevé <b>50 a 100 mm</b> de lluvia y ráfagas de <b>90 km/h</b> desde la tarde del viernes 18. Son estimaciones iniciales y pueden cambiar.'),
+B=[('⛽','Petrosur y el MIC:','la lista de la empresa dice gasoil tipo III a <b>G. 8.685</b> (Asunción y 50 km, desde el 2/12); el observatorio del MIC lo muestra a <b>G. 9.490</b>. G. 805 por litro de diferencia.'),
+   ('🏛️','El observatorio:','publica promedios que declaran las distribuidoras, sin fecha por dato. Corregimos nuestro panel: ya no señala a un «más caro» cuando seis emblemas empatan.'),
+   ('⛈️','Tormentas el viernes y el sábado:','la DMH prevé <b>50 a 100 mm</b> de lluvia y ráfagas de <b>90 km/h</b> desde la tarde del viernes 18. Son estimaciones iniciales y pueden cambiar.'),
    ('🔧','Antes del viernes:','generador probado y con gasoil, descarga adelantada sin vaciar los tanques, chapas y carteles firmes, y tapas herméticas que cierren bien.'),
-   ('🌊','El río Paraguay:','6,82 m en Asunción el lunes y una proyección de <b>8,20 m</b> a fin de mes. Con la napa alta, un tanque casi vacío puede flotar: medí agua todos los días.'),
-   ('🏦','Ueno:','el BCP empezó a transferir <b>USD 213 millones</b> a 10 entidades y habilitó una consulta en su web para saber a qué banco pasó tu cuenta. Nadie te va a pedir claves.'),
+   ('🇦🇷','Argentina:','es ley el nuevo régimen de biocombustibles: <b>15 %</b> de etanol en naftas y <b>10 %</b> de biodiésel en gasoil a los 12 meses. El «quinto surtidor» es opcional. En Paraguay no cambia nada.'),
    ('⚡','Autos eléctricos:','en diez meses de 2026 entraron unos <b>1.600 eléctricos puros</b>, casi el doble que en todo 2025. Hoy cargan en casas, shoppings y agencias; en la estación, casi nadie.'),
-   ('🚧','PY08 cortada:','el MOPC desvía por la PY03 y la PY22, pero en el puente de San Pablo se restringió el paso de pesados. Confirmá con la Caminera antes de mandar una cisterna.'),
-   ('🇧🇴','Bolivia:','el diésel bajó a <b>Bs 17,67</b> por litro, el quinto cambio desde el 24 de noviembre. El abastecimiento se normaliza, pero el transporte sigue en emergencia.'),
-   ('🇨🇱','Chile:','la bencina y el diésel tienen techo hasta el <b>7 de abril de 2027</b> por la Ley 21.857. En Paraguay, el ISC en cero del gasoil vence el 31.'),
+   ('🌊','El río Paraguay:','proyección de <b>8,20 m</b> en Asunción a fin de mes. Con la napa alta, un tanque casi vacío puede flotar: medí agua todos los días.'),
+   ('🏦','Ueno:','el BCP habilitó una consulta en su web para saber a qué banco pasó tu cuenta. Nadie te va a pedir claves.'),
    ('📅','Faltan 14 días:','el 31 vence el ISC en cero del gasoil. El 1 de enero vuelven unos <b>G. 680 por litro</b>, si no hay prórroga.')]
 bul=''.join(f'<div style="margin-top:{8 if k==0 else 6}px">{e} <b>{t}</b> {x}</div>' for k,(e,t,x) in enumerate(B))
 h=sub1(r'(?<=LO MÁS IMPORTANTE EN 30 SEGUNDOS</b>\n).*?(?=\n</td></tr></table></td></tr>\n<tr><td style="padding:0 28px"><div[^>]*>LA NOTA DESTACADA)',bul,h)
