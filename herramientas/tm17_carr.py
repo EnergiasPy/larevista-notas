@@ -53,7 +53,7 @@ save(fig,1)
 for k,(tag,t,items) in enumerate([
  ('LO QUE ANTICIPA LA DMH',['50 A 100 MM','DE LLUVIA'],[('Desde la tarde del viernes 18','Suroeste de la Región Oriental'),('Sábado 19: resto del país','Con valores puntualmente mayores'),('Ráfagas cercanas a 90 km/h','Que pueden superarse')]),
  ('ANTES DEL VIERNES',['ENERGÍA','Y STOCK'],[('Probá el generador con carga','Y tené gasoil de reserva'),('Adelantá la descarga','Que la cisterna no llegue en la tormenta'),('Tanques no casi vacíos','Con la napa alta, el producto es peso')]),
- ('CON VIENTO DE 90 KM/H',['TECHO','Y CARTELES'],[('Revisá chapas y marquesinas','Que nada esté suelto'),('Bajá banderas y carteles móviles','Lo que se pueda bajar'),('Tapas herméticas: que cierren bien','Si tenés dudas, consultá a un especialista')]),
+ ('CON VIENTO DE 90 KM/H',['TECHO','Y CARTELES'],[('Revisá chapas y marquesinas','Que nada esté suelto'),('Bajá banderas y carteles móviles','Lo que se pueda bajar'),('Tapas herméticas: que cierren bien','Especialistas en la guía de proveedores')]),
  ('DURANTE LA TORMENTA',['SEGURIDAD','PRIMERO'],[('Tormenta eléctrica encima','Se suspende la descarga'),('Gente lejos de los surtidores','Clientes y personal'),('Si se cae el POS','Anotá hora, importe y referencia')]),
  ('DESPUÉS DE LA TORMENTA',['ANTES DE','VOLVER A VENDER'],[('Medí agua en cada tanque','Con pasta detectora'),('Revisá sumps y pozos de monitoreo','Para ver la altura de la napa'),('Encendé por partes','Las bombas al final')])]):
     fig,ax=base(k+2,tag)
