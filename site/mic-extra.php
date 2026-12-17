@@ -27,6 +27,28 @@ $build = function () use ($y, $cache) {
     file_put_contents($hf, json_encode($hist));
   }
 
+  // última variación real de precios: se compara la respuesta del MIC con la anterior.
+  // 'desde' = fecha del último cambio detectado; 'exacto' = false mientras la fecha venga
+  // del historial mensual (la primera foto que ya tenía estos valores) y no de una detección diaria.
+  $uf = "$dir/precios-ult.json";
+  $ult = is_file($uf) ? (json_decode(file_get_contents($uf), true) ?: null) : null;
+  if ($pr && !empty($pr['data'])) {
+    $hash = md5(json_encode([$pr['rows'], $pr['columns'], $pr['data']]));
+    if (!$ult || empty($ult['h'])) {
+      // primera vez: buscar en el historial la foto más antigua (consecutiva) con estos mismos valores
+      $desde = date('Y-m-d'); $exacto = false;
+      foreach (array_reverse(array_keys($hist)) as $k) {
+        if (md5(json_encode([$hist[$k]['rows'], $hist[$k]['cols'], $hist[$k]['data']])) !== $hash) break;
+        $desde = $hist[$k]['f'];
+      }
+      $ult = ['h' => $hash, 'desde' => $desde, 'exacto' => $exacto];
+    } elseif ($ult['h'] !== $hash) {
+      $ult = ['h' => $hash, 'desde' => date('Y-m-d'), 'exacto' => true, 'anterior' => $ult['desde'] ?? null];
+    }
+    $ult['consulta'] = date('c');
+    file_put_contents($uf, json_encode($ult));
+  }
+
   $glp = [];
   foreach ($gd as $yy => $j) {
     if ($j && isset($j['data'])) foreach ($j['data'] as $r) {
@@ -41,6 +63,7 @@ $build = function () use ($y, $cache) {
     'names' => ($gc['distribuidor'] ?? []) + ($co['distribuidor'] ?? []),
     'precios' => $pr ? ['rows' => $pr['rows'], 'cols' => $pr['columns'], 'data' => $pr['data'], 'emb' => $pr['emblema'] ?? [], 'prod' => $pr['producto'] ?? []] : null,
     'precios_hist' => $hist,
+    'precios_ult' => $ult ? ['desde' => $ult['desde'], 'exacto' => !empty($ult['exacto']), 'consulta' => $ult['consulta'] ?? null] : null,
     'estaciones' => $es ? array_map(function ($r) { return [(int)$r['distribuidor'], $r['departamento'], (int)$r['cantidad']]; }, $es['data']) : [],
     'glp' => $glp,
     'glp_precios' => $gp ? ['rows' => $gp['rows'], 'cols' => $gp['columns'], 'data' => $gp['data'], 'emb' => $gp['emblema'] ?? [], 'prod' => $gp['producto'] ?? []] : null,
@@ -48,7 +71,7 @@ $build = function () use ($y, $cache) {
     'paises' => ['AR' => 'Argentina', 'BO' => 'Bolivia', 'BR' => 'Brasil', 'US' => 'Estados Unidos', 'UY' => 'Uruguay', 'AE' => 'Emiratos Árabes', 'IN' => 'India', 'RU' => 'Rusia', 'OTR' => 'Otros'],
   ];
   // los bloques que la fuente no devolvió se completan con lo ya guardado
-  mic_keep($out, $cache, ['names', 'precios', 'estaciones', 'glp', 'glp_precios', 'glp_import']);
+  mic_keep($out, $cache, ['names', 'precios', 'precios_ult', 'estaciones', 'glp', 'glp_precios', 'glp_import']);
   return json_encode($out, JSON_UNESCAPED_UNICODE);
 };
 

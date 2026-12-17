@@ -518,7 +518,11 @@ var T0=Date.now();var sf=document.getElementById('susForm');if(sf)sf.onsubmit=fu
     var rows = precioRows(PR.prod), avg = rows.reduce(function (s, r) { return s + r.v; }, 0) / (rows.length || 1);
     var cv = $('prPlaca'), c = cv.getContext('2d'), W = 1080, H = 1350; fondo(c, W, H);
     c.fillStyle = '#fff'; c.font = '400 92px "Bebas Neue"'; c.fillText('¿DÓNDE CARGAR', 60, 240); c.fillStyle = '#76C46E'; c.fillText('MÁS BARATO?', 60, 328);
-    var hoy = X.precios_hist && Object.keys(X.precios_hist).length ? X.precios_hist[Object.keys(X.precios_hist).pop()].f : '';
+    // Fecha real de la última variación de precios (la calcula mic-extra.php comparando cada respuesta del MIC con la anterior).
+    var U = X.precios_ult || null, fdm = function (f) { return f ? f.slice(0, 10).split('-').reverse().join('/') : ''; };
+    var desdeTxt = U && U.desde ? ('sin cambios desde ' + (U.exacto ? 'el ' : 'al menos el ') + fdm(U.desde)) : '';
+    var consTxt = '';
+    if (U && U.consulta) { var dc = new Date(U.consulta); if (!isNaN(dc)) consTxt = dc.toLocaleDateString('es-PY', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'America/Asuncion' }) + ' ' + dc.toLocaleTimeString('es-PY', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Asuncion' }); }
     c.fillStyle = '#C9D6E3'; c.font = '700 26px Barlow'; c.fillText(((PROD[PR.prod] || PR.prod) + '  ·  GUARANÍES POR LITRO  ·  PARAGUAY').toUpperCase(), 62, 376);
     var top = 412, rh = Math.min(56, (1236 - top) / Math.max(rows.length, 1)), mn = rows.length ? rows[0].v : 0, mxv = rows.length ? rows[rows.length - 1].v : 1, base = mn * .9, bx = 360, bw = 520;
     rows.forEach(function (r, i) {
@@ -530,7 +534,7 @@ var T0=Date.now();var sf=document.getElementById('susForm');if(sf)sf.onsubmit=fu
       c.textAlign = 'right'; c.fillStyle = r.v === mn ? '#8FD786' : '#fff'; c.font = '400 34px "Bebas Neue"'; c.fillText(n0(r.v), 1020, cy + 12); c.textAlign = 'left';
       if (r.v === mn) { c.fillStyle = '#8FD786'; c.font = '700 16px Barlow'; c.fillText('MÁS BARATO', bx + w + 10, cy + 6); }
     });
-    pie(c, W, H, 'Precio promedio informado' + (hoy ? ' al ' + hoy.split('-').reverse().join('/') : '') + ' · datos oficiales MIC');
+    pie(c, W, H, 'Fuente: MIC' + (desdeTxt ? ' · ' + desdeTxt : ' · precios promedio por emblema'));
     // tabla completa
     var h = '<table class="mx"><thead><tr><th>Emblema</th>' + P.rows.map(function (r) { return '<th>' + (PROD[r] || r) + '</th>'; }).join('') + '</tr></thead><tbody>';
     var mins = P.rows.map(function (r, i) { var v = P.data[i].filter(function (x) { return x > 0 && !raro(i, x); }); return v.length ? Math.min.apply(null, v) : 0; });
@@ -539,8 +543,8 @@ var T0=Date.now();var sf=document.getElementById('susForm');if(sf)sf.onsubmit=fu
     var nr = 0, notas = [];
     ord.forEach(function (o) { h += '<tr><td>' + lg(o.n) + o.n + '</td>' + P.rows.map(function (r, i) { var v = P.data[i][o.ci]; if (raro(i, v)) { nr++; var nt = NOTA_PR[o.cd + '_' + r]; if (nt) notas.push('<b>' + o.n + '</b>, ' + (PROD[r] || r).toLowerCase() + ': ' + nt + '.'); return '<td class="rev" title="' + (nt || 'Precio fuera de rango') + '">' + n0(v) + '*</td>'; } return '<td class="' + (v && v === mins[i] ? 'min' : v && v === maxs[i] ? 'max' : '') + '">' + (v ? n0(v) : '–') + '</td>'; }).join('') + '</tr>'; });
     $('prTabla').innerHTML = h + '</tbody></table>' + (nr ? '<p class="note">* Precio muy distinto al del resto del mercado (más de 12% de diferencia): corresponde a un producto diferente o a un dato a confirmar, por eso no entra en la comparación. ' + notas.join(' ') + '</p>' : '');
-    // Sin ranking de "más caro": solo la fuente y la fecha del dato (pedido de Diego, 17/12/2026).
-    $('prNota').innerHTML = rows.length ? ('Datos informados por el MIC' + (hoy ? ' al ' + hoy.split('-').reverse().join('/') : '') + '. Precios promedio por emblema en guaraníes por litro.') : '';
+    // Sin ranking de "más caro": fuente, fecha real de la última variación y fecha de consulta (pedido de Diego, 17/12/2026).
+    $('prNota').innerHTML = rows.length ? ('Datos informados por el MIC. ' + (desdeTxt ? 'Precios ' + desdeTxt + ' (' + (U.exacto ? 'fecha del último cambio detectado' : 'nuestro registro más antiguo con estos mismos valores') + ').' : 'Precios promedio por emblema en guaraníes por litro.') + (consTxt ? ' Última consulta a la fuente: ' + consTxt + '.' : '')) : '';
   }
 
   /* ---------- RED DE ESTACIONES ---------- */
