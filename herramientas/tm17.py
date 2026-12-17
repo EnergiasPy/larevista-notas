@@ -26,7 +26,7 @@ for i,(k,t1,t2,c) in enumerate(cards):
     ax.text(x+24,480,t2,fontfamily=B,fontsize=18,color=MU,va='center')
 ax.text(80,590,'ANTES DEL VIERNES A LA TARDE',fontfamily=B,fontweight='bold',fontsize=20,color=MU,va='center')
 rb(ax,80,620,1440,190,NV,10)
-items=[('GENERADOR','probado y con gasoil'),('STOCK','descarga antes, sin vaciar'),('TECHO Y CARTELES','chapas y banderas firmes'),('DESAGÜES','rejillas y canaletas limpias')]
+items=[('GENERADOR','probado y con gasoil'),('STOCK','descarga antes, sin vaciar'),('TECHO Y CARTELES','chapas y banderas firmes'),('TAPAS HERMÉTICAS','que cierren bien; consultá a un especialista')]
 for i,(k,d1) in enumerate(items):
     x=115+i*355
     ax.text(x,685,k,fontfamily=BB,fontsize=34,color='#6DBB78',va='center')
