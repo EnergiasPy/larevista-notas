@@ -33,7 +33,7 @@ for i,(k,d1,d2) in enumerate([('TAPAS BAJO AGUA','no se vende de ese tanque','ha
     ax.text(x,760,d2,fontfamily=B,fontweight='semibold',fontsize=20,color='white',va='center')
 ax.text(80,856,'Fotos de todo antes de limpiar: tanques, sumps, tienda y cartelería. El seguro y el emblema las van a pedir.',fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
 ax.add_patch(Rectangle((80,888),1440,1,color='#DCE3EA'))
-ax.text(80,922,'Datos: DMH (avisos de las 00:33 y 06:00, acumulado preliminar), Bomberos Voluntarios, reportes de lectores y de esta redacción. Sin balance de la ANDE a las 08:30.',fontfamily=B,fontsize=17,color=MU,va='center')
+ax.text(80,922,'Datos: DMH (avisos de las 00:33 y 06:00, acumulado preliminar), Bomberos Voluntarios, reportes de lectores y de esta redacción.',fontfamily=B,fontsize=17,color=MU,va='center')
 ax.add_patch(Rectangle((0,967),1600,100,color=NV))
 ax.text(80,1017,'LA ESTACIÓN',fontfamily=BB,fontsize=40,color='white',va='center'); ax.text(294,1017,'DEL FUTURO',fontfamily=BB,fontsize=40,color='#6DBB78',va='center')
 ax.text(1520,1017,'energiaslatam.com',fontfamily=B,fontweight='semibold',fontsize=24,color='white',va='center',ha='right')
