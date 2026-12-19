@@ -14,7 +14,7 @@ for i,c in enumerate(('#D52B1E','#FFFFFF','#0038A8')): ax.add_patch(Rectangle((0
 ax.add_patch(Rectangle((0,0),1600,18,fill=False,ec='#DCE3EA',lw=1))
 ax.text(80,72,'OPERACIÓN Y SEGURIDAD · PARAGUAY',fontfamily=B,fontweight='semibold',fontsize=20,color=GR,va='center')
 ax.text(76,148,'TORMENTA: RAUDALES TODA LA NOCHE EN ASUNCIÓN Y CENTRAL',fontfamily=BB,fontsize=54,color=NV,va='center')
-ax.text(80,214,'Sábado 19/12, 08:30. Aviso especial de la DMH vigente para Asunción y once departamentos.',fontfamily=B,fontsize=22,color=MU,va='center')
+ax.text(80,214,'Sábado 19/12, 08:30. Unos 130 mm el viernes según la DMH; aviso renovado a las 06:00 para nueve departamentos.',fontfamily=B,fontsize=22,color=MU,va='center')
 ax.add_patch(Rectangle((80,240),80,5,color=RD))
 def blk(x,k,big,d1,d2,col):
     rb(ax,x,290,453,290,SO,10); ax.add_patch(Rectangle((x,290),8,290,color=col))
@@ -24,7 +24,7 @@ def blk(x,k,big,d1,d2,col):
     ax.text(x+40,552,d2,fontfamily=B,fontweight='semibold',fontsize=21,color=MU,va='center')
 blk(80,'LUQUE Y LIMPIO','RAUDALES','Vehículos cubiertos por el agua','Depósitos y comercios inundados',RD)
 blk(573,'ÑEMBY','1 MUERTO','Electrocutado durante la tormenta','Bomberos Voluntarios',RD)
-blk(1066,'DMH · 00:33','12 ZONAS','Asunción y once departamentos','Lluvias, ráfagas y granizo',RD)
+blk(1066,'DMH · PRELIMINAR','130 MM','Centro y sur de la Oriental','Aviso renovado a las 06:00',RD)
 rb(ax,80,616,1440,184,NV,10)
 for i,(k,d1,d2) in enumerate([('TAPAS BAJO AGUA','no se vende de ese tanque','hasta medir con pasta'),('SUMPS LLENOS','achicar, secar y revisar','antes de energizar'),('CISTERNAS','con raudal activo,','la descarga espera')]):
     x=120+i*470
@@ -33,7 +33,7 @@ for i,(k,d1,d2) in enumerate([('TAPAS BAJO AGUA','no se vende de ese tanque','ha
     ax.text(x,760,d2,fontfamily=B,fontweight='semibold',fontsize=20,color='white',va='center')
 ax.text(80,856,'Fotos de todo antes de limpiar: tanques, sumps, tienda y cartelería. El seguro y el emblema las van a pedir.',fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center')
 ax.add_patch(Rectangle((80,888),1440,1,color='#DCE3EA'))
-ax.text(80,922,'Datos: aviso especial de la DMH (19/12, 00:33), Bomberos Voluntarios, reportes de lectores y de esta redacción. Sin balance de la ANDE a las 08:30.',fontfamily=B,fontsize=17,color=MU,va='center')
+ax.text(80,922,'Datos: DMH (avisos de las 00:33 y 06:00, acumulado preliminar), Bomberos Voluntarios, reportes de lectores y de esta redacción. Sin balance de la ANDE a las 08:30.',fontfamily=B,fontsize=17,color=MU,va='center')
 ax.add_patch(Rectangle((0,967),1600,100,color=NV))
 ax.text(80,1017,'LA ESTACIÓN',fontfamily=BB,fontsize=40,color='white',va='center'); ax.text(294,1017,'DEL FUTURO',fontfamily=BB,fontsize=40,color='#6DBB78',va='center')
 ax.text(1520,1017,'energiaslatam.com',fontfamily=B,fontweight='semibold',fontsize=24,color='white',va='center',ha='right')

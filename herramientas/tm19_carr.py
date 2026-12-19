@@ -46,12 +46,12 @@ fig,ax=base(1,'OPERACIÓN Y SEGURIDAD · PARAGUAY')
 for i,(l,c_) in enumerate([('RAUDALES',W),('TODA LA NOCHE',W),('EN ASUNCIÓN',W),('Y CENTRAL',G)]):
     ax.text(66,250+i*122,l,fontfamily=BB,fontsize=96,color=c_,va='center')
 ax.add_patch(Rectangle((70,760),140,7,color=G))
-for i,l in enumerate(['Luque y Limpio bajo agua, un muerto','en Ñemby y aviso vigente de la DMH']):
+for i,l in enumerate(['Unos 130 mm, Luque y Limpio bajo agua','y un muerto en Ñemby']):
     ax.text(70,850+i*62,l,fontfamily=B,fontweight='bold',fontsize=38,color=W,va='center')
 ax.text(70,1080,'Qué hace la estación con agua en la playa',fontfamily=B,fontweight='semibold',fontsize=27,color=M,va='center')
 save(fig,1)
 for k,(tag,t,items) in enumerate([
- ('LO QUE SE SABE',['SÁBADO,','08:30'],[('DMH: aviso especial a las 00:33','Asunción y once departamentos'),('Luque y Limpio: vehículos cubiertos por el agua','Depósitos y comercios inundados'),('Ómnibus varado en Mariscal López','Pasajeros con el agua a la cintura')]),
+ ('LO QUE SE SABE',['SÁBADO,','08:30'],[('DMH: unos 130 mm el viernes (preliminar)','Aviso renovado a las 06:00 para nueve departamentos'),('Luque y Limpio: vehículos cubiertos por el agua','Depósitos y comercios inundados'),('Ómnibus varado en Mariscal López','Pasajeros con el agua a la cintura')]),
  ('LAS VÍCTIMAS',['UN MUERTO','EN ÑEMBY'],[('Electrocutado durante la tormenta','Según Bomberos Voluntarios'),('Videos de autos arrastrados en Santa Teresa','Sin confirmación de heridos'),('ANDE: cortes en Asunción y Central','Sin cifra de clientes todavía')]),
  ('AGUA EN LA PLAYA',['TAPAS BAJO','AGUA'],[('No se vende de ese tanque hasta medir','Pasta detectora en cada uno'),('Más de 2 cm de agua: se extrae','Antes de volver a despachar'),('Sumps llenos: achicar, secar, revisar','Antes de energizar')]),
  ('LA GENTE Y LA CISTERNA',['LA ESTACIÓN','ES REFUGIO'],[('Autos varados: la gente a la tienda','Sin bloquear la salida de la cisterna'),('Con raudal activo, la descarga espera','El peor escenario: descargar con agua corriendo'),('Cables caídos: no se tocan','Se acordona y se avisa a la ANDE')]),
