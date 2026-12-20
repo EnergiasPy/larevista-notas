@@ -1,4 +1,4 @@
-# Newsletter N° 21 (sábado 19/12/2026). Toma el N° 20 como molde.
+# Newsletter N° 21 (domingo 20/12/2026; iba el sábado 19 y se corrió). Toma el N° 20 como molde.
 # los bloques de anunciantes quedan exactamente igual.
 # Uso: python3 herramientas/newsletter_n15.py   (desde la raiz del repo)
 import json, re, html
@@ -14,35 +14,35 @@ def sub1(pat,rep,s,flags=re.S):
     assert n==1, 'no encontre: '+pat[:60]
     return out
 
-DEST='2026-12-19-tormenta-asuncion-central-raudales-luque-limpio-muerto-nemby-agua-en-la-playa-estacion-de-servicio'
-TAMBIEN=['2026-12-18-ande-codigo-rojo-tormenta-230-cuadrillas-sin-cortes-preventivos-intermitencias-estacion-de-servicio',
-         '2026-12-18-brasil-mato-grosso-do-sul-etanol-mas-barato-diesel-menos-que-paraguay-frontera-pedro-juan',
-         '2026-12-17-petrosur-lista-precios-sugeridos-gasoil-8685-observatorio-mic-9490-diferencia']
-MAS=['2026-12-18-tormenta-hoy-dmh-150-mm-100-kmh-granizo-como-operar-estacion-de-servicio-durante-temporal',
+DEST='2026-12-19-tormenta-ande-repuso-85-por-ciento-red-dmh-142-mm-aeropuerto-estaciones-de-servicio'
+TAMBIEN=['2026-12-19-tormenta-asuncion-central-raudales-luque-limpio-muerto-nemby-agua-en-la-playa-estacion-de-servicio',
+         '2026-12-19-buenos-aires-ley-estaciones-de-servicio-informar-aumentos-nafta-24-horas-multas',
+         '2026-12-18-brasil-mato-grosso-do-sul-etanol-mas-barato-diesel-menos-que-paraguay-frontera-pedro-juan']
+MAS=['2026-12-18-ande-codigo-rojo-tormenta-230-cuadrillas-sin-cortes-preventivos-intermitencias-estacion-de-servicio',
+     '2026-12-17-petrosur-lista-precios-sugeridos-gasoil-8685-observatorio-mic-9490-diferencia',
      '2026-12-17-argentina-es-ley-biocombustibles-etanol-15-biodiesel-10-que-cambia-estaciones',
-     '2026-12-14-py08-cortada-jejui-desvio-py22-san-pablo-camiones-pesados-cisternas',
-     '2026-12-16-autos-electricos-paraguay-2026-importacion-cadam-puntos-de-carga-estaciones']
+     '2026-12-14-py08-cortada-jejui-desvio-py22-san-pablo-camiones-pesados-cisternas']
 PEND=[i for i in [DEST]+TAMBIEN+MAS if N[i]['estado']!='publicada']
 if PEND: print('OJO, todavia en borrador:',PEND)
 
 # 1) encabezado
 h=h.replace('<title>La Estación del Futuro · N° 20</title>','<title>La Estación del Futuro · N° 21</title>')
 assert 'NEWSLETTER · N° 20 · JUEVES 17 DE DICIEMBRE 2026' in h
-h=h.replace('NEWSLETTER · N° 20 · JUEVES 17 DE DICIEMBRE 2026','NEWSLETTER · N° 21 · SÁBADO 19 DE DICIEMBRE 2026')
+h=h.replace('NEWSLETTER · N° 20 · JUEVES 17 DE DICIEMBRE 2026','NEWSLETTER · N° 21 · DOMINGO 20 DE DICIEMBRE 2026')
 h=sub1(r'(?<=<div style="display:none;max-height:0;overflow:hidden">).*?(?=</div>)',
- 'Raudales toda la noche en Asunción y Central: Luque y Limpio bajo agua, un muerto en Ñemby y qué hace la estación con agua en la playa. Además: la ANDE en código rojo y el diésel brasileño en la frontera.',h)
+ 'La tormenta en números oficiales: 142,9 mm en el aeropuerto, 83.000 familias sin luz y el río Paraguay en 8,07 m. Qué revisar en la estación. Además: la nueva ley de precios en Buenos Aires.',h)
 h=sub1(r'(?<=<p style="margin:0 0 6px 0;font-size:16px;line-height:1.55">).*?(?=</p></td></tr>)',
- 'La tormenta anunciada llegó de madrugada y dejó Asunción y Central bajo agua: raudales que cubrieron vehículos en Luque y Limpio, un ómnibus varado en Mariscal López, cortes de luz y un hombre muerto electrocutado en Ñemby. La DMH midió unos 130&nbsp;mm preliminares el viernes y renovó el aviso a las 06:00. Esta edición es para quien abre hoy la estación: qué hacer con agua sobre las tapas de los tanques, sumps llenos y la cisterna esperando. Además, la ANDE en código rojo con aviso de intermitencias, el diésel brasileño más barato que el nuestro en la frontera y la lista de precios de Petrosur frente al observatorio del MIC.',h)
+ 'La tormenta del viernes ya tiene números oficiales. La DMH midió 142,9&nbsp;mm en el aeropuerto Silvio Pettirossi y nueve estaciones pasaron los 100&nbsp;mm. En el peor momento, la ANDE tuvo 68 alimentadores fuera de servicio y unas 83.000 familias sin luz; el sábado a la tarde ya había recuperado el 85&nbsp;% de la red primaria, pero avisa que puede haber cortes nuevos. Y el río Paraguay subió 37&nbsp;cm en un día: está en 8,07&nbsp;m en Asunción, nivel de desastre, con la ANNP estimando unos 9&nbsp;m hacia fin de año. Esta edición es para el operador que tiene que seguir abriendo: generador, agua en los tanques y estaciones cerca del río. Además, la ley bonaerense que obliga a las estaciones a informar cada cambio de precio en 24 horas.',h)
 
 # 2) lo mas importante en 30 segundos
-B=[('🌧️','La tormenta:','raudales toda la noche en Asunción y Central; vehículos cubiertos por el agua en Luque y Limpio, ómnibus varado en Mariscal López y <b>un muerto electrocutado en Ñemby</b>. DMH: unos <b>130 mm</b> preliminares el viernes, aviso renovado a las 06:00.'),
-   ('💧','Agua en la playa:','con las tapas bajo agua no se vende de ese tanque hasta medir con pasta; sumps llenos se achican y revisan antes de energizar; con raudal activo, la cisterna no descarga. Fotos de todo antes de limpiar.'),
-   ('⚡','ANDE en código rojo:','230 cuadrillas y sin cortes preventivos, pero Félix Sosa avisó que la red reparada de apuro tras el 8/12 <b>puede volver a fallar</b>. Protección contra sobretensiones, UPS y generador probado.'),
-   ('🇧🇷','Frontera:','en Mato Grosso do Sul el etanol es el más barato de Brasil (R$ 4,18 = <b>G. 4.620</b>) y el diésel S10 de Campo Grande (G. 7.150 a 8.600) sale <b>menos que el gasoil tipo III</b> de Asunción.'),
-   ('⛽','Petrosur y el MIC:','la lista de la empresa dice gasoil tipo III a <b>G. 8.685</b>; el observatorio del MIC lo muestra a <b>G. 9.490</b>. Corregimos nuestro panel: ya no señala a un «más caro» cuando seis emblemas empatan.'),
-   ('🇦🇷','Argentina:','es ley el nuevo régimen de biocombustibles: <b>15 %</b> de etanol y <b>10 %</b> de biodiésel a los 12 meses. El «quinto surtidor» es opcional. En Paraguay no cambia nada.'),
-   ('🛣️','PY08 y PY22:','el paso San Pablo–Yacaré Ñe\'ẽ ya no sirve como desvío. El MOPC prepara balsas gratuitas para vehículos livianos; <b>sin paso para cisternas</b>.'),
-   ('📅','Faltan 12 días:','el 31 vence el ISC en cero del gasoil. El 1 de enero vuelven unos <b>G. 680 por litro</b>, si no hay prórroga.')]
+B=[('🌧️','Cuánto llovió:','la DMH midió <b>142,9 mm</b> en el aeropuerto Silvio Pettirossi; Concepción, 158,3. Nueve estaciones pasaron los 100 mm.'),
+   ('⚡','La luz:','68 de 312 alimentadores fuera de servicio y <b>83.000 familias sin luz</b> en el pico. El sábado a las 13:45, 85 % de la red primaria recuperada. Félix Sosa avisa que <b>puede haber cortes nuevos</b>.'),
+   ('🌊','El río Paraguay:','<b>8,07 m</b> en Asunción, 37 cm más en un día, nivel de desastre. La DMH proyecta 8,75 m para Navidad; el récord es 9,01 m (1983) y la ANNP estima unos 9 m hacia el 30/12.'),
+   ('🛳️','Barcazas:','por ahora el río alto ayuda: navegación a plena carga y terminales operando normal. Desde 9 m, algunos puertos quedarían restringidos.'),
+   ('🔋','En la estación:','generador probado y con combustible, encender por partes cuando vuelve la luz y <b>medir agua de fondo con pasta</b>. Si estás cerca del río, prever cómo proteger tanques, bocas de carga y tableros.'),
+   ('🇦🇷','Buenos Aires:','es ley: las estaciones tienen <b>24 horas</b> para informar cada cambio de precio, con multas de <b>100 a 500 litros de súper</b>. No alcanza a Formosa ni a Misiones.'),
+   ('🇧🇷','Frontera:','en Mato Grosso do Sul el etanol es el más barato de Brasil y el diésel S10 de Campo Grande sale <b>menos que el gasoil tipo III</b> de Asunción.'),
+   ('📅','Faltan 11 días:','el 31 vence el ISC en cero del gasoil. El 1 de enero vuelven unos <b>G. 680 por litro</b>, si no hay prórroga.')]
 bul=''.join(f'<div style="margin-top:{8 if k==0 else 6}px">{e} <b>{t}</b> {x}</div>' for k,(e,t,x) in enumerate(B))
 h=sub1(r'(?<=LO MÁS IMPORTANTE EN 30 SEGUNDOS</b>\n).*?(?=\n</td></tr></table></td></tr>\n<tr><td style="padding:0 28px"><div[^>]*>LA NOTA DESTACADA)',bul,h)
 
@@ -80,8 +80,8 @@ h=h[:a]+''.join(linea(i) for i in MAS)+h[b:]
 # 6) resto: utm, mapa y despedida
 assert 'utm_campaign=n20' in h
 h=h.replace('utm_campaign=n20','utm_campaign='+UTM)
-assert 'Hasta el sábado,' in h; h=h.replace('Hasta el sábado,','Hasta el lunes,')
-open(R+'site/newsletter-n21-1912.html','w',encoding='utf-8').write(h)
+assert 'Hasta el sábado,' in h; h=h.replace('Hasta el sábado,','Hasta mañana,')
+open(R+'site/newsletter-n21-2012.html','w',encoding='utf-8').write(h)
 print('ok', len(h),'bytes')
 
 # 7) variante "sumate" para las listas que todavia no estan inscriptas (pedido de Diego 19/11)
@@ -94,11 +94,11 @@ s=h
 ancla='</p></td></tr>\n<tr><td style="padding:4px 28px 18px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #E3E8EE'
 assert s.count(ancla)==1
 s=s.replace(ancla,'</p>'+caja+ancla[4:])
-desp='<tr><td style="padding:0 28px 26px 28px;font-size:15px;line-height:1.5">Hasta el lunes,'
+desp='<tr><td style="padding:0 28px 26px 28px;font-size:15px;line-height:1.5">Hasta mañana,'
 assert s.count(desp)==1
 s=s.replace(desp,'<tr><td style="padding:0 28px 22px 28px">'+caja.replace('margin:16px 0 4px 0','margin:0')+'</td></tr>\n'+desp)
 pie='Recibís este mail porque te inscribiste en Energías Paraguay o en energiaslatam.com.'
 assert s.count(pie)==1
 s=s.replace(pie,'Recibís este mail porque tu contacto forma parte de la comunidad de Energías Paraguay.')
-open(R+'site/newsletter-n21-1912-sumate.html','w',encoding='utf-8').write(s)
+open(R+'site/newsletter-n21-2012-sumate.html','w',encoding='utf-8').write(s)
 print('ok sumate', len(s),'bytes')
