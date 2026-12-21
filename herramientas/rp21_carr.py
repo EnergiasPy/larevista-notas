@@ -47,17 +47,17 @@ def save(fig,k): fig.savefig(O+f'c{k}.png',facecolor=BG); Image.open(O+f'c{k}.pn
 
 
 fig,ax=base(1,'COMBUSTIBLES Y EESS · PARAGUAY')
-for i,(l,c_) in enumerate([('RÍO PARAGUAY',W),('A MEDIO METRO',W),('DEL RÉCORD',W),('DE 1983',G)]):
+for i,(l,c_) in enumerate([('RÍO PARAGUAY',W),('RUMBO A',W),('9,95 METROS',W),('Y AL RÉCORD',G)]):
     ax.text(66,250+i*122,l,fontfamily=BB,fontsize=104,color=c_,va='center')
 ax.add_patch(Rectangle((70,760),140,7,color=G))
 for i,l in enumerate(['8,50 m hoy en Asunción.','Qué revisar en la estación']):
     ax.text(70,850+i*62,l,fontfamily=B,fontweight='bold',fontsize=38,color=W,va='center')
-ax.text(70,1080,'DMH, ANNP y SEN · 21/12',fontfamily=B,fontweight='semibold',fontsize=27,color=M,va='center')
+ax.text(70,1080,'DMH, ANNP y pronóstico oficial · 21/12',fontfamily=B,fontweight='semibold',fontsize=27,color=M,va='center')
 save(fig,1)
 for k,(tag,t,items) in enumerate([
  ('HOY EN ASUNCIÓN',['8,50 METROS','Y SUBIENDO'],[('El sábado: 8,07 m','Según la ANNP'),('Récord: 9,01 m','Mayo de 1983'),('Faltan 51 cm','Nivel de desastre desde la semana pasada')]),
- ('EL PRONÓSTICO',['PICO DE 9,50 METROS','A FIN DE MES'],[('Entre el 27 y el 30 de diciembre','Secretaría de Emergencia Nacional'),('Con 30 a 50 cm de margen','Podría acercarse a los 10 m'),('La semana pasada: 8,75 m','Era la proyección para Nochebuena')]),
- ('EN TODO EL RÍO',['SIETE PUNTOS','EN DESASTRE'],[('Concepción 9,30 m · Rosario 8,90 m','Proyección en Concepción: 9,80 m'),('Pilar 8,47 m · Villeta 8,36 m','Vallemí 7,84 m · Isla Margarita 7,37 m'),('160.000 personas afectadas','Unas 41.000 familias, según la SEN')]),
+ ('EL PRONÓSTICO OFICIAL',['9,95 METROS','EL 28/12'],[('Rango: de 9,57 a 10,83 m','Aun el más bajo supera el récord'),('Subiría 1,45 m en una semana','Pronóstico hidrológico del 21/12'),('La semana pasada: 8,75 m','Era la proyección para Nochebuena')]),
+ ('EN TODO EL RÍO',['SIETE PUNTOS','EN DESASTRE'],[('Concepción 9,30 m · Rosario 8,90 m','Pronóstico en Concepción: 9,79 m'),('Pilar 8,47 m · Villeta 8,36 m','Vallemí 7,84 m · Isla Margarita 7,37 m'),('160.000 personas afectadas','Unas 41.000 familias, según la SEN')]),
  ('EL COMBUSTIBLE',['LLEGA POR','EL RÍO'],[('Villeta, San Antonio, Asunción y Pilar','Terminales sobre el río'),('Desde 9 m en Asunción','Algunos puertos quedarían restringidos (CAFyM)'),('Sin comunicados de cambios','De Petropar ni de las distribuidoras')]),
  ('QUÉ HACER EN LA ESTACIÓN',['STOCK, TANQUES','Y ELECTRICIDAD'],[('Pedidos del 24 al 31','Hablalos hoy con tu distribuidora'),('Tanque casi vacío en zona baja','Puede flotar: consultá a tu bandera'),('Agua cerca de tableros','Cortá la energía antes de que llegue')])]):
     fig,ax=base(k+2,tag)
