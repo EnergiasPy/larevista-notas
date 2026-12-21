@@ -13,8 +13,8 @@ fig=plt.figure(figsize=(16,10.67),dpi=100,facecolor='white'); ax=fig.add_axes([0
 for i,c in enumerate(('#D52B1E','#FFFFFF','#0038A8')): ax.add_patch(Rectangle((0,i*6),1600,6,color=c))
 ax.add_patch(Rectangle((0,0),1600,18,fill=False,ec='#DCE3EA',lw=1))
 ax.text(80,72,'COMBUSTIBLES · PARAGUAY',fontfamily=B,fontweight='semibold',fontsize=20,color=GR,va='center')
-ax.text(76,148,'PETROPAR FRENA SU JET A-1',fontfamily=BB,fontsize=60,color=NV,va='center')
-ax.text(80,214,'Canceló la compra del laboratorio y la del combustible quedó desierta: sin producto ni certificación.',fontfamily=B,fontsize=22,color=MU,va='center')
+ax.text(76,148,'PETROPAR AVIACIÓN: CINTA SÍ, COMBUSTIBLE NO',fontfamily=BB,fontsize=60,color=NV,va='center')
+ax.text(80,214,'Inaugurada en agosto, hoy no tiene producto contratado ni laboratorio para certificarlo.',fontfamily=B,fontsize=22,color=MU,va='center')
 ax.add_patch(Rectangle((80,240),80,5,color=RD))
 def blk(x,k,big,d1,d2):
     rb(ax,x,290,700,290,SO,10); ax.add_patch(Rectangle((x,290),8,290,color=RD))

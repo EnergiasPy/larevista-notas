@@ -46,13 +46,17 @@ def save(fig,k): fig.savefig(O+f'c{k}.png',facecolor=BG); Image.open(O+f'c{k}.pn
 
 
 
-fig,ax=base(1,'COMBUSTIBLES · PARAGUAY')
-for i,(l,c_) in enumerate([('PETROPAR',W),('FRENA SU',W),('COMBUSTIBLE',W),('DE AVIACIÓN',G)]):
-    ax.text(66,250+i*122,l,fontfamily=BB,fontsize=96,color=c_,va='center')
-ax.add_patch(Rectangle((70,760),140,7,color=G))
-for i,l in enumerate(['Sin producto y sin laboratorio.','Qué pasó con el Jet A-1']):
-    ax.text(70,850+i*62,l,fontfamily=B,fontweight='bold',fontsize=38,color=W,va='center')
-ax.text(70,1080,'Petropar y DNCP · 21/12',fontfamily=B,fontweight='semibold',fontsize=27,color=M,va='center')
+fig,ax=base(1,'')
+ph=Image.open('/home/claude/larevista-notas/img/2026-12-21-petropar-jet-a1-combustible-aviacion-cancela-laboratorio-licitacion-desierta-foto.jpg').convert('RGB')
+w,h=ph.size; s=1080/w; ph=ph.resize((1080,int(h*s)))
+ph=ph.crop((0,0,1080,min(640,ph.size[1])))
+ax.imshow(ph,extent=(0,1080,14+ph.size[1],14),zorder=0)
+ax.set_xlim(0,1080); ax.set_ylim(1350,0)
+ax.text(1060,14+ph.size[1]-22,'Foto: Petropar',fontfamily=B,fontweight='semibold',fontsize=18,color=W,va='center',ha='right')
+ax.text(70,705,'COMBUSTIBLES · PARAGUAY',fontfamily=BC,fontweight='bold',fontsize=26,color=G,va='center')
+for i,(l,c_) in enumerate([('CINTA EN AGOSTO.',W),('HOY: NI COMBUSTIBLE',W),('NI LABORATORIO',G)]):
+    ax.text(66,790+i*100,l,fontfamily=BB,fontsize=86,color=c_,va='center')
+ax.text(70,1120,'Qué pasó con Petropar Aviación',fontfamily=B,fontweight='bold',fontsize=36,color=W,va='center')
 save(fig,1)
 for k,(tag,t,items) in enumerate([
  ('EL PRODUCTO',['COMPRA DE JET A-1','DESIERTA'],[('USD 22,8 millones, 16 lotes','Subasta internacional N.º 14/26'),('Una sola oferta, por 2 lotes','Silvio Pettirossi y Encarnación'),('Más del triple del referencial','USD 15,8 contra 5,1 millones')]),
