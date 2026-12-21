@@ -1,4 +1,4 @@
-# Placas web 1600x1067 · Región · Argentina · cuánto gana una estación · 21/11/2026
+# Placa web 1600x1067 · Argentina · Ley bonaerense de aviso de precios · 19/12/2026
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
@@ -8,38 +8,33 @@ plt.rcParams['text.parse_math']=False
 for f in ['BebasNeue-Regular.ttf','Barlow-Regular.ttf','Barlow-SemiBold.ttf','Barlow-Bold.ttf','BarlowCondensed-Bold.ttf']: fm.fontManager.addfont(f)
 BB='Bebas Neue'; B='Barlow'; NV='#0C1A29'; RD='#C0252D'; GR='#3A7D44'; MU='#4A5B6C'; SO='#F0F4F8'
 def rb(ax,x,y,w,h,c,r=10): ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle=f'round,pad=0,rounding_size={r}',color=c,lw=0))
-ID='2026-11-21-cuanto-gana-estacion-de-servicio-argentina-margen'; R='/home/claude/larevista-notas/img/'
-BR=('#74ACDF','#FFFFFF','#74ACDF')
-def hdr(k,t,b):
-    fig=plt.figure(figsize=(16,10.67),dpi=100,facecolor='white'); ax=fig.add_axes([0,0,1,1]); ax.set_xlim(0,1600); ax.set_ylim(1067,0); ax.axis('off')
-    for i,c in enumerate(BR): ax.add_patch(Rectangle((0,i*6),1600,6,color=c))
-    ax.text(80,72,k,fontfamily=B,fontweight='semibold',fontsize=20,color=GR,va='center')
-    ax.text(76,148,t,fontfamily=BB,fontsize=58,color=NV,va='center')
-    ax.text(80,214,b,fontfamily=B,fontsize=23,color=MU,va='center')
-    ax.add_patch(Rectangle((80,240),80,5,color=RD))
-    return fig,ax
-def foot(fig,ax,src,name,ysrc=894):
-    ax.add_patch(Rectangle((80,ysrc-42),1440,1,color='#DCE3EA'))
-    ax.text(80,ysrc,src,fontfamily=B,fontsize=18,color=MU,va='center')
-    ax.add_patch(Rectangle((0,967),1600,100,color=NV))
-    ax.text(80,1017,'LA ESTACIÓN',fontfamily=BB,fontsize=40,color='white',va='center'); ax.text(294,1017,'DEL FUTURO',fontfamily=BB,fontsize=40,color='#6DBB78',va='center')
-    ax.text(1520,1017,'energiaslatam.com',fontfamily=B,fontweight='semibold',fontsize=24,color='white',va='center',ha='right')
-    fig.savefig('/tmp/w.png',facecolor='white'); Image.open('/tmp/w.png').convert('RGB').save(R+ID+name,quality=88); plt.close(fig)
-def num(fig,ax,x,y,big,uni,fs,col,ufs=None,dy=8):
-    t=ax.text(x,y,big,fontfamily=BB,fontsize=fs,color=col,va='center')
-    fig.canvas.draw(); bb=t.get_window_extent(); x2=ax.transData.inverted().transform((bb.x1,0))[0]
-    ax.text(x2+14,y+dy,uni,fontfamily=B,fontweight='bold',fontsize=ufs or int(fs*0.5),color=col,va='center')
-fig,ax=hdr('REGIÓN · ARGENTINA','CUÁNTO GANA UNA ESTACIÓN DE SERVICIO EN ARGENTINA','Margen sobre el precio del surtidor y volumen que hace falta para cubrir los costos')
-tiles=[('8 %','del surtidor','Margen bruto: entre 8 % y 8,5 % del precio',NV),
-       ('$ 182','por litro','Hasta $ 193: unos 12 centavos de dólar',GR),
-       ('350.000','litros','Con ese volumen hoy apenas se cubren los costos',RD),
-       ('+26,7 %','de litros','Para igualar el ingreso real de 2018',NV)]
-for i,(big,uni,sub,col) in enumerate(tiles):
-    x=80+(i%2)*735; y=290+(i//2)*222
-    rb(ax,x,y,705,200,SO,10); ax.add_patch(Rectangle((x,y),8,200,color=col))
-    num(fig,ax,x+40,y+82,big,uni,86,col,ufs=36,dy=10)
-    ax.text(x+42,y+158,sub,fontfamily=B,fontweight='semibold',fontsize=21,color=MU,va='center')
-rb(ax,80,742,1440,62,NV,10)
-ax.text(120,773,'NO PUEDE DAR MÁS DE 2 % O 3 % DE DESCUENTO SIN PERDER PLATA',fontfamily=BB,fontsize=36,color='#6DBB78',va='center')
-foot(fig,ax,'Datos: Cesane, Capega y Cecha. Nafta súper a $ 2.275 por litro (YPF, Misiones); dólar oficial a $ 1.570 del 13 de noviembre.','-1.jpg',ysrc=878)
-print('ok')
+ID='2026-12-21-avenida-artigas-obras-desvios-turno-manana-tarde-estaciones-de-servicio-cisternas'; R='/home/claude/larevista-notas/img/'
+fig=plt.figure(figsize=(16,10.67),dpi=100,facecolor='white'); ax=fig.add_axes([0,0,1,1]); ax.set_xlim(0,1600); ax.set_ylim(1067,0); ax.axis('off')
+for i,c in enumerate(('#D52B1E','#FFFFFF','#0038A8')): ax.add_patch(Rectangle((0,i*6),1600,6,color=c))
+ax.add_patch(Rectangle((0,0),1600,18,fill=False,ec='#DCE3EA',lw=1))
+ax.text(80,72,'COMBUSTIBLES Y EESS · PARAGUAY',fontfamily=B,fontweight='semibold',fontsize=20,color=GR,va='center')
+ax.text(76,148,'AVENIDA ARTIGAS EN OBRAS: LOS DESVÍOS',fontfamily=BB,fontsize=54,color=NV,va='center')
+ax.text(80,214,'Desde el lunes 21, tramo Jardín Botánico–Santísima Trinidad. Qué revisar en tu estación.',fontfamily=B,fontsize=23,color=MU,va='center')
+ax.add_patch(Rectangle((80,240),80,5,color=RD))
+def blk(x,k,big,d1,d2):
+    rb(ax,x,290,700,290,SO,10); ax.add_patch(Rectangle((x,290),8,290,color=RD))
+    ax.text(x+44,340,k,fontfamily=B,fontweight='bold',fontsize=22,color=MU,va='center')
+    ax.text(x+44,436,big,fontfamily=BB,fontsize=96,color=NV,va='center')
+    ax.text(x+44,522,d1,fontfamily=B,fontweight='semibold',fontsize=22,color=NV,va='center')
+    ax.text(x+44,552,d2,fontfamily=B,fontweight='semibold',fontsize=22,color=MU,va='center')
+blk(80,'SALIDA DE ASUNCIÓN','DESVIADA','Por Gral. Francisco Roa','Hacia Avda. Santísimo Sacramento')
+blk(820,'INGRESO, TURNO TARDE','1 CARRIL','Media calzada sobre Artigas','A la mañana, ingreso normal')
+rb(ax,80,616,1440,184,NV,10)
+for i,(k,d1,d2) in enumerate([('USD 4 MILLONES','inversión anunciada','MOPC e Itaipú'),('6 KILÓMETROS','de avenida','a rehabilitar'),('3 MESES','de obras','estimadas')]):
+    x=120+i*470
+    ax.text(x,674,k,fontfamily=BB,fontsize=50,color='#6DBB78',va='center')
+    ax.text(x,730,d1,fontfamily=B,fontweight='semibold',fontsize=20,color='white',va='center')
+    ax.text(x,760,d2,fontfamily=B,fontweight='semibold',fontsize=20,color='white',va='center')
+ax.text(80,856,'Si tu estación está en la zona: verificá tus volúmenes y coordiná las descargas con tu distribuidora.',fontfamily=B,fontweight='semibold',fontsize=21,color=NV,va='center')
+ax.add_patch(Rectangle((80,888),1440,1,color='#DCE3EA'))
+ax.text(80,922,'Datos: MOPC, plan de desvíos desde el 21/12/2026; anuncio del Gobierno, MOPC, Municipalidad y ESSAP (18/12/2026).',fontfamily=B,fontsize=18,color=MU,va='center')
+ax.add_patch(Rectangle((0,967),1600,100,color=NV))
+ax.text(80,1017,'LA ESTACIÓN',fontfamily=BB,fontsize=40,color='white',va='center'); ax.text(294,1017,'DEL FUTURO',fontfamily=BB,fontsize=40,color='#6DBB78',va='center')
+ax.text(1520,1017,'energiaslatam.com',fontfamily=B,fontweight='semibold',fontsize=24,color='white',va='center',ha='right')
+fig.savefig('ar21-web.png',facecolor='white'); Image.open('ar21-web.png').convert('RGB').save(R+ID+'-1.jpg',quality=88); plt.close(fig)
+import os; print('ok',round(os.path.getsize(R+ID+'-1.jpg')/1024),'KB')
