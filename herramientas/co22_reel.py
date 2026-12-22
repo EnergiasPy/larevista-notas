@@ -34,7 +34,11 @@ def split(sents,total,start):
     for s,k in zip(sents,n):
         d=total*k/T; out.append((a,a+d,s)); a+=d
     return out
-SEG=split(P1,D1,0.0)+split(P2,D2,D1+GAP)
+# tanda 1: cortes medidos con silencedetect sobre el mp3 real
+B1=[0.0,4.06,11.0,20.8,26.35,D1]
+SEG=[(B1[k],B1[k+1],s) for k,s in enumerate(P1)]
+B2=[0.0,4.65,9.65,20.98,23.96,D2]
+SEG+=[(D1+GAP+B2[k],D1+GAP+B2[k+1],s) for k,s in enumerate(P2)]
 TOTAL=D1+GAP+D2+TAIL
 
 # escala vertical: metros en la escala del puerto -> pixeles
