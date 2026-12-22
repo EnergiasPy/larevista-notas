@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Río Paraguay contra la Costanera · La Estación del Futuro</title>
+<meta name="description" content="Subí el río Paraguay y mirá dónde queda frente al récord de 1983 y al borde de la Costanera de Asunción, con el pronóstico oficial al 28 de diciembre de 2026.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#0F213D;--nv2:#17305A;--tx:#F4F6F9;--mu:#9FB3C8;--gr:#76C46E;--or:#F0AA3C;--rd:#E2484F;--wa:#2E7DB5;--wa2:#4696CD;--ea:#78684F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nv);color:var(--tx);font-family:Barlow,system-ui,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+.fr{height:12px;background:linear-gradient(#D52B1E 0 33%,#fff 33% 66%,#0038A8 66%)}
+.k{color:var(--gr);font-weight:700;letter-spacing:.04em;font-size:14px;text-transform:uppercase;margin:14px 0 4px}
+h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:44px;line-height:1;margin:0 0 8px}
+p.l{color:var(--mu);margin:0 0 16px;line-height:1.45}
+.card{background:var(--nv2);border-radius:14px;padding:14px}
+svg{width:100%;height:auto;display:block}
+.big{font-family:'Bebas Neue',sans-serif;font-size:56px;line-height:1}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.pill{flex:1 1 30%;min-width:150px;background:#0A1A31;border-radius:10px;padding:10px}
+.pill b{display:block;font-size:22px}
+.pill span{color:var(--mu);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--gr);height:34px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{font:600 15px Barlow,sans-serif;color:var(--tx);background:#0A1A31;border:1px solid #2B4670;border-radius:999px;padding:8px 12px;cursor:pointer}
+button.on{background:var(--gr);color:#0A1A31;border-color:var(--gr)}
+.msg{margin-top:10px;font-weight:600;min-height:44px;line-height:1.4}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+td,th{padding:8px 6px;border-bottom:1px solid #2B4670;text-align:left}
+th{color:var(--mu);font-weight:600}
+.n{color:var(--mu);font-size:13px;line-height:1.45;margin-top:18px}
+a{color:var(--gr)}
+</style>
+</head>
+<body>
+<div class="fr"></div>
+<div class="w">
+<div class="k">Río Paraguay · Asunción · Interactivo</div>
+<h1>Subí el río: ¿dónde queda la Costanera?</h1>
+<p class="l">Mové el control o tocá un nivel. Las alturas están en la escala del puerto de Asunción, la misma que informa la Dirección de Meteorología e Hidrología.</p>
+
+<div class="card">
+<div class="big" id="lv">8,50 m</div>
+<svg viewBox="0 0 700 420" id="sv" role="img" aria-label="Corte esquemático del río, la Costanera y un barrio bajo">
+<rect width="700" height="420" fill="#0A1A31"/>
+<g id="axis"></g>
+<g id="houses"></g>
+<rect id="behind" x="540" y="0" width="160" height="0" fill="#4696CD" fill-opacity=".9"/>
+<rect id="river" x="40" y="0" width="360" height="0" fill="#2E7DB5"/>
+<polygon id="dike" fill="#78684F"/>
+<rect id="crown" height="5" fill="#C8BEAA"/>
+<rect id="over" y="0" height="0" fill="#2E7DB5"/>
+<g id="lines"></g>
+</svg>
+<input type="range" id="sl" min="6.5" max="11.2" step="0.01" value="8.5" aria-label="Altura del río en metros">
+<div class="btns" id="bt"></div>
+<div class="row">
+<div class="pill"><b id="d83">−0,51 m</b><span>frente al récord de 1983 (9,01 m)</span></div>
+<div class="pill"><b id="dbo">−1,40 m</b><span>frente al borde de la Costanera (≈ 9,90 m)</span></div>
+<div class="pill"><b id="msnm">62,54</b><span>metros sobre el nivel del mar</span></div>
+</div>
+<div class="msg" id="msg"></div>
+</div>
+
+<div class="k" style="margin-top:22px">Ciudades sobre el río: compará con tu terreno</div>
+<table>
+<tr><th>Ciudad</th><th>Dato oficial más reciente</th><th>Pronóstico al 28/12</th></tr>
+<tr><td>Concepción</td><td>9,30 m (21/12)</td><td>9,79 m (9,32 a 10,27)</td></tr>
+<tr><td>Asunción</td><td>8,50 m (21/12) · récord 9,01 m (1983)</td><td>9,95 m (9,57 a 10,83)</td></tr>
+<tr><td>Alberdi</td><td>9,10 m (21/12)</td><td>10,53 m</td></tr>
+<tr><td>Pilar</td><td>8,47 m (21/12) · en 1983 superó 10,05 m</td><td>—</td></tr>
+</table>
+<p class="n">Cada ciudad tiene su propia escala: los metros de una no se comparan con los de otra. Para saber si el agua puede llegar a tu estación, pedí la cota de tu terreno (en metros sobre el nivel del mar) al municipio o a tu agrimensor y compará con la cota del cero de la escala más cercana.</p>
+
+<p class="n"><b>Fuentes:</b> niveles y pronóstico hidrológico del 21/12/2026 de la Dirección de Meteorología e Hidrología, difundidos por la Presidencia de la República; cota 64 msnm de la Costanera Norte (anexo del proyecto de la 2.ª etapa) y de la Costanera Sur (estudio de impacto del Bañado Tacumbú ante el MADES); cero de la escala del puerto de Asunción: 54,04 msnm (una medición de 2024 dio 54,11, por eso el borde queda entre 9,89 y 9,96 m). <b>Esquema ilustrativo, sin escala horizontal.</b> La Costanera no es un muro continuo: el agua entra por desagües y tramos bajos antes de llegar al borde. Elaborado por Energías LATAM. <a href="https://energiaslatam.com">energiaslatam.com</a></p>
+</div>
+<script>
+(function(){
+var M0=6.5,M1=11.2,T=20,B=400,CROWN=9.93,OVER=10.0,ZERO=54.04,GROUND=7.6;
+function Y(m){return B-(m-M0)/(M1-M0)*(B-T)}
+function fmt(v){return v.toFixed(2).replace('.',',')}
+function sg(v){return (v>=0?'+':'−')+fmt(Math.abs(v))+' m'}
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||$('sv')).appendChild(e);return e}
+var ax=$('axis');for(var m=7;m<=11;m++){el('line',{x1:34,x2:40,y1:Y(m),y2:Y(m),stroke:'#9FB3C8'},ax);el('text',{x:2,y:Y(m)-4,fill:'#9FB3C8','font-size':16,'text-anchor':'start','font-family':'Barlow'},ax).textContent=m+' m'}
+var yc=Y(CROWN);
+$('dike').setAttribute('points','360,'+B+' 420,'+yc+' 480,'+yc+' 540,'+B);
+var cr=$('crown');cr.setAttribute('x',420);cr.setAttribute('y',yc-5);cr.setAttribute('width',60);
+var hs=$('houses');el('rect',{x:540,y:Y(GROUND),width:160,height:B-Y(GROUND),fill:'#463E34'},hs);
+[560,610,655].forEach(function(x){el('rect',{x:x,y:Y(GROUND)-34,width:30,height:34,fill:'#96A0AF'},hs);el('polygon',{points:(x-4)+','+(Y(GROUND)-34)+' '+(x+15)+','+(Y(GROUND)-52)+' '+(x+34)+','+(Y(GROUND)-34),fill:'#BE5046'},hs)});
+var ln=$('lines');
+function ref(m,c,t,dash){el('line',{x1:40,x2:700,y1:Y(m),y2:Y(m),stroke:c,'stroke-width':2,'stroke-dasharray':dash||'8 8'},ln);el('text',{x:694,y:Y(m)-6,fill:c,'font-size':19,'font-weight':700,'text-anchor':'end','font-family':'Barlow'},ln).textContent=t}
+ref(7.49,'#FF7878','Desastre 7,49 m');ln.lastChild.setAttribute('x',48);ln.lastChild.setAttribute('text-anchor','start');ref(9.01,'#F0AA3C','Récord 1983: 9,01 m');ref(CROWN,'#C8BEAA','Costanera ≈ 9,90 m','2 0');
+el('rect',{x:40,y:Y(10.83),width:660,height:Y(9.57)-Y(10.83),fill:'rgba(118,196,110,.14)'},ln);
+el('text',{x:48,y:Y(10.83)+20,fill:'#76C46E','font-size':17,'font-family':'Barlow','font-weight':700},ln).textContent='Rango del pronóstico al 28/12: 9,57 a 10,83 m';
+var P=[['Desastre',7.49],['Hoy (21/12)',8.50],['Récord 1983',9.01],['Borde Costanera',9.90],['Pronóstico 28/12',9.95],['Escenario alto',10.83]];
+P.forEach(function(p){var b=document.createElement('button');b.textContent=p[0];b.onclick=function(){go(p[1],b)};$('bt').appendChild(b)});
+function go(v,btn){$('sl').value=v;draw(v);[].forEach.call($('bt').children,function(x){x.className=(x===btn)?'on':''})}
+function draw(L){
+  L=+L;$('lv').textContent=fmt(L)+' m';
+  var r=$('river');r.setAttribute('y',Y(L));r.setAttribute('height',B-Y(L));
+  var o=$('over'),bh=$('behind');
+  if(L>OVER){o.setAttribute('x',420);o.setAttribute('width',280);o.setAttribute('y',Y(L));o.setAttribute('height',yc-Y(L));bh.setAttribute('y',Y(L));bh.setAttribute('height',Y(GROUND)-Y(L))}
+  else{o.setAttribute('height',0);bh.setAttribute('height',0)}
+  $('d83').textContent=sg(L-9.01);$('dbo').textContent=sg(L-9.90);$('msnm').textContent=(ZERO+L).toFixed(2).replace('.',',');
+  var m;
+  if(L<7.49)m='Por debajo del nivel de desastre en Asunción.';
+  else if(L<9.01)m='Nivel de desastre: los bañados y las zonas bajas ya están bajo agua. El agua entra por desagües aunque la Costanera esté seca.';
+  else if(L<9.57)m='Por encima del récord de 1983. A partir de 9 m, algunos puertos quedarían restringidos, según los armadores fluviales.';
+  else if(L<=OVER)m='Al ras del borde de la Costanera: es el pronóstico central para el 28 de diciembre. Cualquier ola o tramo más bajo deja pasar agua.';
+  else m='Escenario alto: el agua supera el borde de la Costanera y entra a los barrios de atrás.';
+  $('msg').textContent=m;
+}
+$('sl').addEventListener('input',function(e){draw(e.target.value);[].forEach.call($('bt').children,function(x){x.className=''})});
+go(8.50,$('bt').children[1]);
+})();
+</script>
+</body>
+</html>
