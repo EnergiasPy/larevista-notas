@@ -1,6 +1,7 @@
 # Reel "La empresa de energía más grande de cada país" sobre el recorrido de mapa_reel.py
 # Facturación 2025 en millones de USD (Bolivia: 2024). Fuentes al pie de cada dato:
-#  Paraguay  ANDE G. 8,3 billones (2025) / 7.550 G./USD promedio 2025 BCP = 1.099
+#  Paraguay  Itaipú: ingresos operativos 2025 auditados = 3.017 (Brasil 2.331 + Paraguay 686; mitad = 1.508)
+#            ANDE G. 8,3 billones (2025) / 7.550 G./USD promedio 2025 BCP = 1.099
 #  Uruguay   ANCAP balance 2025, ingresos netos $ 85.547 M = USD 2.191 M (UTE: 2.034)
 #  Perú      Refinería La Pampilla (Repsol), Memoria 2025 consolidada = 4.118 (Petroperú: 3.380)
 #  Bolivia   YPFB ventas 2024 Bs 31.583 M / 6,96 oficial = 4.538
@@ -15,8 +16,8 @@ import sys, math, os, subprocess
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import mapa_reel as mr
 from mapa_reel import *
-E=[('Paraguay','PARAGUAY','ANDE','Electricidad',1100,'Dato 2025','La ANDE factura|unos 1.100 millones de dólares.'),
-('Uruguay','URUGUAY','ANCAP','Petróleo y combustibles',2191,'Dato 2025','ANCAP, la petrolera estatal,|unos 2.200 millones.'),
+E=[('Uruguay','URUGUAY','ANCAP','Petróleo y combustibles',2191,'Dato 2025','ANCAP, la petrolera estatal,|unos 2.200 millones.'),
+('Paraguay','PARAGUAY','ITAIPÚ','Electricidad',3017,'Binacional: mitad de Paraguay y mitad de Brasil','Itaipú, 3.000 millones. Solo la mitad|paraguaya ya supera a la ANDE.'),
 ('Peru','PERÚ','LA PAMPILLA','Refinería de Repsol',4118,'Dato 2025','La refinería La Pampilla, de Repsol,|supera a Petroperú.'),
 ('Bolivia','BOLIVIA','YPFB','Gas y petróleo',4538,'Dato 2024, al cambio oficial','YPFB vendió por|unos 4.500 millones en 2024.'),
 ('Ecuador','ECUADOR','PETROECUADOR','Petróleo',11827,'2025, al menos: exportación más venta interna','Petroecuador, más de|11.800 millones.'),
@@ -34,8 +35,8 @@ def bb(n):
             b=(min(xs),min(ys),max(xs),max(ys)); s=(b[2]-b[0])*(b[3]-b[1])
             if best is None or s>best[0]: best=(s,b)
     return best[1]
-I0,DU,FIN,MOVE=3.0,4.1,13.0,1.15
-T2=6.5
+I0,DU,FIN,MOVE=3.5,5.5,17.5,1.15
+T2=9.5
 E26=[('PETROBRAS','Brasil',90104),('ECOPETROL','Colombia',29682),('COPEC','Chile, grupo completo',26296),('PDVSA','Venezuela, estimación',18700),('YPF','Argentina',18077)]
 CAM=[(-60,merc(0,-21)[1],14.5)]
 for e in E:
@@ -102,7 +103,7 @@ def frame(t):
             py=e[0]=='Paraguay'; f.t(70,y,f'{e[2]}',BBo(38),G if py else W); f.t(1010,y-4,nf(e[4]),BB(52),G if py else W,'ra')
             f.t(80+f.d.textlength(e[2],font=BBo(38)),y+7,e[1].capitalize(),BS(28),M)
             f.d.rounded_rectangle([70,y+54,1010,y+72],9,fill=(23,48,90)); f.d.rounded_rectangle([70,y+54,70+max(12,940*e[4]/89195*a),y+72],9,fill=G)
-        f.t(540,1472,'2025, salvo Bolivia (2024). PDVSA: estimación. No incluye binacionales.',BS(27),M,'ma')
+        f.t(540,1472,'2025, salvo Bolivia (2024). PDVSA: estimación. Itaipú: 50 % de Paraguay.',BS(27),M,'ma')
         if r>1.2: f.sub('Así cerró 2025.|Pero en 2026 cambia el orden.')
     f.t(540,1720,'energiaslatam.com',BBo(34),W,'ma')
     for i,c in enumerate([(213,43,30),(255,255,255),(0,56,168)]): f.d.rectangle([0,i*9,1080,i*9+9],fill=c)
