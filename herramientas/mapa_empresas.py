@@ -6,6 +6,8 @@
 #  Bolivia   YPFB ventas 2024 Bs 31.583 M / 6,96 oficial = 4.538
 #  Ecuador   EP Petroecuador: BCE boletín 4T 2025, 6.190 crudo + 151 derivados + 5.486 venta interna = 11.827 (piso)
 #  Venezuela PDVSA ingresos facturados 2025, estimación del sector = 13.700
+#  Ene-sep 2026: Ecopetrol COP 103,887 billones / 3.500 (6-K) = 29.682 · Empresas Copec grupo 26.296 (fuels solo: sin dato) · PDVSA 18.700 (estimación)
+#  Sin dato ene-sep 2026: ANDE, ANCAP, YPFB, La Pampilla (1T: 1.293), Petroecuador (exportó 7.004 ene-oct)
 #  Ene-sep 2026 (6-K 3T26): YPF 18.077 (9M25: 13.892) · Petrobras 90.104 (9M25: 65.587)
 #  Argentina YPF 6-K 4T25 = 18.448 · Chile Copec (combustibles) 4T25 = 21.007 (grupo: 29.638)
 #  Colombia  Ecopetrol COP 119,694 billones / 4.053 = 29.533 · Brasil Petrobras 6-K 4T25 = 89.195
@@ -18,10 +20,10 @@ E=[('Paraguay','PARAGUAY','ANDE','Electricidad',1100,'Dato 2025','La ANDE factur
 ('Peru','PERÚ','LA PAMPILLA','Refinería de Repsol',4118,'Dato 2025','La refinería La Pampilla, de Repsol,|supera a Petroperú.'),
 ('Bolivia','BOLIVIA','YPFB','Gas y petróleo',4538,'Dato 2024, al cambio oficial','YPFB vendió por|unos 4.500 millones en 2024.'),
 ('Ecuador','ECUADOR','PETROECUADOR','Petróleo',11827,'2025, al menos: exportación más venta interna','Petroecuador, más de|11.800 millones.'),
-('Venezuela','VENEZUELA','PDVSA','Petróleo',13700,'2025: estimación del sector','PDVSA, unos 13.700 millones,|según estimaciones.'),
+('Venezuela','VENEZUELA','PDVSA','Petróleo',13700,'Estimación · Enero a septiembre de 2026: ya van 18.700','PDVSA, unos 13.700 millones.|En 2026 ya los superó.'),
 ('Argentina','ARGENTINA','YPF','Petróleo y gas',18448,'Enero a septiembre de 2026: ya van 18.077','YPF, 18.400 millones. Y en 2026|casi lo igualó en nueve meses.'),
 ('Chile','CHILE','COPEC','Combustibles',21007,'2025: solo el negocio de combustibles','Copec, 21.000 millones|solo en combustibles.'),
-('Colombia','COLOMBIA','ECOPETROL','Petróleo y gas',29533,'Dato 2025','Ecopetrol, casi|30.000 millones.'),
+('Colombia','COLOMBIA','ECOPETROL','Petróleo y gas',29533,'Enero a septiembre de 2026: ya van 29.682','Ecopetrol, 29.500 millones. En 2026|ya los igualó en nueve meses.'),
 ('Brazil','BRASIL','PETROBRAS','Petróleo y gas',89195,'Enero a septiembre de 2026: ya van 90.104','Y Petrobras: 89.000 millones.|En 2026 ya lo superó.')]
 def bb(n):
     best=None
@@ -32,7 +34,9 @@ def bb(n):
             b=(min(xs),min(ys),max(xs),max(ys)); s=(b[2]-b[0])*(b[3]-b[1])
             if best is None or s>best[0]: best=(s,b)
     return best[1]
-I0,DU,FIN,MOVE=3.0,4.1,7.0,1.15
+I0,DU,FIN,MOVE=3.0,4.1,13.0,1.15
+T2=6.5
+E26=[('PETROBRAS','Brasil',90104),('ECOPETROL','Colombia',29682),('COPEC','Chile, grupo completo',26296),('PDVSA','Venezuela, estimación',18700),('YPF','Argentina',18077)]
 CAM=[(-60,merc(0,-21)[1],14.5)]
 for e in E:
     b=bb(e[0]); CAM.append(((b[0]+b[2])/2,(b[1]+b[3])/2,min(800/(b[2]-b[0]),690/(b[3]-b[1]))))
@@ -80,6 +84,16 @@ def frame(t):
             st(f,x,1370,'US$',fp,c,'ls',5); st(f,x+wp+24,1370,txt,fv,c,'ls',6)
             st(f,540,1392,'millones de dólares · '+cur[3],BBo(40),W); st(f,540,1448,cur[5],BBo(34) if '2026' in cur[5] else BS(30),G if '2026' in cur[5] else M,w=3)
         if r>.7: f.sub(cur[6])
+    elif r>=T2:
+        r-=T2
+        f.t(540,150,'ASÍ VIENE 2026',BB(150),G,'ma'); f.t(540,318,'Enero a septiembre, en millones de dólares',BBo(38),W,'ma')
+        for i,(n,c,v) in enumerate(E26):
+            a=ease(rng(r,.2+i*.15,.9+i*.15)); y=450+i*180
+            if a<=0: continue
+            fo=BBo(52); f.t(70,y,n,fo,W); f.t(86+f.d.textlength(n,font=fo),y+18,c,BS(32),M); f.t(1010,y-8,nf(round(v*a)),BB(80),W,'ra')
+            f.d.rounded_rectangle([70,y+80,1010,y+106],13,fill=(23,48,90)); f.d.rounded_rectangle([70,y+80,70+max(26,940*v/90104*a),y+106],13,fill=G)
+        f.t(540,1372,'Las otras cinco no tienen cifras completas',BS(30),M,'ma'); f.t(540,1412,'de enero a septiembre publicadas.',BS(30),M,'ma')
+        if r>1: f.sub('¿Cuál te sorprendió?|Contanos y seguinos.')
     else:
         f.t(540,110,'ASÍ QUEDA LA TABLA',BB(110),W,'ma'); f.t(540,226,'Facturación 2025, en millones de dólares',BS(34),M,'ma')
         for i,e in enumerate(sorted(E,key=lambda e:-e[4])):
@@ -89,7 +103,7 @@ def frame(t):
             f.t(80+f.d.textlength(e[2],font=BBo(38)),y+7,e[1].capitalize(),BS(28),M)
             f.d.rounded_rectangle([70,y+54,1010,y+72],9,fill=(23,48,90)); f.d.rounded_rectangle([70,y+54,70+max(12,940*e[4]/89195*a),y+72],9,fill=G)
         f.t(540,1472,'2025, salvo Bolivia (2024). PDVSA: estimación. No incluye binacionales.',BS(27),M,'ma')
-        if r>1.2: f.sub('¿Cuál te sorprendió?|Contanos y seguinos.')
+        if r>1.2: f.sub('Así cerró 2025.|Pero en 2026 cambia el orden.')
     f.t(540,1720,'energiaslatam.com',BBo(34),W,'ma')
     for i,c in enumerate([(213,43,30),(255,255,255),(0,56,168)]): f.d.rectangle([0,i*9,1080,i*9+9],fill=c)
     return im
