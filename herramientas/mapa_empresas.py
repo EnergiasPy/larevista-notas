@@ -2,6 +2,8 @@
 # Facturación 2025 en millones de USD (Bolivia: 2024). Fuentes al pie de cada dato:
 #  Paraguay  Itaipú: ingresos operativos 2025 auditados = 3.017 (Brasil 2.331 + Paraguay 686; mitad = 1.508)
 #            ANDE G. 8,3 billones (2025) / 7.550 G./USD promedio 2025 BCP = 1.099
+#  Surinam   Staatsolie, ingresos consolidados 2025 = 832
+#  Guyana    ExxonMobil Guyana Ltd, ingresos 2025 G$ 1,71 billones / 210 = 8.143
 #  Uruguay   ANCAP balance 2025, ingresos netos $ 85.547 M = USD 2.191 M (UTE: 2.034)
 #  Perú      Refinería La Pampilla (Repsol), Memoria 2025 consolidada = 4.118 (Petroperú: 3.380)
 #  Bolivia   YPFB ventas 2024 Bs 31.583 M / 6,96 oficial = 4.538
@@ -16,10 +18,12 @@ import sys, math, os, subprocess
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import mapa_reel as mr
 from mapa_reel import *
-E=[('Uruguay','URUGUAY','ANCAP','Petróleo y combustibles',2191,'Dato 2025','ANCAP, la petrolera estatal,|unos 2.200 millones.'),
+E=[('Suriname','SURINAM','STAATSOLIE','Petróleo',832,'Dato 2025','Staatsolie, la petrolera estatal,|unos 830 millones.'),
+('Uruguay','URUGUAY','ANCAP','Petróleo y combustibles',2191,'Dato 2025','ANCAP, la petrolera estatal,|unos 2.200 millones.'),
 ('Paraguay','PARAGUAY','ITAIPÚ','Electricidad',3017,'Binacional: mitad de Paraguay y mitad de Brasil','Itaipú, 3.000 millones. Solo la mitad|paraguaya ya supera a la ANDE.'),
 ('Peru','PERÚ','LA PAMPILLA','Refinería de Repsol',4118,'Dato 2025','La refinería La Pampilla, de Repsol,|supera a Petroperú.'),
 ('Bolivia','BOLIVIA','YPFB','Gas y petróleo',4538,'Dato 2024, al cambio oficial','YPFB vendió por|unos 4.500 millones en 2024.'),
+('Guyana','GUYANA','EXXONMOBIL','Petróleo',8143,'2025: ExxonMobil Guyana','ExxonMobil, 8.100 millones. El país|produce petróleo desde fines de 2019.'),
 ('Ecuador','ECUADOR','PETROECUADOR','Petróleo',11827,'2025, al menos: exportación más venta interna','Petroecuador, más de|11.800 millones.'),
 ('Venezuela','VENEZUELA','PDVSA','Petróleo',13700,'Estimación · Enero a septiembre de 2026: ya van 18.700','PDVSA, unos 13.700 millones.|En 2026 ya los superó.'),
 ('Argentina','ARGENTINA','YPF','Petróleo y gas',18448,'Enero a septiembre de 2026: ya van 18.077','YPF, 18.400 millones. Y en 2026|casi lo igualó en nueve meses.'),
@@ -117,7 +121,7 @@ def frame(t):
     else:
         f.t(540,110,'ASÍ QUEDA LA TABLA',BB(110),W,'ma'); f.t(540,226,'Facturación 2025, en millones de dólares',BS(34),M,'ma')
         for i,e in enumerate(sorted(E,key=lambda e:-e[4])):
-            a=ease(rng(r,.5+i*.12,1.1+i*.12)); y=320+i*118
+            a=ease(rng(r,.5+i*.12,1.1+i*.12)); y=315+i*96
             if a<=0: continue
             py=e[0]=='Paraguay'; f.t(70,y,f'{e[2]}',BBo(38),G if py else W); f.t(1010,y-4,nf(e[4]),BB(52),G if py else W,'ra')
             f.t(80+f.d.textlength(e[2],font=BBo(38)),y+7,e[1].capitalize(),BS(28),M)
