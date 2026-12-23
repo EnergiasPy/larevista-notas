@@ -57,7 +57,7 @@ for e in E:
     if os.path.exists(q):
         g=Image.open(q).convert('RGBA'); w=Image.new('RGBA',g.size,(255,255,255,255)); w.alpha_composite(g); w=w.convert('RGB')
         from PIL import ImageChops
-        b=ImageChops.difference(w,Image.new('RGB',w.size,(255,255,255))).getbbox(); w=w.crop(b); k=min(400/w.width,190/w.height)
+        b=ImageChops.difference(w,Image.new('RGB',w.size,(255,255,255))).getbbox(); w=w.crop(b); k=min(400/w.width,250/w.height)
         LG[e[0]]=w.resize((round(w.width*k),round(w.height*k)),Image.LANCZOS)
 def frame(t):
     k=max(i for i,s in enumerate(ST) if t>=s); r=t-ST[k]; cur=E[k-1] if 1<=k<=len(E) else None; fin=k>len(E)
