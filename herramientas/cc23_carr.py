@@ -47,7 +47,7 @@ ax.text(70,170+hh+165,'120 días, en todo el territorio nacional.',fontfamily=B,
 save(fig,2)
 for k,(tag,t,items) in enumerate([
  ('QUÉ HABILITA EL DECRETO',['LAS FUERZAS','ARMADAS AYUDAN'],[('Rescates, traslados y refugios','Con todos sus medios'),('Centro de comando único','Junta a la SEN, gobernaciones y municipios'),('Defensas y despeje de caminos','Obras de emergencia')]),
- ('QUÉ NO ES',['TU ESTACIÓN','SIGUE ABIERTA'],[('No es un estado de excepción','No restringe derechos'),('No autoriza usar bienes privados','Tampoco compras por excepción'),('No cambia los precios','El decreto no habla de combustibles')]),
+ ('QUÉ NO ES',['TU ESTACIÓN','SIGUE ABIERTA'],[('No es un estado de excepción','No restringe derechos'),('No autoriza usar bienes privados','Tampoco compras por excepción'),('El combustible es esencial','Está entre los servicios a proteger')]),
  ('EL RÍO',['EL PICO','VA A LLEGAR'],[('Hoy: 8,82 metros en Asunción','Récord: 9,01 metros, en 1983'),('Pico: 9,50 a 9,70 metros','Del 26 de diciembre al 5 de enero'),('Fin de semana: 100 a 150 mm','Pueden subir más el nivel')]),
  ('PARA TU ESTACIÓN',['HACELO','HOY'],[('Confirmá tus pedidos hasta el 5/1','Preguntá por qué ruta y qué puerto'),('Revisá tapas, sumps y tableros','Y el agua de fondo, todos los días'),('Dejá un teléfono de guardia','Por si te piden combustible de urgencia')])]):
     fig,ax=base(k+3,tag); y=title(ax,t,size=92,step=108); cards(ax,items,y+50); save(fig,k+3)
