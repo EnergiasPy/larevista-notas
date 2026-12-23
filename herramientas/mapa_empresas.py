@@ -50,6 +50,15 @@ def cam(t):
     z=math.exp(math.log(zp)*(1-u)+math.log(c[2])*u)*(1-.25*math.sin(math.pi*u)*(1<k<=len(E)))*(1+.012*max(0,r-MOVE))
     return p[0]*(1-u)+c[0]*u,p[1]*(1-u)+c[1]*u,z
 def st(f,x,y,s,fo,c,an='ma',w=4): f.d.text((x,y),s,font=fo,fill=c,anchor=an,stroke_width=w,stroke_fill=SEA)
+# Logos: archivo oficial (PNG con fondo transparente o blanco) en LOGOS/<país en inglés>.png; si falta, va el nombre
+LOGOS=os.environ.get('LOGOS','/home/claude/mapa23/logos/'); LG={}
+for e in E:
+    q=os.path.join(LOGOS,e[0]+'.png')
+    if os.path.exists(q):
+        g=Image.open(q).convert('RGBA'); w=Image.new('RGBA',g.size,(255,255,255,255)); w.alpha_composite(g); w=w.convert('RGB')
+        from PIL import ImageChops
+        b=ImageChops.difference(w,Image.new('RGB',w.size,(255,255,255))).getbbox(); w=w.crop(b); k=min(400/w.width,190/w.height)
+        LG[e[0]]=w.resize((round(w.width*k),round(w.height*k)),Image.LANCZOS)
 def frame(t):
     k=max(i for i,s in enumerate(ST) if t>=s); r=t-ST[k]; cur=E[k-1] if 1<=k<=len(E) else None; fin=k>len(E)
     cv=surf.getCanvas(); cv.clear(c4(SEA)); cx,cy,z=cam(t)
@@ -75,9 +84,16 @@ def frame(t):
         if r>.45:
             st(f,540,120,'LA MÁS GRANDE DE',BC(40),G); st(f,540,168,cur[1],BB(150),W)
         if r>.8:
-            u=ease(rng(r,.8,1.2)); fo=BB(int(96*u)+1); tw=f.d.textlength(cur[2],font=fo); h=int(130*u); w=tw+70*u
-            f.d.rounded_rectangle([540-w/2,765-h/2,540+w/2,765+h/2],20,fill=(255,255,255),outline=BG,width=4)
-            f.d.text((540,769),cur[2],font=fo,fill=BG,anchor='mm')
+            u=ease(rng(r,.8,1.2))
+            if cur[0] in LG:
+                g=LG[cur[0]]; w,h=(g.width+76)*u,(g.height+60)*u
+                f.d.rounded_rectangle([540-w/2,765-h/2,540+w/2,765+h/2],24,fill=(255,255,255),outline=BG,width=4)
+                if u>.1:
+                    q=g.resize((max(1,round(g.width*u)),max(1,round(g.height*u))),Image.LANCZOS); im.paste(q,(540-q.width//2,765-q.height//2))
+            else:
+                fo=BB(int(96*u)+1); tw=f.d.textlength(cur[2],font=fo); h=int(130*u); w=tw+70*u
+                f.d.rounded_rectangle([540-w/2,765-h/2,540+w/2,765+h/2],20,fill=(255,255,255),outline=BG,width=4)
+                f.d.text((540,769),cur[2],font=fo,fill=BG,anchor='mm')
         if r>1.2:
             v=round(cur[4]*ease(rng(r,1.2,2.5))); txt=nf(v); fv=BB(220); fp=BB(100); ok=r>2.5
             wv=f.d.textlength(txt,font=fv); wp=f.d.textlength('US$',font=fp); x=540-(wv+wp+24)/2; c=G if ok else W
