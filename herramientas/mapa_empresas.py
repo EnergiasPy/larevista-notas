@@ -6,6 +6,7 @@
 #  Bolivia   YPFB ventas 2024 Bs 31.583 M / 6,96 oficial = 4.538
 #  Ecuador   EP Petroecuador: BCE boletín 4T 2025, 6.190 crudo + 151 derivados + 5.486 venta interna = 11.827 (piso)
 #  Venezuela PDVSA ingresos facturados 2025, estimación del sector = 13.700
+#  Ene-sep 2026 (6-K 3T26): YPF 18.077 (9M25: 13.892) · Petrobras 90.104 (9M25: 65.587)
 #  Argentina YPF 6-K 4T25 = 18.448 · Chile Copec (combustibles) 4T25 = 21.007 (grupo: 29.638)
 #  Colombia  Ecopetrol COP 119,694 billones / 4.053 = 29.533 · Brasil Petrobras 6-K 4T25 = 89.195
 import sys, math, os, subprocess
@@ -18,10 +19,10 @@ E=[('Paraguay','PARAGUAY','ANDE','Electricidad',1100,'Dato 2025','La ANDE factur
 ('Bolivia','BOLIVIA','YPFB','Gas y petróleo',4538,'Dato 2024, al cambio oficial','YPFB vendió por|unos 4.500 millones en 2024.'),
 ('Ecuador','ECUADOR','PETROECUADOR','Petróleo',11827,'2025, al menos: exportación más venta interna','Petroecuador, más de|11.800 millones.'),
 ('Venezuela','VENEZUELA','PDVSA','Petróleo',13700,'2025: estimación del sector','PDVSA, unos 13.700 millones,|según estimaciones.'),
-('Argentina','ARGENTINA','YPF','Petróleo y gas',18448,'Dato 2025','YPF, la petrolera argentina,|18.400 millones.'),
+('Argentina','ARGENTINA','YPF','Petróleo y gas',18448,'Enero a septiembre de 2026: ya van 18.077','YPF, 18.400 millones. Y en 2026|casi lo igualó en nueve meses.'),
 ('Chile','CHILE','COPEC','Combustibles',21007,'2025: solo el negocio de combustibles','Copec, 21.000 millones|solo en combustibles.'),
 ('Colombia','COLOMBIA','ECOPETROL','Petróleo y gas',29533,'Dato 2025','Ecopetrol, casi|30.000 millones.'),
-('Brazil','BRASIL','PETROBRAS','Petróleo y gas',89195,'Dato 2025','Y Petrobras: 89.000 millones,|el triple que Ecopetrol.')]
+('Brazil','BRASIL','PETROBRAS','Petróleo y gas',89195,'Enero a septiembre de 2026: ya van 90.104','Y Petrobras: 89.000 millones.|En 2026 ya lo superó.')]
 def bb(n):
     best=None
     for g in T['objects']['countries']['geometries']:
@@ -75,12 +76,12 @@ def frame(t):
         if r>1.2:
             v=round(cur[4]*ease(rng(r,1.2,2.5))); txt=nf(v); fv=BB(220); fp=BB(100); ok=r>2.5
             wv=f.d.textlength(txt,font=fv); wp=f.d.textlength('US$',font=fp); x=540-(wv+wp+24)/2; c=G if ok else W
-            st(f,540,1130,'FACTURACIÓN ANUAL',BC(40),M)
+            st(f,540,1130,'FACTURACIÓN '+('2024' if cur[0]=='Bolivia' else '2025'),BC(46),W)
             st(f,x,1370,'US$',fp,c,'ls',5); st(f,x+wp+24,1370,txt,fv,c,'ls',6)
-            st(f,540,1392,'millones de dólares · '+cur[3],BBo(40),W); st(f,540,1448,cur[5],BS(30),M,w=3)
+            st(f,540,1392,'millones de dólares · '+cur[3],BBo(40),W); st(f,540,1448,cur[5],BBo(34) if '2026' in cur[5] else BS(30),G if '2026' in cur[5] else M,w=3)
         if r>.7: f.sub(cur[6])
     else:
-        f.t(540,110,'ASÍ QUEDA LA TABLA',BB(110),W,'ma'); f.t(540,226,'Facturación anual, en millones de dólares',BS(34),M,'ma')
+        f.t(540,110,'ASÍ QUEDA LA TABLA',BB(110),W,'ma'); f.t(540,226,'Facturación 2025, en millones de dólares',BS(34),M,'ma')
         for i,e in enumerate(sorted(E,key=lambda e:-e[4])):
             a=ease(rng(r,.5+i*.12,1.1+i*.12)); y=320+i*118
             if a<=0: continue
