@@ -16,9 +16,9 @@ ax.text(80,72,'URGENTE · PARAGUAY',fontfamily=B,fontweight='semibold',fontsize=
 ax.text(76,148,'CATÁSTROFE CLIMÁTICA EN TODO EL PAÍS',fontfamily=BB,fontsize=74,color=NV,va='center')
 ax.text(80,214,'Decreto 7387, del 23 de diciembre de 2026. Qué cambia y qué no para las estaciones de servicio.',fontfamily=B,fontsize=22,color=MU,va='center')
 ax.add_patch(Rectangle((80,240),80,5,color=RD))
-for k,(v,t1,t2) in enumerate([('120 DÍAS','de vigencia en todo el país,','con posibilidad de prórroga'),('8,82 M','marcó hoy el río en Asunción;','el récord de 1983 es 9,01 m'),('200.000','personas afectadas, según','la Secretaría de Emergencia')]):
+for k,(v,t1,t2) in enumerate([('120 DÍAS','de vigencia en todo el país,','con posibilidad de prórroga'),('8,82 METROS','marcó hoy el río en Asunción;','el récord de 1983 es 9,01 m'),('200.000','personas afectadas, según','la Secretaría de Emergencia')]):
     x=80+k*490; rb(ax,x,280,460,230,SO,10); ax.add_patch(Rectangle((x,280),8,230,color=RD))
-    ax.text(x+36,350,v,fontfamily=BB,fontsize=74,color=NV,va='center'); ax.text(x+36,425,t1,fontfamily=B,fontsize=21,color=MU,va='center'); ax.text(x+36,460,t2,fontfamily=B,fontsize=21,color=MU,va='center')
+    ax.text(x+36,350,v,fontfamily=BB,fontsize=68,color=NV,va='center'); ax.text(x+36,425,t1,fontfamily=B,fontsize=21,color=MU,va='center'); ax.text(x+36,460,t2,fontfamily=B,fontsize=21,color=MU,va='center')
 for k,(h,c,L) in enumerate([('QUÉ HABILITA',GR,['Uso de las Fuerzas Armadas en la emergencia','Centro de comando único','Obras de defensa y despeje de caminos']),('QUÉ NO ES',RD,['No es un estado de excepción','No restringe derechos','No autoriza usar bienes privados'])]):
     x=80+k*735; ax.text(x,565,h,fontfamily=BB,fontsize=44,color=c,va='center')
     for m,l in enumerate(L):
