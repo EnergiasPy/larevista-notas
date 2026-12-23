@@ -33,11 +33,12 @@ def big3(ax,y,items,fs=62,col=None):
         ax.text(100,yy+60,big,fontfamily=BB,fontsize=fs,color=W,va='center')
         ax.text(102,yy+118,t,fontfamily=B,fontweight='semibold',fontsize=24,color=M,va='center')
 def save(fig,k): fig.savefig(O+f'c{k}.png',facecolor=BG); Image.open(O+f'c{k}.png').convert('RGB').save(R+f'{ID}-c{k}.jpg',quality=92); plt.close(fig)
-fig,ax=base(1,'URGENTE · PARAGUAY')
-for i,(l,c_) in enumerate([('CATÁSTROFE',W),('CLIMÁTICA',W),('EN TODO',G),('EL PAÍS',G)]): ax.text(66,250+i*132,l,fontfamily=BB,fontsize=126,color=c_,va='center')
-ax.add_patch(Rectangle((70,780),140,7,color=RD))
-for i,l in enumerate(['Rige por 120 días.','Qué cambia para tu estación']): ax.text(70,870+i*62,l,fontfamily=B,fontweight='bold',fontsize=38,color=W,va='center')
-ax.text(70,1080,'Decreto 7387 · 23/12/2026',fontfamily=B,fontweight='semibold',fontsize=27,color=M,va='center')
+fig,ax=base(1,'')
+im=Image.open(R+ID+'-conferencia.jpg'); ax.imshow(im,extent=(0,1080,21+1080*im.height/im.width,21),zorder=1); ax.set_xlim(0,1080); ax.set_ylim(1350,0)
+ax.text(1062,762,'Foto: Presidencia de la República',fontfamily=B,fontsize=16,color=W,va='center',ha='right',zorder=3,bbox=dict(facecolor=BG,alpha=.75,lw=0,pad=5))
+ax.add_patch(Rectangle((66,822),230,46,color=RD)); ax.text(181,846,'URGENTE',fontfamily=BC,fontweight='bold',fontsize=30,color=W,va='center',ha='center')
+ax.text(66,945,'CATÁSTROFE CLIMÁTICA',fontfamily=BB,fontsize=104,color=W,va='center'); ax.text(66,1057,'EN TODO EL PAÍS',fontfamily=BB,fontsize=104,color=G,va='center')
+ax.text(70,1165,'Rige por 120 días. Qué cambia para tu estación',fontfamily=B,fontweight='bold',fontsize=34,color=W,va='center')
 save(fig,1)
 for k,(tag,t,items) in enumerate([
  ('QUÉ HABILITA EL DECRETO',['LAS FUERZAS','ARMADAS AYUDAN'],[('Rescates, traslados y refugios','Con todos sus medios'),('Centro de comando único','Junta a la SEN, gobernaciones y municipios'),('Defensas y despeje de caminos','Obras de emergencia')]),
