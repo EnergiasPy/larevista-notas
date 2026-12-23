@@ -6,8 +6,8 @@
 #  Bolivia   YPFB ventas 2024 Bs 31.583 M / 6,96 oficial = 4.538
 #  Ecuador   EP Petroecuador: BCE boletín 4T 2025, 6.190 crudo + 151 derivados + 5.486 venta interna = 11.827 (piso)
 #  Venezuela PDVSA ingresos facturados 2025, estimación del sector = 13.700
-#  Ene-sep 2026: Ecopetrol COP 103,887 billones / 3.500 (6-K) = 29.682 · Empresas Copec grupo 26.296 (fuels solo: sin dato) · PDVSA 18.700 (estimación)
-#  Sin dato ene-sep 2026: ANDE, ANCAP, YPFB, La Pampilla (1T: 1.293), Petroecuador (exportó 7.004 ene-oct)
+#  Ene-sep 2026: Ecopetrol COP 103,887 billones / 3.500 (6-K) = 29.682 · Empresas Copec grupo 26.296 (solo combustibles: no encontrado) · PDVSA 18.700 (estimación)
+#  No encontrado ene-sep 2026: ANDE, ANCAP, YPFB, La Pampilla (1T: 1.293), Petroecuador (exportó 7.004 ene-oct)
 #  Ene-sep 2026 (6-K 3T26): YPF 18.077 (9M25: 13.892) · Petrobras 90.104 (9M25: 65.587)
 #  Argentina YPF 6-K 4T25 = 18.448 · Chile Copec (combustibles) 4T25 = 21.007 (grupo: 29.638)
 #  Colombia  Ecopetrol COP 119,694 billones / 4.053 = 29.533 · Brasil Petrobras 6-K 4T25 = 89.195
@@ -92,7 +92,7 @@ def frame(t):
             if a<=0: continue
             fo=BBo(52); f.t(70,y,n,fo,W); f.t(86+f.d.textlength(n,font=fo),y+18,c,BS(32),M); f.t(1010,y-8,nf(round(v*a)),BB(80),W,'ra')
             f.d.rounded_rectangle([70,y+80,1010,y+106],13,fill=(23,48,90)); f.d.rounded_rectangle([70,y+80,70+max(26,940*v/90104*a),y+106],13,fill=G)
-        f.t(540,1372,'Las otras cinco no tienen cifras completas',BS(30),M,'ma'); f.t(540,1412,'de enero a septiembre publicadas.',BS(30),M,'ma')
+        f.t(540,1372,'Cinco empresas con datos a septiembre.',BS(30),M,'ma'); f.t(540,1412,'Copec incluye forestal y otros negocios.',BS(30),M,'ma')
         if r>1: f.sub('¿Cuál te sorprendió?|Contanos y seguinos.')
     else:
         f.t(540,110,'ASÍ QUEDA LA TABLA',BB(110),W,'ma'); f.t(540,226,'Facturación 2025, en millones de dólares',BS(34),M,'ma')
