@@ -57,8 +57,11 @@ for e in E:
     if os.path.exists(q):
         g=Image.open(q).convert('RGBA'); w=Image.new('RGBA',g.size,(255,255,255,255)); w.alpha_composite(g); w=w.convert('RGB')
         from PIL import ImageChops
-        b=ImageChops.difference(w,Image.new('RGB',w.size,(255,255,255))).getbbox(); w=w.crop(b); k=min(400/w.width,250/w.height)
+        b=ImageChops.difference(w,Image.new('RGB',w.size,(255,255,255))).convert('L').point(lambda v:255*(v>14)).getbbox(); w=w.crop(b); k=min(400/w.width,250/w.height)
         LG[e[0]]=w.resize((round(w.width*k),round(w.height*k)),Image.LANCZOS)
+        if e[0]=='Peru':  # el logo es de Repsol: aclarar que el dato es de la refinería
+            g=LG[e[0]]; k=190/g.height; g=g.resize((round(g.width*k),190),Image.LANCZOS)
+            c=Image.new('RGB',(330,262),(255,255,255)); c.paste(g,(165-g.width//2,0)); ImageDraw.Draw(c).text((165,262),'LA PAMPILLA',font=BB(68),fill=BG,anchor='mb'); LG[e[0]]=c
 def frame(t):
     k=max(i for i,s in enumerate(ST) if t>=s); r=t-ST[k]; cur=E[k-1] if 1<=k<=len(E) else None; fin=k>len(E)
     cv=surf.getCanvas(); cv.clear(c4(SEA)); cx,cy,z=cam(t)
