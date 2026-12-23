@@ -28,8 +28,8 @@ E=[('Suriname','SURINAM','STAATSOLIE','Petróleo',832,'Dato 2025','Staatsolie, l
 ('Venezuela','VENEZUELA','PDVSA','Petróleo',13700,'Estimación · Enero a septiembre de 2026: ya van 18.700','PDVSA, unos 13.700 millones.|En 2026 ya los superó.'),
 ('Argentina','ARGENTINA','YPF','Petróleo y gas',18448,'Enero a septiembre de 2026: ya van 18.077','YPF, 18.400 millones. Y en 2026|casi lo igualó en nueve meses.'),
 ('Chile','CHILE','COPEC','Combustibles',21007,'2025: solo el negocio de combustibles','Copec, 21.000 millones|solo en combustibles.'),
-('Colombia','COLOMBIA','ECOPETROL','Petróleo y gas',29533,'Enero a septiembre de 2026: ya van 29.682','Ecopetrol, 29.500 millones. En 2026|ya los igualó en nueve meses.'),
-('Brazil','BRASIL','PETROBRAS','Petróleo y gas',89195,'Enero a septiembre de 2026: ya van 90.104','Y Petrobras: 89.000 millones.|En 2026 ya lo superó.')]
+('Colombia','COLOMBIA','ECOPETROL','Petróleo y gas',29533,'Enero a septiembre de 2026: ya van 29.682','Ecopetrol,|29.500 millones.'),
+('Brazil','BRASIL','PETROBRAS','Petróleo y gas',89195,'Enero a septiembre de 2026: ya van 90.104','Y Petrobras: 89.000 millones.|El triple que Ecopetrol.')]
 def bb(n):
     best=None
     for g in T['objects']['countries']['geometries']:
@@ -39,18 +39,27 @@ def bb(n):
             b=(min(xs),min(ys),max(xs),max(ys)); s=(b[2]-b[0])*(b[3]-b[1])
             if best is None or s>best[0]: best=(s,b)
     return best[1]
-I0,DU,FIN,MOVE=3.5,5.5,17.5,1.15
-T2=9.5
+MOVE=1.15
+# Voz de Nico: (audio, inicio, fin) medidos con silencedetect
+AU=OUT+'audio/'
+VO=[('largo',0,3.88)]+[('corto',0,3.60),('largo',4.437,8.13),('largo',8.379,14.33),('largo',14.965,20.50),('largo',21.127,25.70),('corto',4.046,11.389),
+    ('largo',26.210,29.46),('largo',29.929,35.20),('largo',35.810,41.78),('largo',42.312,46.07),('largo',46.531,49.40),('largo',49.778,54.65)]
+VF=[('largo',55.063,56.66),('largo',57.092,62.20),('largo',62.660,65.306)]
+I0=4.5; VIN,COLA=.5,.9
+DURS=[max(5.0,VIN+b-a+COLA) for _,a,b in VO[1:]]
+T2=7.5; T3=T2+.5+(62.20-57.092)+.45; FIN=T3+65.306-62.660+1.6
 E26=[('PETROBRAS','Brasil',90104),('ECOPETROL','Colombia',29682),('COPEC','Chile, grupo completo',26296),('PDVSA','Venezuela, estimación',18700),('YPF','Argentina',18077)]
 CAM=[(-60,merc(0,-21)[1],14.5)]
 for e in E:
     b=bb(e[0]); CAM.append(((b[0]+b[2])/2,(b[1]+b[3])/2,min(800/(b[2]-b[0]),690/(b[3]-b[1]))))
 CAM.append((-60,merc(0,-21)[1],14.5))
-ST=[0]+[I0+i*DU for i in range(len(E))]+[I0+len(E)*DU]; END=ST[-1]+FIN
+ST=[0,I0]
+for d in DURS: ST.append(ST[-1]+d)
+END=ST[-1]+FIN
 def cam(t):
     k=max(i for i,s in enumerate(ST) if t>=s); c=CAM[k]
     if k==0: return c[0],c[1],c[2]*(1+.02*t)
-    p=CAM[k-1]; r=t-ST[k]; u=smooth(rng(r,0,MOVE)); zp=p[2]*(1+(.012*(DU-MOVE) if k>1 else .06))
+    p=CAM[k-1]; r=t-ST[k]; u=smooth(rng(r,0,MOVE)); zp=p[2]*(1+(.012*(ST[k]-ST[k-1]-MOVE) if k>1 else .02*I0))
     z=math.exp(math.log(zp)*(1-u)+math.log(c[2])*u)*(1-.25*math.sin(math.pi*u)*(1<k<=len(E)))*(1+.012*max(0,r-MOVE))
     return p[0]*(1-u)+c[0]*u,p[1]*(1-u)+c[1]*u,z
 def st(f,x,y,s,fo,c,an='ma',w=4): f.d.text((x,y),s,font=fo,fill=c,anchor=an,stroke_width=w,stroke_fill=SEA)
@@ -117,7 +126,8 @@ def frame(t):
             fo=BBo(52); f.t(70,y,n,fo,W); f.t(86+f.d.textlength(n,font=fo),y+18,c,BS(32),M); f.t(1010,y-8,nf(round(v*a)),BB(80),W,'ra')
             f.d.rounded_rectangle([70,y+80,1010,y+106],13,fill=(23,48,90)); f.d.rounded_rectangle([70,y+80,70+max(26,940*v/90104*a),y+106],13,fill=G)
         f.t(540,1372,'Cinco empresas con datos a septiembre.',BS(30),M,'ma'); f.t(540,1412,'Copec incluye forestal y otros negocios.',BS(30),M,'ma')
-        if r>1: f.sub('¿Cuál te sorprendió?|Contanos y seguinos.')
+        f.sub('Pero en 2026 cambia el orden: PDVSA|pasó a YPF, según estimaciones.' if r<T3-T2-.1 else '¿Cuál te sorprendió?|Contanos y seguinos.')
+        f.t(540,1790,'Voz generada con IA',BS(26),M,'ma')
     else:
         f.t(540,110,'ASÍ QUEDA LA TABLA',BB(110),W,'ma'); f.t(540,226,'Facturación 2025, en millones de dólares',BS(34),M,'ma')
         for i,e in enumerate(sorted(E,key=lambda e:-e[4])):
@@ -127,7 +137,7 @@ def frame(t):
             f.t(80+f.d.textlength(e[2],font=BBo(38)),y+7,e[1].capitalize(),BS(28),M)
             f.d.rounded_rectangle([70,y+54,1010,y+72],9,fill=(23,48,90)); f.d.rounded_rectangle([70,y+54,70+max(12,940*e[4]/89195*a),y+72],9,fill=G)
         f.t(540,1472,'2025, salvo Bolivia (2024). PDVSA: estimación. Itaipú: 50 % de Paraguay.',BS(27),M,'ma')
-        if r>1.2: f.sub('Así cerró 2025.|Pero en 2026 cambia el orden.')
+        if r>.4: f.sub('Así cerró 2025.')
     f.t(540,1720,'energiaslatam.com',BBo(34),W,'ma')
     for i,c in enumerate([(213,43,30),(255,255,255),(0,56,168)]): f.d.rectangle([0,i*9,1080,i*9+9],fill=c)
     return im
@@ -138,4 +148,16 @@ if __name__=='__main__':
         s.save(OUT+'hoja2.jpg',quality=88); print(END); sys.exit()
     p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-movflags','+faststart',OUT+'tmp.mp4'],stdin=subprocess.PIPE)
     for k in range(int(END*FPS)): p.stdin.write(frame(k/FPS).tobytes())
-    p.stdin.close(); assert p.wait()==0; os.replace(OUT+'tmp.mp4',OUT+'empresas.mp4')
+    p.stdin.close(); assert p.wait()==0
+    import numpy as np
+    SR=44100; src={}
+    for n in('largo','corto'):
+        x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',AU+n+'.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],stdout=subprocess.PIPE,check=True).stdout,np.float32)
+        q=x[:len(x)//2205*2205].reshape(-1,2205); q=np.sqrt((q**2).mean(1)); src[n]=x*(.1/np.sqrt((q[q>.02]**2).mean()))
+    mix=np.zeros(int(END*SR),np.float32)
+    at=[.25]+[ST[i+1]+VIN for i in range(len(E))]+[ST[-1]+.6,ST[-1]+T2+.5,ST[-1]+T3]
+    for (n,a,b),t in zip(VO+VF,at):
+        y=src[n][int(max(0,a-.05)*SR):int((b+.08)*SR)].copy(); m=int(.02*SR); y[:m]*=np.linspace(0,1,m); y[-m:]*=np.linspace(1,0,m)
+        i=int(t*SR); y=y[:len(mix)-i]; mix[i:i+len(y)]+=y
+    mix.tofile(OUT+'mix.f32')
+    subprocess.run(['ffmpeg','-y','-v','error','-i',OUT+'tmp.mp4','-f','f32le','-ar',str(SR),'-ac','1','-i',OUT+'mix.f32','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-15:TP=-1.5:LRA=11','-ar','44100','-ac','2','-c:a','aac','-b:a','160k','-movflags','+faststart',OUT+'empresas.mp4'],check=True)
