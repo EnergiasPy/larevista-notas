@@ -1,4 +1,4 @@
-# Saludo de Navidad de APESA · 24/12/2026 · placa web + 3 placas de Instagram (correr desde /home/claude/chart)
+# Saludo de Navidad de APESA · 24/12/2026 · placa web + 4 placas de Instagram (correr desde /home/claude/chart)
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, textwrap
 from matplotlib import font_manager as fm
@@ -19,8 +19,8 @@ def logo(ax,x,y,w):
     ax.imshow(L,extent=(x,x+w,y+h,y),aspect='auto',zorder=5,interpolation='lanczos')
 def fin(fig,ax,w,h,p): ax.set_xlim(0,w); ax.set_ylim(h,0); fig.savefig('/tmp/t.png',facecolor=BG); Image.open('/tmp/t.png').convert('RGB').save(p,quality=92); plt.close(fig)
 def pie(ax,n):
-    ax.text(70,1295,f'{n}/3',fontfamily=BC,fontweight='bold',fontsize=24,color=M,va='center'); ax.text(1010,1295,'energiaslatam.com',fontfamily=BC,fontweight='bold',fontsize=28,color=W,va='center',ha='right')
-    if n<3: ax.text(540,1295,'Deslizá  »',fontfamily=B,fontweight='semibold',fontsize=22,color=M,va='center',ha='center')
+    ax.text(70,1295,f'{n}/4',fontfamily=BC,fontweight='bold',fontsize=24,color=M,va='center'); ax.text(1010,1295,'energiaslatam.com',fontfamily=BC,fontweight='bold',fontsize=28,color=W,va='center',ha='right')
+    if n<4: ax.text(540,1295,'Deslizá  »',fontfamily=B,fontweight='semibold',fontsize=22,color=M,va='center',ha='center')
 def parr(ax,t,y,n=50,fs=29,st=47):
     for l in textwrap.wrap(t,n): ax.text(70,y,l,fontfamily=B,fontsize=fs,color=W,va='center'); y+=st
     return y+26
@@ -53,3 +53,11 @@ ax.text(66,y+50,'¡MUY FELIZ NAVIDAD PARA USTEDES',fontfamily=BB,fontsize=64,col
 ax.text(70,y+230,'Un fraterno abrazo,',fontfamily=B,fontsize=30,color=W,va='center')
 ax.text(70,y+305,'Víctor Yambay',fontfamily=B,fontweight='bold',fontsize=38,color=W,va='center'); ax.text(70,y+357,'Presidente de APESA',fontfamily=B,fontsize=28,color=M,va='center')
 logo(ax,96,y+440,340); pie(ax,3); fin(fig,ax,1080,1350,R+'social/'+ID+'-c3.jpg')
+# 4
+fig,ax=lienzo(1080,1350)
+ax.text(66,130,'Y DESDE LA ESTACIÓN',fontfamily=BB,fontsize=92,color=W,va='center'); ax.text(66,238,'DEL FUTURO, ¡GRACIAS!',fontfamily=BB,fontsize=92,color=G,va='center')
+y=parr(ax,'Saludamos a todos los estacioneros, a los departamentos de ingeniería y de compras, y a todos los que, de una u otra forma, fueron parte de Energías Paraguay, de Energías LATAM y de la Expo de este año, que motivó esta revista.',370,46,32,52)
+y=parr(ax,'Gracias a APESA, que nos acompaña con notas y con su palabra. Y a todo el sector del combustible y de la energía de Paraguay.',y+14,46,32,52)
+ax.add_patch(Rectangle((70,y+20),140,7,color=G))
+ax.text(66,y+110,'¡FELIZ NAVIDAD!',fontfamily=BB,fontsize=110,color=G,va='center')
+pie(ax,4); fin(fig,ax,1080,1350,R+'social/'+ID+'-c4.jpg')
