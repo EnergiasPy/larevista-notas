@@ -26,10 +26,10 @@ h=h.replace('<title>La Estación del Futuro · N° 22</title>','<title>La Estaci
 assert 'NEWSLETTER · N° 22 · MARTES 22 DE DICIEMBRE 2026' in h
 h=h.replace('NEWSLETTER · N° 22 · MARTES 22 DE DICIEMBRE 2026','NEWSLETTER · N° 23 · JUEVES 24 DE DICIEMBRE 2026')
 h=sub1(r'(?<=<div style="display:none;max-height:0;overflow:hidden">).*?(?=</div>)',
- 'El río llegó a 8,89 m en Asunción. Desde los 9 m algunos puertos quedarían restringidos. Qué se sabe del combustible y qué hacer hoy en tu estación.',h)
+ 'El río amaneció en 8,93 m en Asunción. Desde los 9 m algunos puertos quedarían restringidos. Qué se sabe del combustible y qué hacer hoy en tu estación.',h)
 h=sub1(r'(?<=<p style="margin:0 0 6px 0;font-size:16px;line-height:1.55">).*?(?=</p></td></tr>)',
- 'El río Paraguay llegó el miércoles a la tarde a 8,89&nbsp;m en Asunción. Desde los 9&nbsp;m, según los armadores fluviales, algunos puertos quedan restringidos, y buena parte del combustible del país entra por el río. Hasta ahora no se anunciaron cortes ni cupos, pero tampoco hay una cifra pública de cuántos días de stock tenemos. En esta edición: qué se sabe, qué falta responder y qué conviene hacer hoy, antes de las fiestas. Además: el Decreto 7387, las ventas de noviembre por emblema y la rebaja de Petropar hasta el domingo. Que tengas una Navidad tranquila, y un abrazo grande si la crecida te tocó de cerca.',h)
-B=[('🛳️','Puertos:','el río está a 11 cm de los <b>9 m</b>, la altura desde la que algunos quedarían restringidos. Pilar es la alternativa con más margen.'),
+ 'El río Paraguay amaneció hoy en 8,93&nbsp;m en Asunción, a 8 centímetros del récord de 1983. Desde los 9&nbsp;m, según los armadores fluviales, algunos puertos quedan restringidos, y buena parte del combustible del país entra por el río. Hasta ahora no se anunciaron cortes ni cupos, pero tampoco hay una cifra pública de cuántos días de stock tenemos. En esta edición: qué se sabe, qué falta responder y qué conviene hacer hoy, antes de las fiestas. Además: el Decreto 7387, las ventas de noviembre por emblema y la rebaja de Petropar hasta el domingo. Que tengas una Navidad tranquila, y un abrazo grande si la crecida te tocó de cerca.',h)
+B=[('🛳️','Puertos:','el río está a 7 cm de los <b>9 m</b>, la altura desde la que algunos quedarían restringidos. Pilar es la alternativa con más margen.'),
    ('📈','El pico:','de <b>9,50 a 9,70 m</b> en Asunción, entre el 26 de diciembre y el 5 de enero.'),
    ('⛽','El consumo:','en noviembre se vendieron unos <b>8,8 millones de litros por día</b>. No hay una cifra pública de días de stock.'),
    ('📞','Hoy:','llamá a tu distribuidora, calculá tus días de stock por producto y pedí lo justo para las fiestas.'),

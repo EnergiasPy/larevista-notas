@@ -14,21 +14,21 @@ for i,c in enumerate(('#D52B1E','#FFFFFF','#0038A8')): ax.add_patch(Rectangle((0
 ax.add_patch(Rectangle((0,0),1600,18,fill=False,ec='#DCE3EA',lw=1))
 NB='\u00a0'
 ax.text(80,72,'CRECIDA DEL RÍO PARAGUAY · 24 DE DICIEMBRE DE 2026',fontfamily=B,fontweight='semibold',fontsize=20,color=GR,va='center')
-ax.text(76,148,'A 11 CENTÍMETROS DE COMPLICAR A LOS PUERTOS',fontfamily=BB,fontsize=68,color=NV,va='center')
+ax.text(76,148,'A 7 CENTÍMETROS DE COMPLICAR A LOS PUERTOS',fontfamily=BB,fontsize=68,color=NV,va='center')
 ax.text(80,214,'Altura del río en Asunción. Buena parte del combustible de Paraguay entra por el río.',fontfamily=B,fontsize=22,color=MU,va='center')
 ax.add_patch(Rectangle((80,240),80,5,color=RD))
 # escala: 8,40 m en y=840; 9,80 m en y=290
 def Y(m): return 840-(m-8.4)*(550/1.4)
 X0,X1=80,900
-ax.add_patch(Rectangle((X0,Y(8.89)),X1-X0,840-Y(8.89),color='#CFE0F0'))
+ax.add_patch(Rectangle((X0,Y(8.93)),X1-X0,840-Y(8.93),color='#CFE0F0'))
 ax.add_patch(Rectangle((X0,Y(9.70)),X1-X0,Y(9.50)-Y(9.70),color='#F6D9DB'))
-for m,c,lw in ((8.89,'#2C6DA8',4),(9.0,RD,4)): ax.plot([X0,X1],[Y(m)]*2,color=c,lw=lw)
+for m,c,lw in ((8.93,'#2C6DA8',4),(9.0,RD,4)): ax.plot([X0,X1],[Y(m)]*2,color=c,lw=lw)
 ax.text(X0+24,(Y(9.5)+Y(9.7))/2,'9,50 A 9,70 METROS',fontfamily=BB,fontsize=40,color=NV,va='center')
 ax.text(X1-24,(Y(9.5)+Y(9.7))/2,'pico previsto, 26/12 al 5/1',fontfamily=B,fontweight='semibold',fontsize=20,color=MU,va='center',ha='right')
 ax.text(X0+24,Y(9.0)-36,'9 METROS',fontfamily=BB,fontsize=48,color=RD,va='center')
 ax.text(X1-24,Y(9.0)-34,'algunos puertos quedarían restringidos',fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center',ha='right')
-ax.text(X0+24,Y(8.89)+60,'8,89 METROS',fontfamily=BB,fontsize=60,color='#1F4F7C',va='center')
-ax.text(X1-24,Y(8.89)+60,'miércoles 23/12, 17:30',fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center',ha='right')
+ax.text(X0+24,Y(8.93)+60,'8,93 METROS',fontfamily=BB,fontsize=60,color='#1F4F7C',va='center')
+ax.text(X1-24,Y(8.93)+60,'jueves 24/12, 06:30',fontfamily=B,fontweight='semibold',fontsize=20,color=NV,va='center',ha='right')
 rb(ax,960,290,560,550,SO,12); ax.add_patch(Rectangle((960,290),8,550,color=RD))
 ax.text(1000,335,'LO QUE FALTA SABER',fontfamily=BB,fontsize=44,color=NV,va='center')
 for k,(p,q) in enumerate([('¿Para cuántos días hay','gasoil y naftas?'),('¿Qué terminales descargan','con el río a 9,50 metros?'),('¿Hay plan para traer','producto por ruta?')]):
