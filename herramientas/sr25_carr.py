@@ -36,13 +36,13 @@ def save(fig,k): fig.savefig(O+f'c{k}.png',facecolor=BG); Image.open(O+f'c{k}.pn
 fig,ax=base(1,'CRECIDA DEL RÍO PARAGUAY')
 for i,(l,c_,z) in enumerate([('9,02 METROS',G,164),('EL RÍO SUPERÓ',W,112),('EL RÉCORD DE 1983',W,112)]): ax.text(66,[285,480,622][i],l,fontfamily=BB,fontsize=z,color=c_,va='center')
 ax.add_patch(Rectangle((70,740),140,7,color=G))
-for i,l in enumerate(['Hace 26 meses marcaba','una bajante récord']): ax.text(70,830+i*62,l,fontfamily=B,fontweight='bold',fontsize=38,color=W,va='center')
+for i,l in enumerate(['Hace menos de 26 meses marcaba','su mínimo histórico']): ax.text(70,830+i*62,l,fontfamily=B,fontweight='bold',fontsize=38,color=W,va='center')
 ax.text(70,1060,'Asunción, 24 de diciembre, 21:00',fontfamily=B,fontweight='semibold',fontsize=27,color=M,va='center')
 save(fig,1)
 for k,(tag,t,items) in enumerate([
  ('EL RÉCORD',['UN CENTÍMETRO','SOBRE 1983'],[('Jueves, 17:00: 9,01 metros','Igualó la marca de 1983'),('Jueves, 21:00: 9,02 metros','Nuevo récord en Asunción'),('Pico: 9,50 a 9,70 metros','Del 26 de diciembre al 5 de enero')]),
  ('LA HISTORIA',['LAS GRANDES','CRECIDAS'],[('2026: 9,02 metros','La mayor altura medida'),('1983: 9,01 metros','El récord durante 43 años'),('1905: 8,80 metros','El récord hasta 1983'),('1992: 8,55 metros','La mayor entre 1983 y hoy')]),
- ('DE UN EXTREMO AL OTRO',['10,49 METROS','EN 26 MESES'],[('Octubre de 2024: 1,47 metros bajo cero','Barcazas con la mitad de la carga o menos'),('Diciembre de 2026: 9,02 metros','Muelles tapados por el agua'),('El río falló dos veces','Primero por falta de agua, ahora por exceso')]),
+ ('DE UN EXTREMO AL OTRO',['10,63 METROS','EN 26 MESES'],[('Noviembre de 2024: 1,61 metros bajo cero','Mínimo histórico. Barcazas a media carga o menos'),('Diciembre de 2026: 9,02 metros','Muelles tapados por el agua'),('El río falló dos veces','Primero por falta de agua, ahora por exceso')]),
  ('EL COMBUSTIBLE',['POR QUÉ','TE IMPORTA'],[('Buena parte entra por el río','A terminales de la ribera'),('Con poca agua, flete más caro','Más de 30 % de sobrecosto en 2024'),('Con mucha, puertos cerrados','7 terminales privadas sin operar'),('No se anunciaron cortes ni cupos','Hasta esta mañana')]),
  ('PARA TU ESTACIÓN',['QUÉ HACER','HOY'],[('Medí los tanques','Y confirmá la próxima entrega'),('1983 ya no sirve de referencia','Mirá el nivel real del agua en tu zona'),('Si entra agua, no despaches','Cortá la energía desde un lugar seco'),('Anotá tus días de stock','Con los tanques llenos, por producto')])]):
     fig,ax=base(k+2,tag); y=title(ax,t,size=92,step=108); cards(ax,items,y+50); save(fig,k+2)
