@@ -17,7 +17,7 @@ ax.text(80,72,'REGIÓN · DIÉSEL · 28 DE DICIEMBRE DE 2026',fontfamily=B,fontw
 ax.text(76,148,'EL ALIVIO AL DIÉSEL, PAÍS POR PAÍS',fontfamily=BB,fontsize=72,color=NV,va='center')
 ax.text(80,214,'Brasil y Argentina ya lo prorrogaron para enero. Paraguay todavía no definió.',fontfamily=B,fontsize=22,color=MU,va='center')
 ax.add_patch(Rectangle((80,240),80,5,color=RD))
-D=[('BRASIL','R$ 2,12 POR LITRO','Subvención prorrogada 30 días','Hasta alrededor del 25 de enero',GR),('ARGENTINA','1 DE FEBRERO','Nueva fecha de la suba impositiva','Debía aplicarse el 1 de enero',GR),('PARAGUAY','31 DE DICIEMBRE','Vence el ISC en 0 % del diésel','Sin prórroga anunciada',RD)]
+D=[('BRASIL','R$ 2,12 POR LITRO','Subvención prorrogada 30 días','Hasta alrededor del 25 de enero',GR),('ARGENTINA','1 DE FEBRERO','Se posterga la suba de impuestos','Debía aplicarse el 1 de enero',GR),('PARAGUAY','31 DE DICIEMBRE','Vence el ISC en 0 % del diésel','Sin prórroga anunciada',RD)]
 for k,(p,big,t1,t2,c) in enumerate(D):
     x=80+k*487; y=290
     rb(ax,x,y,466,540,SO,12); ax.add_patch(Rectangle((x,y),466,10,color=c))
