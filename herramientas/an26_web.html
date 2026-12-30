@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bebas;src:url(BebasNeue-Regular.ttf)}
+@font-face{font-family:Barlow;src:url(Barlow-Regular.ttf);font-weight:400}
+@font-face{font-family:Barlow;src:url(Barlow-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Barlow;src:url(Barlow-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0}body{margin:0;font-family:Barlow;color:#0C1A29}
+#w{width:1600px;height:1067px;position:relative;background:#fff;overflow:hidden}.bb{font-family:Bebas;line-height:.9}
+</style></head><body><div id="w">
+<div style="position:absolute;left:0;top:0;width:100%;height:18px;background:linear-gradient(#D52B1E 33%,#fff 33% 66%,#0038A8 66%);border-bottom:1px solid #DCE3EA"></div>
+<div style="position:absolute;left:80px;top:54px;font:600 21px Barlow;color:#3A7D44;letter-spacing:1px">PARAGUAY · COMBUSTIBLES · ENERO A NOVIEMBRE</div>
+<div class="bb" style="position:absolute;left:76px;top:96px;font-size:104px">EL 2026 EN NÚMEROS</div>
+<div style="position:absolute;left:80px;top:202px;font:400 23px Barlow;color:#4A5B6C">Ventas de naftas y gasoil, y qué pasó con los cinco emblemas más grandes.</div>
+<div style="position:absolute;left:80px;top:244px;width:80px;height:5px;background:#C0252D"></div>
+<div style="position:absolute;left:80px;top:290px;width:470px;height:600px;background:#0C1A29;color:#fff;border-radius:14px;padding:34px 36px">
+<div style="font:700 21px Barlow;letter-spacing:3px;color:#6DBB78">EL MERCADO</div>
+<div class="bb" style="font-size:210px;margin-top:14px">3.420</div>
+<div style="font:700 30px/1.15 Barlow;margin-top:8px">millones de litros<br>de naftas y gasoil</div>
+<div style="margin-top:34px;border-top:1px solid #2B4368;padding-top:24px"><span class="bb" style="font-size:92px;color:#6DBB78">+2,1 %</span><div style="font:600 24px Barlow;color:#9FB3C8;margin-top:4px">contra el mismo período de 2025</div></div></div>
+<div style="position:absolute;left:600px;right:80px;top:290px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font:700 21px Barlow;letter-spacing:1px">LOS CINCO GRANDES · MILLONES DE LITROS</div><div style="font:700 20px Barlow;display:flex;gap:20px"><span><i style="display:inline-block;width:20px;height:20px;border-radius:5px;background:#B5C2CF;vertical-align:-3px;margin-right:7px"></i>2025</span><span><i style="display:inline-block;width:20px;height:20px;border-radius:5px;background:#0C1A29;vertical-align:-3px;margin-right:7px"></i>2026</span></div></div>
+<div id="cmp" style="margin-top:14px"></div></div>
+<div style="position:absolute;left:80px;right:80px;top:906px;border-top:1px solid #DCE3EA;padding-top:14px;font:400 18px Barlow;color:#4A5B6C">Datos: Ministerio de Industria y Comercio. Enero a noviembre de cada año. Elaboración de Energías LATAM.</div>
+<div style="position:absolute;left:0;bottom:0;width:100%;height:100px;background:#0C1A29;color:#fff"><div class="bb" style="position:absolute;left:80px;top:30px;font-size:54px;line-height:1">LA ESTACIÓN <span style="color:#6DBB78">DEL FUTURO</span></div><div style="position:absolute;right:80px;top:34px;font:600 30px Barlow">energiaslatam.com</div></div>
+<script>const NB='\u00a0',nf=v=>String(v.toFixed(1)).replace('.',',');
+const C=[['PETROPAR',562.8,717.3,27.4],['SHELL',615.9,559.9,-9.1],['PETROBRAS',391.6,366.4,-6.4],['COPETROL',322.8,293.8,-9.0],['PUMA',246.1,223.1,-9.4]];
+cmp.innerHTML=C.map(r=>`<div style="display:flex;align-items:center;height:108px;border-bottom:2px solid #E3E8EE"><div class="bb" style="width:210px;font-size:48px">${r[0]}</div><div style="flex:1"><div style="display:flex;align-items:center;margin-bottom:7px"><div style="height:26px;border-radius:6px;background:#B5C2CF;width:${r[1]/717.3*74}%"></div><span style="font:600 21px Barlow;color:#5b6c7e;margin-left:10px">${nf(r[1])}</span></div><div style="display:flex;align-items:center"><div style="height:32px;border-radius:6px;background:${r[3]>0?'#3A7D44':'#0C1A29'};width:${r[2]/717.3*74}%"></div><span style="font:700 25px Barlow;margin-left:10px">${nf(r[2])}</span></div></div><div class="bb" style="width:150px;text-align:right;font-size:48px;color:${r[3]>0?'#3A7D44':'#C0252D'}">${r[3]>0?'+':'−'}${nf(Math.abs(r[3]))}${NB}%</div></div>`).join('')</script>
+</div></body></html>
