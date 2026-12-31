@@ -64,7 +64,7 @@ svg text{font-family:Barlow}
 <div style="flex:1.15;text-align:center"><div class="bb" style="font-size:66px;color:var(--g)">PETROPAR</div><div style="font:700 40px Barlow;margin:4px 0 12px">717,3</div><div style="height:262px;background:var(--y);border-radius:18px 18px 0 0;color:var(--nv)"><div class="bb" style="font-size:190px;padding-top:26px">1</div></div></div>
 <div style="flex:1;text-align:center"><div class="bb" style="font-size:54px">PETROBRAS</div><div style="font:700 34px Barlow;color:#5b6c7e;margin:4px 0 12px">366,4</div><div style="height:134px;background:#8FA3B8;border-radius:18px 18px 0 0;color:var(--nv)"><div class="bb" style="font-size:110px;padding-top:14px">3</div></div></div></div>
 <div id="rk" style="position:absolute;left:64px;right:64px;top:740px"></div>
-<div class="src">Datos: Ministerio de Industria y Comercio. Naftas y gasoil.</div>
+<div class="src">Datos: Ministerio de Industria y Comercio. Naftas y gasoil. Energy es el emblema de Inversiones San Isidro SA.</div>
 <div class="ft"><span>3/10</span><span>Deslizá »</span><span class="u">energiaslatam.com</span></div></div>
 
 <!-- 4 COMPARATIVO -->
@@ -88,7 +88,7 @@ svg text{font-family:Barlow}
 <div class="bb" style="position:absolute;left:60px;top:716px;font-size:120px;color:var(--r)">Y QUIÉN PERDIÓ</div>
 <svg width="240" height="240" style="position:absolute;right:50px;top:930px;opacity:.16"><polygon points="120,232 232,104 164,104 164,8 76,8 76,104 8,104" fill="#E2484F"/></svg>
 <div id="dn" style="position:absolute;left:64px;right:64px;top:838px"></div>
-<div class="src">Variación del volumen vendido, enero a noviembre. Datos: MIC.</div>
+<div class="src">Variación del volumen, enero a noviembre. Datos: MIC. Energy es el emblema de Inversiones San Isidro SA.</div>
 <div class="ft"><span>5/10</span><span>Deslizá »</span><span class="u">energiaslatam.com</span></div></div>
 
 <!-- 6 MES A MES -->
@@ -154,11 +154,11 @@ const nf=v=>String(v.toFixed(1)).replace('.',',');
 cmp.innerHTML=C.map(r=>`<div style="display:flex;align-items:center;height:128px;border-bottom:2px solid #DCE3EA"><div style="width:250px"><div class="bb" style="font-size:58px">${r[0]}</div><div style="font:600 21px Barlow;color:#5b6c7e;margin-top:2px">Puesto: ${r[4]}</div></div><div style="flex:1"><div style="display:flex;align-items:center;margin-bottom:8px"><div style="height:30px;border-radius:8px;background:#B5C2CF;width:${r[1]/717.3*74}%"></div><span style="font:600 24px Barlow;color:#5b6c7e;margin-left:12px">${nf(r[1])}</span></div><div style="display:flex;align-items:center"><div style="height:38px;border-radius:8px;background:${r[3]>0?'#3A7D44':'#0C1A29'};width:${r[2]/717.3*74}%"></div><span style="font:700 30px Barlow;margin-left:12px">${nf(r[2])}</span></div></div><div class="bb" style="width:170px;text-align:right;font-size:56px;color:${r[3]>0?'#3A7D44':'#E2484F'}">${r[3]>0?'+':'−'}${nf(Math.abs(r[3]))}${NB}%</div></div>`).join('');
 
 // 3 ranking 4-10
-const L=[['COPETROL',293.8],['PUMA',223.1],['SAN ISIDRO',198.0],['PETROSUR',167.2],['ECOP',165.1],['PETROCHACO',138.6],['PETROMAX',120.3]];
+const L=[['COPETROL',293.8],['PUMA',223.1],['ENERGY',198.0],['PETROSUR',167.2],['ECOP',165.1],['PETROCHACO',138.6],['PETROMAX',120.3]];
 rk.innerHTML=L.map((r,i)=>`<div style="display:flex;align-items:center;height:62px"><div class="bb" style="width:56px;font-size:44px;color:#8FA3B8">${i+4}</div><div class="bb" style="width:250px;font-size:44px">${r[0]}</div><div style="flex:1"><div style="height:34px;border-radius:20px;background:linear-gradient(90deg,#6DBB78,#3A7D44);width:${r[1]/293.8*78}%"></div></div><div style="width:110px;text-align:right;font:700 31px Barlow">${String(r[1].toFixed(1)).replace('.',',')}</div></div>`).join('');
 // 4
 const row=(n,v,c,max)=>`<div style="display:flex;align-items:center;height:${c?74:62}px"><div class="bb" style="width:300px;font-size:${c?60:48}px">${n}</div><div style="flex:1"><div style="height:${c?42:30}px;border-radius:30px;background:${c?'#3A7D44':'#E2484F'};width:${Math.max(Math.abs(v)/max*100,2)}%"></div></div><div class="bb" style="width:210px;text-align:right;font-size:${c?70:54}px;color:${c?'#3A7D44':'#E2484F'}">${v>0?'+':'−'}${String(Math.abs(v).toFixed(1)).replace('.',',')}${NB}%</div></div>`;
-up.innerHTML=[['SAN ISIDRO',27.8],['PETROPAR',27.4],['PETROCHACO',16.8],['ECOP',0.6]].map(r=>row(r[0],r[1],1,27.8)).join('')+'<div style="font:600 23px Barlow;color:#5b6c7e;margin-top:14px">Petrosur quedó casi igual: −0,4'+NB+'%</div>';
+up.innerHTML=[['ENERGY',27.8],['PETROPAR',27.4],['PETROCHACO',16.8],['ECOP',0.6]].map(r=>row(r[0],r[1],1,27.8)).join('')+'<div style="font:600 23px Barlow;color:#5b6c7e;margin-top:14px">Petrosur quedó casi igual: −0,4'+NB+'%</div>';
 dn.innerHTML=[['PETROMAX',-23.0],['PUMA',-9.4],['SHELL',-9.1],['COPETROL',-9.0],['PETROBRAS',-6.4]].map(r=>row(r[0],r[1],0,27.8)).join('');
 // 5
 const MM=[334.9,350.7,356.2,282.7,277.4,282.2,343.3,306.3,322.5,300.5,263.2],ME='ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV'.split(' ');
