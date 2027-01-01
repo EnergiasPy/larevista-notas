@@ -42,7 +42,7 @@ save(fig,1)
 for k,(tag,t,items) in enumerate([
  ('EL DECRETO',['QUÉ DICE','EL 7425'],[('ISC en 0 % hasta el 15 de enero','Antes vencía el 31 de diciembre'),('Solo para el gasoil tipo III','El diésel común'),('No toca las naftas ni el premium','Siguen con su impuesto de siempre'),('Firmado el 30 de diciembre','Por el presidente Pedro Alliana')]),
  ('LOS NÚMEROS',['CUÁNTO','ESTÁ EN JUEGO'],[('Unos G. 680 por litro','Es lo que pesa el ISC del diésel común'),('18 %: la tasa normal','La que vuelve si no hay otra prórroga'),('G. 8.685 por litro en Petropar','Precio del diésel común al 31 de diciembre'),('G. 8.680 a G. 8.690 en los privados','Al 31 de diciembre')]),
- ('TU ESTACIÓN',['QUÉ HACER','EN LA ESTACIÓN'],[('Hoy no sube el costo por impuesto','Revisá cualquier aviso de suba por el ISC'),('Anotá el viernes 15 de enero','El 16 puede volver el 18 %'),('Hablá antes con tu distribuidora','Por los pedidos del 14 y el 15'),('Lo que sí cambió hoy: la mezcla','El gasoil ya lleva 8 % de biodiésel')])]):
+ ('TU ESTACIÓN',['QUÉ HACER','EN LA ESTACIÓN'],[('Hoy no sube el costo por impuesto','Revisá cualquier aviso de suba por el ISC'),('Anotá el viernes 15 de enero','El 16 puede volver el 18 %'),('Hablá antes con tu distribuidora','Por los pedidos del 14 y el 15'),('La mezcla cambia el lunes 4','El gasoil pasa a 8 % de biodiésel')])]):
     fig,ax=base(k+2,tag); y=title(ax,t,size=88,step=100); cards(ax,items,y+50); save(fig,k+2)
 fig,ax=base(5,'')
 ax.text(540,430,'LEÉ LA NOTA',fontfamily=BB,fontsize=104,color=W,va='center',ha='center')

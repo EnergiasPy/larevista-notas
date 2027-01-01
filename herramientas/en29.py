@@ -13,11 +13,11 @@ fig=plt.figure(figsize=(16,10.67),dpi=100,facecolor='white'); ax=fig.add_axes([0
 for i,c in enumerate(('#D52B1E','#FFFFFF','#0038A8')): ax.add_patch(Rectangle((0,i*6),1600,6,color=c))
 ax.add_patch(Rectangle((0,0),1600,18,fill=False,ec='#DCE3EA',lw=1))
 NB='\u00a0'
-ax.text(80,72,'COMBUSTIBLES · GASOIL · 29 DE DICIEMBRE DE 2026',fontfamily=B,fontweight='semibold',fontsize=20,color=GR,va='center')
-ax.text(76,148,'QUÉ CAMBIA EL 1 DE ENERO EN EL GASOIL',fontfamily=BB,fontsize=72,color=NV,va='center')
-ax.text(80,214,'Una cosa es segura y la otra todavía depende de un decreto.',fontfamily=B,fontsize=22,color=MU,va='center')
+ax.text(80,72,'COMBUSTIBLES · GASOIL · ACTUALIZADO EL 1 DE ENERO DE 2027',fontfamily=B,fontweight='semibold',fontsize=20,color=GR,va='center')
+ax.text(76,148,'QUÉ CAMBIA EN ENERO EN EL GASOIL',fontfamily=BB,fontsize=72,color=NV,va='center')
+ax.text(80,214,'La mezcla cambia el lunes 4. El ISC sigue en cero hasta el viernes 15.',fontfamily=B,fontsize=22,color=MU,va='center')
 ax.add_patch(Rectangle((80,240),80,5,color=RD))
-D=[('LA MEZCLA','DE 7 % A 8 %','Biodiésel en el gasoil tipo III','Resolución N° 565/2026 del MIC','CONFIRMADO',GR),('EL IMPUESTO','G. 680 POR LITRO','Vuelve el ISC si no hay prórroga','El 0 % vence el jueves 31','SIN DEFINIR',RD),('TU ESTACIÓN','AGUA DE FONDO','Medí y drená antes de recibir','El biodiésel absorbe humedad','PARA HACER YA',GR)]
+D=[('LA MEZCLA','DE 7 % A 8 %','Biodiésel en el gasoil tipo III','Resolución N° 1016 del MIC','DESDE EL 4 DE ENERO',GR),('EL IMPUESTO','G. 680 POR LITRO','Pesa el ISC, que sigue en 0 %','Prorrogado por el Decreto N° 7425','HASTA EL 15 DE ENERO',RD),('TU ESTACIÓN','AGUA DE FONDO','Medí y drená antes de recibir','El biodiésel absorbe humedad','ANTES DEL LUNES 4',GR)]
 for k,(p,big,t1,t2,et,c) in enumerate(D):
     x=80+k*487; y=290
     rb(ax,x,y,466,540,SO,12); ax.add_patch(Rectangle((x,y),466,10,color=c))
@@ -27,7 +27,7 @@ for k,(p,big,t1,t2,et,c) in enumerate(D):
     ax.text(x+38,y+352,t2,fontfamily=B,fontsize=21,color=MU,va='center')
     ax.text(x+36,y+470,et,fontfamily=BB,fontsize=40,color=c,va='center')
 ax.add_patch(Rectangle((80,884),1440,1,color='#DCE3EA'))
-ax.text(80,922,'Datos: Ministerio de Industria y Comercio y Decreto N° 7298. El monto del ISC es un cálculo de Energías LATAM.',fontfamily=B,fontsize=18,color=MU,va='center')
+ax.text(80,922,'Datos: Ministerio de Industria y Comercio y Decreto N° 7425. El monto del ISC es un cálculo de Energías LATAM.',fontfamily=B,fontsize=18,color=MU,va='center')
 ax.add_patch(Rectangle((0,967),1600,100,color=NV))
 ax.text(80,1017,'LA ESTACIÓN',fontfamily=BB,fontsize=40,color='white',va='center'); ax.text(294,1017,'DEL FUTURO',fontfamily=BB,fontsize=40,color='#6DBB78',va='center')
 ax.text(1520,1017,'energiaslatam.com',fontfamily=B,fontweight='semibold',fontsize=24,color='white',va='center',ha='right')
